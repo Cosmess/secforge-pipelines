@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M1. M0 mesclado pelo PR #1.
+Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M2. M0 e M1 mesclados pelos PRs #1 e #2.
 
 ## Entregas
 
@@ -41,7 +41,7 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M2–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
+A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M3–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
 
 ## M1 — Motor local de segurança
 
@@ -58,10 +58,31 @@ A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`
 - [x] Clone limpo M1 (`/private/tmp/secforge-m1-clean`): instalação travada, ajuda, política, 98 testes e comparação de schemas passaram.
 - [x] [CI do PR #2](https://github.com/Cosmess/secforge-pipelines/actions/runs/49362037964) aprovado em Linux para `fc71bc7`, incluindo todos os checks de qualidade.
 
-Critérios técnicos M1 atendidos. O [PR #2](https://github.com/Cosmess/secforge-pipelines/pull/2) reúne a implementação e as evidências de validação. O merge depende dos checks de qualidade.
+Critérios técnicos M1 atendidos. O [PR #2](https://github.com/Cosmess/secforge-pipelines/pull/2) reúne a implementação e as evidências de validação. Integração concluída na main.
 
 Notas de execução: Semgrep precisou de Pydantic 2.11.7 em ambiente separado; lock com hashes reproduz a resolução testada. As versões Trivy inicialmente consultadas não estavam disponíveis no serviço de releases; foi adotada somente a versão real confirmada 0.77.0. Downloads Trivy/Gitleaks passaram pela comparação com checksums oficiais antes de executar. Uma tentativa de build sem acesso ao cache do uv falhou por permissão; repetida com acesso autorizado, concluiu. Resultados acima referem-se a execuções reais, não foram inferidos da cobertura.
 
 Limites M1: regra SAST inicial restrita a exec/Python, SCA realmente exercitada com requirements Python e Gitleaks sem histórico Git. Import offline não aprova execução. Não há baseline ativo, workflows reutilizáveis, container/IaC, quatro demos de linguagem ou release de MVP. A revisão de confiança do operador e proteção da política continua necessária.
 
-Próximo milestone: M2 (bootstrap confiável, workflows reutilizáveis, agregação de artifacts e quatro demos de linguagem), ainda não iniciado. O estado de merge definitivo pode ser consultado no PR #2.
+O M2 está documentado na seção seguinte; M3 ainda não iniciado.
+
+
+## M2 — Workflows reutilizáveis
+
+- [x] Workflow central workflow_call e jobs isolados SAST/SCA/secrets; segundo checkout de core/regras/política em SHA completo `08da40794cf74bbb646fae8d832792dde2b24f47`.
+- [x] Binários Linux com hashes verificados; Semgrep por lock; nenhum script, restore ou build do consumidor executado.
+- [x] Artifacts redigidos por job, retenção de sete dias, download por IDs imutáveis e agregação com origem/versão/política/regras/resultados dos produtores validados.
+- [x] Check final Security Gate com always(), relatório mesmo em falha e job summary Markdown.
+- [x] Exemplos estáticos Python, Node.js, Java e .NET; regras SAST mínimas e documentação de cobertura/rulesets.
+- [x] 136 testes locais passaram, cobertura total 96,96%. Testes incluem cancelamento/skip/falha, adulteração/ausência de artifacts e tentativa de escapar da raiz.
+- [x] Ruff, formatação, mypy, actionlint em todos os workflows e zizmor com persona auditor passaram, sem findings ou supressões.
+- [x] [Demos seguras no PR #3](https://github.com/Cosmess/secforge-pipelines/actions/runs/49364397754): quatro gates aprovados com zero findings e três scanners completed em cada linguagem.
+- [x] [Finding conhecido no PR #4](https://github.com/Cosmess/secforge-pipelines/actions/runs/49364483804): um high reprovou o gate, workflow failure.
+- [x] [SCA obrigatório desativado no PR #4](https://github.com/Cosmess/secforge-pipelines/actions/runs/49364483526): produtor reprovado e gate incomplete, workflow failure.
+- [x] [Qualidade no GitHub](https://github.com/Cosmess/secforge-pipelines/actions/runs/49364397279) aprovada para o commit de workflows; relatórios remotos canônicos validados e versionados em docs/evidence/m2-*.json.
+- [x] PR #4 de laboratório encerrado sem merge; marcador negativo ausente da implementação. Não houve análise de terceiros nem uso de credenciais de nuvem.
+- [ ] CI do commit final de documentação/evidências e merge do PR #3.
+
+Decisões: ADR 0006. Limites: regras SAST mínimas, não cobertura integral OWASP; exemplo .NET usa NuGet clássico, não todos os formatos SDK. Campos de origem não são assinatura independente: a fronteira usa workflow fixado, IDs dos produtores e jobs sem privilégios adicionais. Rulesets/revisão CODEOWNERS devem proteger o chamador; nenhuma configuração administrativa foi alterada. Os exemplos são fontes/manifests de laboratório, não APIs implantáveis.
+
+Próximo milestone: M3, com container/IaC e release. Não iniciado nesta etapa.

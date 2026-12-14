@@ -1,5 +1,7 @@
 # Configuração local M1
 
+Para workflows reutilizáveis e artifacts do M2, consulte `github-integration.md`. A CLI local descrita abaixo permanece disponível; no GitHub, o core e a política são recuperados por segundo checkout fixado e os relatórios de scanner são agregados somente pelos IDs dos produtores na mesma chamada.
+
 A política default autoritativa está empacotada em `security_pipeline/assets/default.yml`; `policies/default.yml` é a cópia visível versionada, cuja igualdade é verificada por teste. O consumidor não escolhe comandos ou desativa scanners obrigatórios. Perfil permitido: somente `default`.
 
 Para exceções, um operador confiável pode publicar política em caminho externo ao consumidor e usar `scan --policy`. Deve revisar aprovação, responsável, ticket, fingerprint exato e expiração UTC antes de publicar. O core verifica estrutura, fingerprint, associação com política e validade temporal; não consulta GitHub nem valida pessoalmente o nome do revisor. A mesma política deve ser fornecida ao `gate`. Não usar política proveniente de PR consumidor para decidir sua aprovação.

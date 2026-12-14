@@ -47,9 +47,9 @@ jobs:
       with:
         python-version: 3.12.12
     - name: Instalar core fixado
-      run: |-
-        python -m pip install uv==0.9.17
-        uv sync --frozen --no-dev --project core
+      run: 'python -m pip install uv==0.9.17
+
+        uv sync --frozen --no-dev --project core'
     - name: Obter artifact semgrep
       if: ${{ inputs.semgrep-artifact != '' }}
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -89,3 +89,6 @@ jobs:
         path: ${{ runner.temp }}/secforge-final/
         retention-days: 7
         if-no-files-found: error
+    concurrency:
+      group: secforge-gate-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.artifact-prefix }}
+      cancel-in-progress: false

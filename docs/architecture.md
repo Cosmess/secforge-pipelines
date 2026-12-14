@@ -1,4 +1,6 @@
-# Arquitetura atual — M1
+# Arquitetura atual — M2
+
+O workflow central reutilizável chama três jobs isolados e um gate final com nome estável. Cada scanner carrega core/regras/política por segundo checkout imutável e publica relatório canônico redigido. O módulo `github` agrega apenas artifacts selecionados por IDs dos produtores da chamada, confronta origem/versão/política/regras e exige sucesso dos jobs antes de avaliar o gate. O consumidor nunca fornece scripts de decisão. ADR 0006 e `github-integration.md` descrevem a fronteira e a configuração administrativa necessária.
 
 O core local separa `execution` (processos, integridade, timeout), `adapters` (parsing allowlisted), `pipeline` (snapshot/orquestração), `policies` (gate puro), `reporting` (JSON/Markdown atômicos) e `config` (política/entradas limitadas). O contrato Pydantic continua sendo a fonte dos schemas. Scanners são processos externos confiáveis, sem dependências do consumidor instaladas.
 

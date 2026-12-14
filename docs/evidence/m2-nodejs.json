@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "9da7b154-1d10-4c3d-af6d-85017db1a4de",
+  "generated_at": "2026-12-14T18:48:10.877681Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "50c863bf8bad69b34057e79eefd4643f065d846b",
+    "ref": "refs/pull/3/merge",
+    "run_id": "49364397754",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "default",
+    "version": "1.0.0",
+    "digest": "sha256:f0171ff370ec6566f6b41c36141b6be0a271de5f85f30f5f4fbdda04037966de"
+  },
+  "requested_scanners": [
+    "semgrep",
+    "sca",
+    "gitleaks"
+  ],
+  "scanners": [
+    {
+      "id": "semgrep",
+      "version": "1.145.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 3439,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "semgrep",
+      "binary_digest": "sha256:a76c66f59d97fc14a2254318dfd88c68cb776708052b725d8f90a4c837c5e9d7",
+      "rules_digest": "sha256:3d2fcac21e272245ee83156522a4a98791baa557b9badd5f7603669fc4ba8860"
+    },
+    {
+      "id": "sca",
+      "version": "0.77.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 5792,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "trivy",
+      "binary_digest": "sha256:ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37",
+      "rules_digest": "sha256:92a69ce8971c61ed05eb044fd0b8442fd4079df6697fe6ff8644caf9dd8218a2"
+    },
+    {
+      "id": "gitleaks",
+      "version": "8.30.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 784,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "gitleaks",
+      "binary_digest": "sha256:8b6fd684fcd5b4ebe39b68abb072ce59e1063ce7ed4abd556157697845f1f088",
+      "rules_digest": "sha256:6fee8cb6cd5a4772d962c1acbecd1f4c37a7a25454e09b3e7cd903235d3f1973"
+    }
+  ],
+  "findings": [],
+  "gate": {
+    "status": "pass",
+    "reasons": [],
+    "exceptions_applied": []
+  }
+}

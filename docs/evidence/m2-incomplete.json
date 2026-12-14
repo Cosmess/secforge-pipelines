@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "08b95784-f033-4837-bca1-2c98db0dba7b",
+  "generated_at": "2026-12-14T18:48:14.734975Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "05e6ea8b0e04d4d80729312d88a03554d964a4de",
+    "ref": "refs/pull/4/merge",
+    "run_id": "49364483526",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "default",
+    "version": "1.0.0",
+    "digest": "sha256:f0171ff370ec6566f6b41c36141b6be0a271de5f85f30f5f4fbdda04037966de"
+  },
+  "requested_scanners": [
+    "semgrep",
+    "gitleaks"
+  ],
+  "scanners": [
+    {
+      "id": "semgrep",
+      "version": "1.145.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 4955,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "semgrep",
+      "binary_digest": "sha256:a76c66f59d97fc14a2254318dfd88c68cb776708052b725d8f90a4c837c5e9d7",
+      "rules_digest": "sha256:3d2fcac21e272245ee83156522a4a98791baa557b9badd5f7603669fc4ba8860"
+    },
+    {
+      "id": "sca",
+      "version": "0.77.0",
+      "required": true,
+      "status": "skipped",
+      "duration_ms": 0,
+      "findings_count": 0,
+      "reason": "required_scanner_disabled",
+      "engine": "trivy",
+      "binary_digest": null,
+      "rules_digest": "sha256:92a69ce8971c61ed05eb044fd0b8442fd4079df6697fe6ff8644caf9dd8218a2"
+    },
+    {
+      "id": "gitleaks",
+      "version": "8.30.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 569,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "gitleaks",
+      "binary_digest": "sha256:8b6fd684fcd5b4ebe39b68abb072ce59e1063ce7ed4abd556157697845f1f088",
+      "rules_digest": "sha256:6fee8cb6cd5a4772d962c1acbecd1f4c37a7a25454e09b3e7cd903235d3f1973"
+    }
+  ],
+  "findings": [],
+  "gate": {
+    "status": "incomplete",
+    "reasons": [
+      "producer_not_successful:sca"
+    ],
+    "exceptions_applied": []
+  }
+}

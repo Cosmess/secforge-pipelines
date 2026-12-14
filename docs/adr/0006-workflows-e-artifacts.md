@@ -1,6 +1,6 @@
 # ADR 0006 — Bootstrap e agregação de artifacts no M2
 
-Data: 14/12/2026. Estado: em validação.
+Data: 14/12/2026. Estado: aceita; validada por execuções reais no GitHub.
 
 O workflow reutilizável separa checkout do consumidor e checkout central fixado por SHA completo. Instalação de dependências, scripts, regras e política vêm exclusivamente do core. Os scanners usam runners hospedados efêmeros distintos, `contents: read`, sem credenciais persistidas, herança de secrets, cache compartilhado ou execução de scripts do consumidor.
 

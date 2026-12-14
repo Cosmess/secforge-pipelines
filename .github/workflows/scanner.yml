@@ -63,9 +63,9 @@ jobs:
       with:
         python-version: 3.12.12
     - name: Instalar core fixado
-      run: |-
-        python -m pip install uv==0.9.17
-        uv sync --frozen --no-dev --project core
+      run: 'python -m pip install uv==0.9.17
+
+        uv sync --frozen --no-dev --project core'
     - name: Validar inputs
       env:
         SECFORGE_INPUTS: ${{ toJSON(inputs) }}
@@ -93,3 +93,7 @@ jobs:
         path: ${{ runner.temp }}/secforge-output/report.json
         retention-days: 7
         if-no-files-found: error
+    concurrency:
+      group: secforge-scan-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.artifact-prefix }}-${{ inputs.scanner
+        }}
+      cancel-in-progress: false

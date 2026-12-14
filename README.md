@@ -1,8 +1,8 @@
 # SecForge Pipelines
 
-Biblioteca open source de segurança como código. **M0 e M1 implementados**: contratos v1,
-CLI local, Semgrep/SCA/Gitleaks e gate determinístico. Ainda não há workflows reutilizáveis
-para consumidores: eles pertencem ao M2. O MVP utilizável é a entrega M3.
+Biblioteca open source de segurança como código. **M0, M1 e M2 implementados**: contratos v1,
+CLI local, Semgrep/SCA/Gitleaks, gate determinístico e workflows reutilizáveis com bootstrap
+confiável e agregação por IDs de artifacts. O MVP com container/IaC e release é a entrega M3.
 Licença Apache-2.0 preservada.
 
 ## Instalar e verificar o core
@@ -83,7 +83,7 @@ A política efetiva deve ser confiável; veja os ADRs de fronteiras de confianç
 git diff --exit-code -- schemas/
 .tools/bin/uv run --frozen zizmor --offline .github/workflows/
 GOBIN="$PWD/.tools/bin" go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
-.tools/bin/actionlint -shellcheck= .github/workflows/ci.yml
+.tools/bin/actionlint -shellcheck= .github/workflows/*.yml
 ```
 
 Go 1.23+ é necessário para actionlint; a integração opcional ShellCheck está desativada.
@@ -94,12 +94,16 @@ O CI de qualidade não executa scanners contra repositórios externos.
 
 ## Documentação e limites
 
+- [Consumir o workflow e configurar rulesets](docs/github-integration.md).
 - [Especificação](codex.md), [instruções](AGENTS.md), [plano](docs/implementation-plan.md) e [progresso](docs/progress.md).
 - [Arquitetura](docs/architecture.md), [ADRs](docs/adr/) e [ameaças](docs/threat-model.md).
 - [Contrato v1](docs/report-contract.md), [configuração](docs/configuration.md) e [cobertura dos scanners](docs/scanner-support.md).
 - [Evidências reais de laboratório](docs/evidence/), [segurança](SECURITY.md) e [contribuição](CONTRIBUTING.md).
 
-A regra SAST inicial cobre somente `exec` em Python. SCA foi exercitado realmente com
-requirements Python. Não declaramos cobertura das quatro linguagens antes das demos M2.
+As regras SAST cobrem um padrão mínimo de execução dinâmica/processo por linguagem.
+SCA foi exercitada com requirements Python, package-lock Node.js, pom.xml Java e
+packages.config .NET. As quatro demos passaram no GitHub com zero findings.
 Sem alvos SAST/manifests SCA suportados, o gate fica incompleto. Gitleaks examina o diretório,
 sem histórico Git. Nenhum resultado comprova ausência de vulnerabilidades.
+
+Para integrar no GitHub, copie [o chamador fixado por SHA](examples/github-consumer/security.yml) e configure o check obrigatório conforme [o guia de integração](docs/github-integration.md). Não herde secrets nem execute scripts do PR para tomar decisões de política.

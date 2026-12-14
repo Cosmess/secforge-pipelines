@@ -1,5 +1,13 @@
 # Modelo de ameaças inicial — M0
 
+## Atualização M2
+
+DFD atual: PR consumidor → checkout isolado → snapshot → scanner em runner efêmero → artifact redigido imutável → agregador sem privilégios → check obrigatório/summary. Em cada runner, core/regras/política vêm de segundo checkout fixado; artifacts não fornecem código executável. Não há job de deploy ou promoção com token privilegiado.
+
+Controles exercitados: SAST/SCA/secrets em quatro ecossistemas com zero findings (PR #3); finding high conhecido reprova e SCA obrigatório desativado fica incomplete (PR de laboratório #4, encerrado sem merge). Testes unitários adicionais cobrem cancelamento/skip/falha de produtor, origem diferente, regra/política/versão adulteradas, artifact ausente/truncado/duplicado/link e tentativa de escapar do checkout. O status importado nunca é autoridade para aprovação.
+
+Riscos residuais: mantenedor pode retirar o chamador ou fabricar checks se rulesets não administrarem essa fronteira; o workflow não substitui controles organizacionais. IDs e campos de origem são correlação, não assinatura independente. Downloads dependem da confiança no fornecedor e nos hashes revisados. Artifacts são retidos por sete dias e nunca executados. A autenticação entre jobs usa os IDs imutáveis produzidos pelo próprio workflow na mesma execução, sem consumir runs externos.
+
 ## Atualização M1
 
 Novos ativos: snapshot temporário, ambiente de scanners, política efetiva e relatório canônico. Novas fronteiras: operador/toolchain, consumidor/snapshot, processo/parser e relatório/gate. O runner local requer host confiável; ainda não é isolamento organizacional para PR remoto.
