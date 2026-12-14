@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M2. M0 e M1 mesclados pelos PRs #1 e #2.
+Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M3. M0, M1 e M2 integrados na main.
 
 ## Entregas
 
@@ -41,7 +41,7 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M3–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
+A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M4 permanece fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
 
 ## M1 — Motor local de segurança
 
@@ -64,7 +64,7 @@ Notas de execução: Semgrep precisou de Pydantic 2.11.7 em ambiente separado; l
 
 Limites M1: regra SAST inicial restrita a exec/Python, SCA realmente exercitada com requirements Python e Gitleaks sem histórico Git. Import offline não aprova execução. Não há baseline ativo, workflows reutilizáveis, container/IaC, quatro demos de linguagem ou release de MVP. A revisão de confiança do operador e proteção da política continua necessária.
 
-O M2 está documentado na seção seguinte; M3 ainda não iniciado.
+O M2 está documentado na seção seguinte; M3 em validação.
 
 
 ## M2 — Workflows reutilizáveis
@@ -87,4 +87,25 @@ Critérios técnicos M2 atendidos. O [PR #3](https://github.com/Cosmess/secforge
 
 Decisões: ADR 0006. Limites: regras SAST mínimas, não cobertura integral OWASP; exemplo .NET usa NuGet clássico, não todos os formatos SDK. Campos de origem não são assinatura independente: a fronteira usa workflow fixado, IDs dos produtores e jobs sem privilégios adicionais. Rulesets/revisão CODEOWNERS devem proteger o chamador; nenhuma configuração administrativa foi alterada. Os exemplos são fontes/manifests de laboratório, não APIs implantáveis.
 
-Próximo milestone: M3, com container/IaC e release. Não iniciado nesta etapa.
+M3 documentado na seção seguinte.
+
+
+## M3 — Container/IaC e release v0.1.0
+
+- [x] Trivy image/config integrados à CLI e aos workflows, opt-in obrigatório quando habilitado.
+- [x] Imagem por digest/namespace allowlisted, plataforma linux/amd64, limite 500 MB; sem Docker socket, build ou execução de imagem.
+- [x] IaC com checks embutidos e parser fail-closed para sumário ausente/parcial ou status desconhecido.
+- [x] Fixtures reais sanitizadas; campo opcional Scanner.image_digest incluído antes da primeira release pública do contrato.
+- [x] 174 testes locais passaram, cobertura 95,88%; Ruff, mypy, actionlint e zizmor auditor passaram.
+- [x] [IaC seguro no GitHub](https://github.com/Cosmess/secforge-pipelines/actions/runs/49367615271) aprovado com zero findings, quatro scanners concluídos.
+- [x] [IaC vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49367688471) reprovado, com dois findings IaC incluindo high.
+- [x] [Container por digest](https://github.com/Cosmess/secforge-pipelines/actions/runs/49367688504) reprovado com 28 findings e quatro scanners concluídos; falha de política, não operacional.
+- [x] PR #6 de laboratório encerrado sem merge; relatórios canônicos em docs/evidence/m3-*.json.
+- [x] README/quickstart/cobertura/configuração/política/troubleshooting, ADR 0007, threat model e revisão de licenças atualizados.
+- [x] Wheel/sdist 0.1.0 construídos duas vezes e comparados byte a byte; SHA256SUMS gerado. A primeira seleção incluiu o .gitignore criado pelo uv e foi corrigida para comparar somente distribuições.
+- [x] GitHub confirmou releases imutáveis habilitadas antes da publicação. Publicação tem job de escrita isolado e só roda em dispatch/main, sem sobrescrever tags/assets.
+- [ ] CI final, integração do PR #5 e publicação efetiva da release.
+
+A imagem de laboratório é um controle positivo com vulnerabilidades conhecidas, não uma recomendação de uso. Os nomes de registry permitidos são restritos; alteração de allowlist exige mudança central revisada. A cobertura IaC demonstrada é Dockerfile. A política default continua exigindo SAST/SCA/secrets, mais qualquer capacidade adicional solicitada.
+
+Próximo milestone: M4, fora do escopo desta etapa.

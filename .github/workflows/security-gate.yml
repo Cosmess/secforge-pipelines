@@ -63,7 +63,7 @@ jobs:
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
         repository: Cosmess/secforge-pipelines
-        ref: 79c555d572132dbe1c5ce72f049e6f02dbaefa52
+        ref: 3b7f118943b97ed0d79bca52faccd2beaf8594f8
         path: core
         persist-credentials: false
     - name: Preparar Python

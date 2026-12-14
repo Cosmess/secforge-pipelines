@@ -1,5 +1,11 @@
 # Cobertura inicial e limitações — M1
 
+## Release v0.1.0 / M3
+
+Trivy 0.77.0 também cobre container (`image`, digest obrigatório, namespaces allowlisted, linux/amd64, limite 500 MB) e IaC (`config`, checks embutidos sem atualização móvel). Dockerfiles seguros e vulneráveis foram exercitados sem build. A imagem pública de referência por digest produziu findings reais e é controle positivo, não recomendação de uso. O digest analisado é registrado no scanner canônico.
+
+Container/IaC são opt-in, obrigatórios quando habilitados; erro, ausência de alvo/check ou cancelamento não aprova. Não há Docker socket, execução de imagem ou Terraform apply. A cobertura IaC demonstrada é Dockerfile; não se declara cobertura validada de todos os provedores/formatos suportados pelo Trivy. Essas entradas complementam as tabelas e o histórico M1/M2 abaixo.
+
 ## Evolução M2 validada
 
 Semgrep agora inclui padrões mínimos de exec/Python, eval/JavaScript-TypeScript, Runtime.exec/Java e Process.Start/C#. Trivy foi exercitado com requirements, package-lock, pom.xml e packages.config; Gitleaks analisou os quatro diretórios. Todos os exemplos tiveram zero findings na execução registrada em `docs/evidence/m2-summary.json`. Isso não comprova cobertura completa dos ecossistemas, de todos os formatos de manifest ou de OWASP. Não houve build/restore de dependências.

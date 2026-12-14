@@ -1,0 +1,83 @@
+[
+  {
+    "label": "m3-iac-safe",
+    "run_id": 49367615271,
+    "status": "pass",
+    "scanners": [
+      [
+        "semgrep",
+        "completed",
+        0
+      ],
+      [
+        "sca",
+        "completed",
+        0
+      ],
+      [
+        "gitleaks",
+        "completed",
+        0
+      ],
+      [
+        "iac",
+        "completed",
+        0
+      ]
+    ]
+  },
+  {
+    "label": "m3-iac-failure",
+    "run_id": 49367688471,
+    "status": "fail",
+    "scanners": [
+      [
+        "semgrep",
+        "completed",
+        1
+      ],
+      [
+        "sca",
+        "completed",
+        0
+      ],
+      [
+        "gitleaks",
+        "completed",
+        0
+      ],
+      [
+        "iac",
+        "completed",
+        2
+      ]
+    ]
+  },
+  {
+    "label": "m3-container",
+    "run_id": 49367688504,
+    "status": "fail",
+    "scanners": [
+      [
+        "semgrep",
+        "completed",
+        0
+      ],
+      [
+        "sca",
+        "completed",
+        0
+      ],
+      [
+        "gitleaks",
+        "completed",
+        0
+      ],
+      [
+        "container",
+        "completed",
+        28
+      ]
+    ]
+  }
+]
