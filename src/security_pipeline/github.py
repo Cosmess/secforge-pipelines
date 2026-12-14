@@ -10,9 +10,10 @@ from typing import Literal
 
 from pydantic import ConfigDict, Field
 
-from security_pipeline.adapters import VERSIONS, ScannerId
+from security_pipeline.adapters import VERSIONS
 from security_pipeline.config import ASSETS, load_policy, read_json
 from security_pipeline.execution import Toolchain
+from security_pipeline.extras import execute_extra
 from security_pipeline.models import Contract, Report, Scanner, Source
 from security_pipeline.pipeline import SCANNERS, new_report, scan
 from security_pipeline.policies import EXIT_CODES, evaluate
@@ -20,7 +21,13 @@ from security_pipeline.reporting import markdown, publish
 
 
 def rules_digest(scanner: str) -> str:
-    name = {"semgrep": "semgrep.yml", "sca": "trivy.yml", "gitleaks": "gitleaks.toml"}[scanner]
+    name = {
+        "semgrep": "semgrep.yml",
+        "sca": "trivy.yml",
+        "gitleaks": "gitleaks.toml",
+        "container": "trivy.yml",
+        "iac": "trivy.yml",
+    }[scanner]
     return "sha256:" + hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()
 
 
@@ -31,9 +38,12 @@ class Inputs(Contract):
     repo_path: str = Field(default=".", alias="repo-path")
     artifact_prefix: str = Field(default="security", alias="artifact-prefix")
     timeout: float = 120.0
-    scanner: Literal["semgrep", "sca", "gitleaks"] | None = None
+    scanner: Literal["semgrep", "sca", "gitleaks", "container", "iac"] | None = None
     enabled: bool = True
     unsupported: bool = False
+    container_scanning: bool = False
+    iac_scanning: bool = False
+    container_image: str = Field(default="", alias="container-image")
 
     def validate_bounds(self) -> None:
         if (
@@ -73,7 +83,7 @@ def resolve_consumer(root: Path, inputs: Inputs) -> Path:
 def run_scanner(
     root: Path,
     inputs: Inputs,
-    scanner: ScannerId,
+    scanner: Literal["semgrep", "sca", "gitleaks", "container", "iac"],
     tools: Toolchain,
     enabled: bool,
     source: Source,
@@ -91,12 +101,28 @@ def run_scanner(
                 duration_ms=0,
                 findings_count=0,
                 reason="required_scanner_disabled",
-                engine="trivy" if scanner == "sca" else scanner,
+                engine="semgrep"
+                if scanner == "semgrep"
+                else "gitleaks"
+                if scanner == "gitleaks"
+                else "trivy",
                 rules_digest=rules_digest(scanner),
             )
         ]
+    elif scanner in ("container", "iac"):
+        report = new_report(load_policy(ASSETS / "default.yml"))
+        report.requested_scanners.append(scanner)
+        scanner_result, findings = execute_extra(
+            "container" if scanner == "container" else "iac",
+            consumer,
+            tools.sca,
+            inputs.timeout,
+            inputs.container_image,
+        )
+        report.scanners = [scanner_result]
+        report.findings = findings
     else:
-        report = scan(consumer, tools, inputs.timeout, scanner_ids=(scanner,))
+        report = scan(consumer, tools, inputs.timeout, scanner_ids=(scanner,))  # type: ignore[arg-type]
     report.source = source
     return report
 
@@ -105,12 +131,16 @@ def aggregate(
     directory: Path,
     expected_source: Source,
     job_results: dict[str, str],
+    extras: tuple[str, ...] = (),
 ) -> Report:
     policy = load_policy(ASSETS / "default.yml")
     result = new_report(policy)
     result.source = expected_source
+    if not set(extras).issubset({"container", "iac"}) or len(set(extras)) != len(extras):
+        raise ValueError("invalid_extra_capabilities")
+    result.requested_scanners.extend(extras)
     errors: list[str] = []
-    for scanner in SCANNERS:
+    for scanner in (*SCANNERS, *extras):
         path = directory / scanner / "report.json"
         try:
             if path.is_symlink() or path.parent.is_symlink():
@@ -123,7 +153,8 @@ def aggregate(
                 or len(imported.scanners) != 1
                 or imported.scanners[0].id != scanner
                 or imported.scanners[0].version != VERSIONS[scanner]
-                or imported.scanners[0].engine != ("trivy" if scanner == "sca" else scanner)
+                or imported.scanners[0].engine
+                != (scanner if scanner in ("semgrep", "gitleaks") else "trivy")
                 or any(f.scanner_id != scanner for f in imported.findings)
                 or (
                     imported.scanners[0].status == "completed"
@@ -159,11 +190,19 @@ def main() -> int:
                 Path(os.environ["SECFORGE_ARTIFACTS"]),
                 source,
                 json.loads(os.environ["SECFORGE_JOB_RESULTS"]),
+                tuple(
+                    name
+                    for name, enabled in (
+                        ("container", inputs.container_scanning),
+                        ("iac", inputs.iac_scanning),
+                    )
+                    if enabled
+                ),
             )
             code = EXIT_CODES[report.gate.status]
         else:
             scanner = os.environ["SECFORGE_SCANNER"]
-            if scanner not in SCANNERS:
+            if scanner not in (*SCANNERS, "container", "iac"):
                 raise ValueError("unsupported_scanner")
             enabled = os.environ["SECFORGE_ENABLED"]
             if enabled not in {"true", "false"}:

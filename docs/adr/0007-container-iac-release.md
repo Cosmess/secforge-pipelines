@@ -1,0 +1,11 @@
+# ADR 0007 — Container/IaC e primeira release
+
+Data: 14/12/2026. Estado: em validação M3.
+
+Decisão: manter Trivy 0.77.0 para image/config, com processos isolados e o mesmo contrato de falha. IaC usa checks embutidos no binário (`--skip-check-update`), sem download de regras móveis. O snapshot não executa Dockerfile, Terraform ou dependências. Imagens são recuperadas somente de namespaces públicos allowlisted (`docker.io/library/` e `ghcr.io/cosmess/`), com digest SHA-256 obrigatório, plataforma linux/amd64 e limite de 500 MB. Não há Docker socket, daemon, build ou execução de imagem.
+
+Container/IaC são opt-in; quando solicitados tornam-se obrigatórios, inclusive no agregador. Falha, timeout, ausência de alvos/checks ou artifact inválido nunca aprova. A análise de imagem grava o digest analisado em `Scanner.image_digest`; não publica URLs de registry nem metadata livre. O campo opcional é introduzido antes da primeira release pública do contrato v1. Fingerprints de container incluem digest, pacote/versão/advisory; IaC inclui regra e caminho.
+
+Os exemplos IaC são Dockerfiles locais. A referência de imagem veio do [catálogo oficial docker-library](https://github.com/docker-library/repo-info/blob/master/repos/alpine/tag-details.md): Alpine 3.24.4 linux/amd64, digest `sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b`. A análise real encontrou vulnerabilidades; isso é controle positivo, não imagem recomendada ou exemplo de zero findings. Nenhum alvo externo foi submetido a testes ativos.
+
+Release: SemVer 0.1.0, wheel/sdist e hashes; tag completa aponta ao commit integrado após CI. Releases imutáveis devem estar habilitadas no GitHub antes da publicação. Não haverá tag móvel v0/v1, alteração de tag existente ou sobrescrita de assets. Assinatura/proveniência avançada permanece M4. A revisão de licenças é registrada separadamente; não equivale a certificação de conformidade.

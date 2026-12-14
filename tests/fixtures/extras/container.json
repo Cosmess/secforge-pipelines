@@ -1,0 +1,31 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "Results": [
+    {
+      "Target": "image/packages",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.37.0-r31",
+          "Severity": "HIGH"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-140044",
+          "PkgName": "busybox-binsh",
+          "InstalledVersion": "1.37.0-r31",
+          "Severity": "HIGH"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "Severity": "HIGH"
+        }
+      ]
+    }
+  ]
+}

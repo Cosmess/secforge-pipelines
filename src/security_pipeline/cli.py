@@ -29,6 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--policy", type=Path, default=ASSETS / "default.yml")
     child.add_argument("--profile", choices=["default"], default="default")
     child.add_argument("--timeout", type=float, default=120)
+    child.add_argument("--iac", action="store_true")
+    child.add_argument("--container-image", help="Imagem permitida fixada por digest")
     child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("normalize", help="Importa JSON; não atesta execução")
     child.add_argument("--input", required=True, type=Path)
@@ -61,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
                     Toolchain.model_validate(read_json(args.toolchain)),
                     args.timeout,
                     policy_path=args.policy,
+                    iac=args.iac,
+                    container_image=args.container_image,
                 )
                 publish(result, args.output)
             elif args.command == "normalize":

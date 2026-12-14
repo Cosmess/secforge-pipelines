@@ -33,7 +33,8 @@
       "reason": null,
       "engine": null,
       "binary_digest": null,
-      "rules_digest": null
+      "rules_digest": null,
+      "image_digest": null
     }
   ],
   "findings": [

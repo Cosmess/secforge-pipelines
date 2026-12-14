@@ -62,7 +62,7 @@ def install(scanner: str, destination: Path) -> Path:
 def main() -> None:
     scanner = os.environ["SECFORGE_SCANNER"]
     destination = Path(os.environ["RUNNER_TEMP"]) / "secforge-tools" / scanner
-    executable = install(scanner, destination)
+    executable = install("sca" if scanner in {"container", "iac"} else scanner, destination)
     digest = "sha256:" + hashlib.sha256(executable.read_bytes()).hexdigest()
     tool = {"path": str(executable), "sha256": digest}
     # Os jobs executam apenas o scanner selecionado; entradas restantes não são executadas.

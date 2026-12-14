@@ -82,6 +82,8 @@ def scan(
     timeout: float = 120,
     policy_path: Path = ASSETS / "default.yml",
     scanner_ids: tuple[ScannerId, ...] = SCANNERS,
+    iac: bool = False,
+    container_image: str | None = None,
 ) -> Report:
     repo = repo.resolve(strict=True)
     if not repo.is_dir():
@@ -160,6 +162,21 @@ def scan(
                 ),
                 file=sys.stderr,
             )
+    if iac or container_image is not None:
+        from security_pipeline.extras import execute_extra
+
+        for capability, enabled in (("iac", iac), ("container", container_image is not None)):
+            if enabled:
+                scanner_result, extra_findings = execute_extra(
+                    capability,  # type: ignore[arg-type]
+                    repo,
+                    toolchain.sca,
+                    timeout,
+                    container_image,
+                )
+                report.scanners.append(scanner_result)
+                report.findings.extend(extra_findings)
+                report.requested_scanners.append(capability)
     report.gate = evaluate(report, policy, datetime.now(UTC))
     return report
 

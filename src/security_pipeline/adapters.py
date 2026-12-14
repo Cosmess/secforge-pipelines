@@ -10,7 +10,13 @@ from typing import Any, Literal
 from security_pipeline.models import Finding, Location, Severity
 
 ScannerId = Literal["semgrep", "sca", "gitleaks"]
-VERSIONS = {"semgrep": "1.145.0", "sca": "0.77.0", "gitleaks": "8.30.0"}
+VERSIONS = {
+    "semgrep": "1.145.0",
+    "sca": "0.77.0",
+    "gitleaks": "8.30.0",
+    "container": "0.77.0",
+    "iac": "0.77.0",
+}
 
 
 def identifier(value: Any) -> str:
