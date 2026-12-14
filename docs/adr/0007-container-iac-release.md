@@ -1,6 +1,6 @@
 # ADR 0007 — Container/IaC e primeira release
 
-Data: 14/12/2026. Estado: em validação M3.
+Data: 14/12/2026. Estado: aceita; release v0.1.0 publicada e verificada como imutável.
 
 Decisão: manter Trivy 0.77.0 para image/config, com processos isolados e o mesmo contrato de falha. IaC usa checks embutidos no binário (`--skip-check-update`), sem download de regras móveis. O snapshot não executa Dockerfile, Terraform ou dependências. Imagens são recuperadas somente de namespaces públicos allowlisted (`docker.io/library/` e `ghcr.io/cosmess/`), com digest SHA-256 obrigatório, plataforma linux/amd64 e limite de 500 MB. Não há Docker socket, daemon, build ou execução de imagem.
 

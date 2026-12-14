@@ -104,7 +104,12 @@ M3 documentado na seção seguinte.
 - [x] README/quickstart/cobertura/configuração/política/troubleshooting, ADR 0007, threat model e revisão de licenças atualizados.
 - [x] Wheel/sdist 0.1.0 construídos duas vezes e comparados byte a byte; SHA256SUMS gerado. A primeira seleção incluiu o .gitignore criado pelo uv e foi corrigida para comparar somente distribuições.
 - [x] GitHub confirmou releases imutáveis habilitadas antes da publicação. Publicação tem job de escrita isolado e só roda em dispatch/main, sem sobrescrever tags/assets.
-- [ ] CI final, integração do PR #5 e publicação efetiva da release.
+- [x] CI final aprovado: [qualidade](https://github.com/Cosmess/secforge-pipelines/actions/runs/49370800196), [demos](https://github.com/Cosmess/secforge-pipelines/actions/runs/49370800231) e [build reproduzível](https://github.com/Cosmess/secforge-pipelines/actions/runs/49370800264).
+- [x] PR #5 integrado à main; tag v0.1.0 aponta para eafee30b350976463dcbb89cef3bfb2451802cfc.
+- [x] [Release v0.1.0 publicada e imutável](https://github.com/Cosmess/secforge-pipelines/releases/tag/v0.1.0), [publicação aprovada](https://github.com/Cosmess/secforge-pipelines/actions/runs/49371112378).
+- [x] Hashes dos três assets publicados conferidos com a API e SHA256SUMS; wheel publicado instalado em ambiente limpo com versão 0.1.0, CLI e política válidos. Metadados de verificação em docs/release-v0.1.0.json.
+
+Critérios de aceite M3 concluídos. O MVP M0–M3 está publicado; M4 permanece não iniciado.
 
 A imagem de laboratório é um controle positivo com vulnerabilidades conhecidas, não uma recomendação de uso. Os nomes de registry permitidos são restritos; alteração de allowlist exige mudança central revisada. A cobertura IaC demonstrada é Dockerfile. A política default continua exigindo SAST/SCA/secrets, mais qualquer capacidade adicional solicitada.
 
