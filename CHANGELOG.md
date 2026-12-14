@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.1.0 — MVP M0–M3
+
+- Trivy image/config com digest/namespace allowlisted, checks embutidos e integração opt-in obrigatória no gate.
+- Exemplos IaC e imagem de referência exercitados realmente, sem build, Docker socket ou execução.
+- Quickstart, tabela de cobertura, configuração, política, troubleshooting, threat model e revisão de licenças.
+- Build reproduzível de wheel/sdist, manifesto SHA256SUMS e publicação GitHub imutável, sem tags móveis.
+- Mantidos JSON v1, scanner status explícito, redação e falha fechada; sem funcionalidades M4 nesta release.
+
 ## Não publicado — M2
 
 - Workflows reutilizáveis SAST/SCA/secrets, core fixado em checkout separado e ferramentas verificadas por hash.

@@ -42,6 +42,10 @@ name: Pipeline de segurança
         type: boolean
         required: false
         default: false
+      container-image:
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -54,7 +58,7 @@ jobs:
       artifact-prefix: ${{ inputs.artifact-prefix }}
       timeout: ${{ inputs.timeout }}
       enabled: ${{ inputs.sast }}
-      unsupported: ${{ inputs.container_scanning || inputs.iac_scanning }}
+      unsupported: false
   sca:
     uses: ./.github/workflows/sca.yml
     with:
@@ -64,7 +68,7 @@ jobs:
       artifact-prefix: ${{ inputs.artifact-prefix }}
       timeout: ${{ inputs.timeout }}
       enabled: ${{ inputs.sca }}
-      unsupported: ${{ inputs.container_scanning || inputs.iac_scanning }}
+      unsupported: false
   secrets:
     uses: ./.github/workflows/secrets.yml
     with:
@@ -74,13 +78,15 @@ jobs:
       artifact-prefix: ${{ inputs.artifact-prefix }}
       timeout: ${{ inputs.timeout }}
       enabled: ${{ inputs.secret_scanning }}
-      unsupported: ${{ inputs.container_scanning || inputs.iac_scanning }}
+      unsupported: false
   gate:
     name: Security Gate
     needs:
     - sast
     - sca
     - secrets
+    - container
+    - iac
     if: ${{ always() }}
     uses: ./.github/workflows/security-gate.yml
     with:
@@ -91,3 +97,29 @@ jobs:
       sca-result: ${{ needs.sca.result }}
       gitleaks-artifact: ${{ needs.secrets.outputs.artifact-id }}
       gitleaks-result: ${{ needs.secrets.result }}
+      container-artifact: ${{ needs.container.outputs.artifact-id }}
+      container-result: ${{ needs.container.result }}
+      container_scanning: ${{ inputs.container_scanning }}
+      iac-artifact: ${{ needs.iac.outputs.artifact-id }}
+      iac-result: ${{ needs.iac.result }}
+      iac_scanning: ${{ inputs.iac_scanning }}
+  container:
+    if: ${{ inputs.container_scanning }}
+    uses: ./.github/workflows/container.yml
+    with:
+      language: ${{ inputs.language }}
+      profile: ${{ inputs.profile }}
+      repo-path: ${{ inputs.repo-path }}
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      timeout: ${{ inputs.timeout }}
+      container-image: ${{ inputs.container-image }}
+  iac:
+    if: ${{ inputs.iac_scanning }}
+    uses: ./.github/workflows/iac.yml
+    with:
+      language: ${{ inputs.language }}
+      profile: ${{ inputs.profile }}
+      repo-path: ${{ inputs.repo-path }}
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      timeout: ${{ inputs.timeout }}
+      container-image: ${{ inputs.container-image }}

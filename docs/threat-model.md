@@ -1,5 +1,15 @@
 # Modelo de ameaças inicial — M0
 
+## Atualização M3
+
+Novas entradas: Dockerfiles/IaC e manifests/camadas de imagens públicas por digest. Não há execução de imagem, acesso ao socket Docker, Terraform apply ou scripts do consumidor. Imagens ficam limitadas a namespaces centrais allowlisted, SHA-256 obrigatório, plataforma linux/amd64, tamanho máximo de 500 MB e timeout. Regra IaC embutida acompanha o hash do binário Trivy; atualizações móveis estão desativadas.
+
+Controles verificados: IaC seguro aprova; root em Dockerfile gera high e reprova; a imagem pública de referência produz 28 findings e gate fail. Parser rejeita ausência de checks, sumário parcial e status desconhecidos. Capacidade opt-in habilitada torna-se obrigatória no relatório e no agregador, inclusive em erro/download indisponível. Artifacts só carregam findings allowlisted e digest da imagem, nunca snippets/configuração bruta.
+
+Release é uma nova fronteira privilegiada: build em job contents:read, artefatos comparados byte a byte e hasheados, IDs produzidos pelo próprio job, publicador somente em dispatch/main com contents:write isolado. O publicador verifica checksums, origem e imutabilidade; não sobrescreve tag/asset. GitHub confirmou releases imutáveis habilitadas antes da publicação. Assinaturas/proveniência adicionais ficam para M4.
+
+Riscos residuais: vulnerabilidades no parser do scanner; imagem excessiva até o limite; base de vulnerabilidades variável; comprometimento do namespace/publicador; permissão administrativa para desativar políticas futuras. Os controles minimizam exposição e falham fechados, sem prometer ausência de vulnerabilidades ou autenticidade independente de todos os fornecedores.
+
 ## Atualização M2
 
 DFD atual: PR consumidor → checkout isolado → snapshot → scanner em runner efêmero → artifact redigido imutável → agregador sem privilégios → check obrigatório/summary. Em cada runner, core/regras/política vêm de segundo checkout fixado; artifacts não fornecem código executável. Não há job de deploy ou promoção com token privilegiado.
@@ -48,3 +58,5 @@ Fronteiras: PR/runner, fornecedor/runner e revisão/main. No M0 nenhum resultado
 | Supply chain | Pacote/Action adulterado | Lock/hashes, SHA verificado, revisão de atualização | Índice/bootstrap e imagens do runner confiados |
 
 Testes defensivos usam somente fixtures locais. Sem DAST, infraestrutura, Docker socket ou execução de alvos externos. Atualizar este documento ao introduzir cada fronteira futura.
+
+Publicação no GitHub Actions: a consulta da configuração de imutabilidade exige Administration:read, permissão que não é concedida ao publicador. A política deve ser verificada administrativamente antes do dispatch; o input booleano immutable-policy-confirmed registra essa pré-condição e o script exige seu valor verdadeiro. Após publicar, a API da release deve retornar immutable=true; caso contrário a execução falha. Não é usado token administrativo no job.

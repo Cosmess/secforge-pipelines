@@ -29,6 +29,16 @@ def evaluate(report: Report, policy: Policy, now: datetime) -> Gate:
         for name in policy.required_scanners
         if name not in scanners or scanners[name].status != "completed"
     ]
+    missing.extend(
+        s.id
+        for s in report.scanners
+        if s.required and s.status != "completed" and s.id not in missing
+    )
+    missing.extend(
+        name
+        for name in report.requested_scanners
+        if (name not in scanners or scanners[name].status != "completed") and name not in missing
+    )
     if missing:
         return Gate(
             status="incomplete",

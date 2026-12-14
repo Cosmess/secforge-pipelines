@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "221267f0-c970-4ca9-bf6f-1961677bac5e",
+  "generated_at": "2026-12-14T19:04:08.555955Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "aebd03ee21ecf42e23fe608d2575d17caa9b81f9",
+    "ref": "refs/pull/6/merge",
+    "run_id": "49367688504",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "default",
+    "version": "1.0.0",
+    "digest": "sha256:f0171ff370ec6566f6b41c36141b6be0a271de5f85f30f5f4fbdda04037966de"
+  },
+  "requested_scanners": [
+    "semgrep",
+    "sca",
+    "gitleaks",
+    "container"
+  ],
+  "scanners": [
+    {
+      "id": "semgrep",
+      "version": "1.145.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 5613,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "semgrep",
+      "binary_digest": "sha256:a76c66f59d97fc14a2254318dfd88c68cb776708052b725d8f90a4c837c5e9d7",
+      "rules_digest": "sha256:3d2fcac21e272245ee83156522a4a98791baa557b9badd5f7603669fc4ba8860",
+      "image_digest": null
+    },
+    {
+      "id": "sca",
+      "version": "0.77.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 5301,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "trivy",
+      "binary_digest": "sha256:ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37",
+      "rules_digest": "sha256:92a69ce8971c61ed05eb044fd0b8442fd4079df6697fe6ff8644caf9dd8218a2",
+      "image_digest": null
+    },
+    {
+      "id": "gitleaks",
+      "version": "8.30.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 784,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "gitleaks",
+      "binary_digest": "sha256:8b6fd684fcd5b4ebe39b68abb072ce59e1063ce7ed4abd556157697845f1f088",
+      "rules_digest": "sha256:6fee8cb6cd5a4772d962c1acbecd1f4c37a7a25454e09b3e7cd903235d3f1973",
+      "image_digest": null
+    },
+    {
+      "id": "container",
+      "version": "0.77.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 5991,
+      "findings_count": 28,
+      "reason": null,
+      "engine": "trivy",
+      "binary_digest": "sha256:ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37",
+      "rules_digest": "sha256:92a69ce8971c61ed05eb044fd0b8442fd4079df6697fe6ff8644caf9dd8218a2",
+      "image_digest": "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b"
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:04378efb389eaeb102190f243141a2ca145da5b8c21169d1fdfbacf195d0e178",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-107496",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-107496"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:1a4d4bbca9faf00a463e7be2062c62c960b8cc786bf9a2d5cabb73d11ea0c590",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-88823",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-88823"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:25e6b3f4713c8ace227e2bd45013052fb15225d907722fac6032f5a91ee4d52c",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-140044",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-140044"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:486c6c399ea94afc2fe89011529357e8ccedfd5ad9e030202034e18b38db83c0",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-84786",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-84786"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:52b3a1c2a3b6ee7e22b04111ec4d090a715388e75de74dbb4d5d13a6d5691e80",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-84785",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-84785"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:5fc0c982eb1b5151b04bee6fc7987fbc02cd6412baed5304342b811f587ea715",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-88822",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-88822"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:618dd0be87c97a374929bfff27d6e54f0286d8d4e1821f60bf310ad7ef459faf",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-140044",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-140044"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:6dc9c09c547475ba8818d6a6d38d535f22fe28bf79fd2efb0cca30b92d76381c",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-120666",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-120666"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:76cf8ecefce766d9e01fafb8f22932780f2f5b420a71c8f0ede539c295ce0c93",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-107493",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-107493"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:7edf8ab253eacef01cea43481052d805cc98a892ce1331c9f49a08259d3fca32",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-95691",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-95691"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:83f2b9ace01c4353d9534403e3b6f5aae5ffb76a02af5dd51a531097823e372d",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-121482",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-121482"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:8b091cd54d154ea01418a99d0ec15d7d51cc00699b2e4c49bcb57047d8c96506",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-84785",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-84785"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:9388fa7e9c8139f0d94a9f45ec55632cf0852f1e1ae451d06ace5a69703307c5",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-95692",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-95692"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:a395e143730d7e429c55299fdbbdd741e0f468b4aa8b49d654af59742a158683",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-107496",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-107496"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:a3b53611ec9ec4b5ccac36f8f8c8504ed4878c99f8cca51c009529d147112d76",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-84786",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-84786"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:a513b40c6a5bb95accf86e58ceb9a90dde8bb4a79eaf546fb79f375cee24af0f",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-107494",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-107494"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:a9222afc2816e072f3b7d6db6c097027e081559d17daa47197a9ca54d43d9c6b",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-107494",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-107494"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:aebce302d0ab18796cc91302bc985bc37e3b6335ebd73acda7e95f16f6984995",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-120666",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-120666"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:b27ca9adde0572a4daeff72995598fdd5d6948f7e9a1f6989a998f8e7a3fcd8c",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-124709",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-124709"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:bb8684613e332314820f944ca2f801ae1894da42ea2c47029383152be82a828d",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-107493",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-107493"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:c23d9153572e4486ff43824529b260fa58c858bf8cdc59f1a230573ecfdd243b",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-88822",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-88822"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:c48d9a9b8ee6bafa9fca8b851f65104a94cb8924f5f51d6f5263a8ef14e0e44a",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-95691",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-95691"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:cafe63da9bd09f5fec154ad116ce82625e03dd0b5e308a7f0bdd16e7c3c2ef45",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-140044",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-140044"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:d44784b75515852663657a741d58035b0f16497e900ac9706761e113c873c741",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-4738",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-4738"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:e6da152f95ef2bc85790e77eca4060b1d61b8b4fbcd72f0792dd1217937f6373",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-121482",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-121482"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:e6f0844d1b10681bebcdfbcfeb8792f5768a01e8cbb19ad9c8b92f3590c89297",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-95692",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-95692"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:ebd68e4046e74dbb5e125feedbfed3fbdcfac9af18e2bac18a69f72aea97a66b",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-88823",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-88823"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:f1741b5abeb1ae16317ff9a31b75ab7ce90469ed4702ec792f44875aa6f7a13b",
+      "scanner_id": "container",
+      "category": "container",
+      "rule_id": "CVE-2026-124709",
+      "title": "Vulnerabilidade na imagem analisada",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-124709"
+      ],
+      "location": {
+        "path": "image/packages",
+        "line": null
+      },
+      "remediation": "Atualizar a imagem por digest revisado.",
+      "confidence": "unknown"
+    }
+  ],
+  "gate": {
+    "status": "fail",
+    "reasons": [
+      "threshold_exceeded:high",
+      "threshold_exceeded:medium"
+    ],
+    "exceptions_applied": []
+  }
+}

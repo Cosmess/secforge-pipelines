@@ -65,6 +65,7 @@ class Scanner(Contract):
     engine: Literal["semgrep", "trivy", "gitleaks"] | None = None
     binary_digest: Digest | None = None
     rules_digest: Digest | None = None
+    image_digest: Digest | None = None
 
 
 class Location(Contract):

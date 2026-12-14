@@ -1,4 +1,6 @@
-# Arquitetura atual — M2
+# Arquitetura atual — M3 / v0.1.0
+
+Container e IaC usam Trivy image/config em processos separados, sem Docker socket/build/execução de imagem. Jobs opt-in tornam-se dependências obrigatórias do agregador quando habilitados. O core verifica imagens por digest/namespace e usa checks IaC embutidos no binário fixado. A release constrói wheel/sdist duas vezes em job de leitura; só o publicador de main recebe contents:write e exige imutabilidade antes de criar tag/assets. ADR 0007 detalha limites e decisões.
 
 O workflow central reutilizável chama três jobs isolados e um gate final com nome estável. Cada scanner carrega core/regras/política por segundo checkout imutável e publica relatório canônico redigido. O módulo `github` agrega apenas artifacts selecionados por IDs dos produtores da chamada, confronta origem/versão/política/regras e exige sucesso dos jobs antes de avaliar o gate. O consumidor nunca fornece scripts de decisão. ADR 0006 e `github-integration.md` descrevem a fronteira e a configuração administrativa necessária.
 

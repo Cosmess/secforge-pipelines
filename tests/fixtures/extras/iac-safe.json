@@ -1,0 +1,152 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "Results": [
+    {
+      "Target": "Dockerfile",
+      "MisconfSummary": {
+        "Successes": 27,
+        "Failures": 0
+      },
+      "Misconfigurations": [
+        {
+          "ID": "DS-0001",
+          "Status": "PASS",
+          "Severity": "MEDIUM"
+        },
+        {
+          "ID": "DS-0002",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0004",
+          "Status": "PASS",
+          "Severity": "MEDIUM"
+        },
+        {
+          "ID": "DS-0005",
+          "Status": "PASS",
+          "Severity": "LOW"
+        },
+        {
+          "ID": "DS-0006",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        },
+        {
+          "ID": "DS-0007",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        },
+        {
+          "ID": "DS-0008",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        },
+        {
+          "ID": "DS-0009",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0010",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        },
+        {
+          "ID": "DS-0011",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        },
+        {
+          "ID": "DS-0012",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        },
+        {
+          "ID": "DS-0013",
+          "Status": "PASS",
+          "Severity": "MEDIUM"
+        },
+        {
+          "ID": "DS-0014",
+          "Status": "PASS",
+          "Severity": "LOW"
+        },
+        {
+          "ID": "DS-0015",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0016",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0017",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0019",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0020",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0021",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0022",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0023",
+          "Status": "PASS",
+          "Severity": "MEDIUM"
+        },
+        {
+          "ID": "DS-0025",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0026",
+          "Status": "PASS",
+          "Severity": "LOW"
+        },
+        {
+          "ID": "DS-0027",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0029",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0030",
+          "Status": "PASS",
+          "Severity": "HIGH"
+        },
+        {
+          "ID": "DS-0031",
+          "Status": "PASS",
+          "Severity": "CRITICAL"
+        }
+      ]
+    }
+  ]
+}

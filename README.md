@@ -1,9 +1,11 @@
 # SecForge Pipelines
 
-Biblioteca open source de segurança como código. **M0, M1 e M2 implementados**: contratos v1,
-CLI local, Semgrep/SCA/Gitleaks, gate determinístico e workflows reutilizáveis com bootstrap
-confiável e agregação por IDs de artifacts. O MVP com container/IaC e release é a entrega M3.
+Biblioteca open source de segurança como código. **MVP v0.1.0 — M0 a M3**: contratos v1, CLI local, Semgrep/SCA/Gitleaks,
+Trivy image/config opt-in, gate determinístico e workflows reutilizáveis com bootstrap
+confiável e agregação por IDs de artifacts.
 Licença Apache-2.0 preservada.
+
+Comece pelo [quickstart](docs/getting-started.md). Consulte a [cobertura e limitações](docs/scanner-support.md), [configuração/política](docs/configuration.md), [troubleshooting](docs/troubleshooting.md) e [revisão de licenças](docs/licenses.md). A distribuição está na [release v0.1.0](https://github.com/Cosmess/secforge-pipelines/releases/tag/v0.1.0).
 
 ## Instalar e verificar o core
 
@@ -107,3 +109,9 @@ Sem alvos SAST/manifests SCA suportados, o gate fica incompleto. Gitleaks examin
 sem histórico Git. Nenhum resultado comprova ausência de vulnerabilidades.
 
 Para integrar no GitHub, copie [o chamador fixado por SHA](examples/github-consumer/security.yml) e configure o check obrigatório conforme [o guia de integração](docs/github-integration.md). Não herde secrets nem execute scripts do PR para tomar decisões de política.
+
+## Container e IaC
+
+Ative `iac_scanning: true` no workflow ou `--iac` na CLI. Container exige `container_scanning: true` e `container-image` por digest (CLI: `--container-image`). Namespaces permitidos: `docker.io/library/` e `ghcr.io/cosmess/`; plataforma linux/amd64, máximo 500 MB. Nenhuma imagem é executada, não há build ou Docker socket. Capacidades habilitadas passam a ser obrigatórias no gate. A imagem de referência dos testes tem vulnerabilidades conhecidas e não é recomendação de uso.
+
+A release v0.1.0 usa wheel/sdist reproduzíveis e SHA256SUMS. O workflow de publicação só permite main e exige releases imutáveis habilitadas no GitHub. Tags existentes não são movidas nem assets sobrescritos. SBOM, DAST, assinatura/proveniência avançada e demais itens M4 permanecem fora desta versão.

@@ -31,12 +31,12 @@ def test_actions_and_core_are_immutable():
 def test_aggregation_uses_producer_ids_and_runs_after_failure():
     pipeline = yaml.safe_load((ROOT / ".github/workflows/security-pipeline.yml").read_text())
     assert pipeline["jobs"]["gate"]["if"] == "${{ always() }}"
-    assert set(pipeline["jobs"]["gate"]["needs"]) == {"sast", "sca", "secrets"}
+    assert set(pipeline["jobs"]["gate"]["needs"]) == {"sast", "sca", "secrets", "container", "iac"}
     gate = yaml.safe_load((ROOT / ".github/workflows/security-gate.yml").read_text())
     downloads = [
         s for s in gate["jobs"]["gate"]["steps"] if "download-artifact@" in s.get("uses", "")
     ]
-    assert len(downloads) == 3
+    assert len(downloads) == 5
     for step in downloads:
         assert "artifact-ids" in step["with"]
         assert " != ''" in step["if"]

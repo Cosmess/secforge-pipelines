@@ -1,5 +1,7 @@
 # Contratos v1
 
+M3/v0.1.0 acrescenta `Scanner.image_digest` opcional para registrar a identidade imutável da imagem analisada. O campo foi incorporado antes da primeira release pública do contrato. Container/IaC habilitados são scanners obrigatórios adicionais; o gate também verifica sua conclusão e presença no relatório. Os demais campos e enums v1 foram preservados.
+
 Atualização M1: o gate agora verifica contagens, duplicatas e digest da política, recalcula o status e aplica exceções confiáveis não expiradas. Scanners possuem `engine`, `binary_digest` e `rules_digest` opcionais; fixtures/schemas foram atualizados. Ver ADR 0005 para compatibilidade e estratégia de fingerprint. Relatórios não autenticam origem por si só.
 
 Schemas: `schemas/report.v1.schema.json` e `schemas/policy.v1.schema.json`, Draft 2020-12. A fonte é `src/security_pipeline/models.py`; execute `scripts/export_schemas.py` após alterar os modelos e revise o diff. Propriedades desconhecidas são recusadas, inclusive em objetos aninhados. Consumidores devem habilitar a validação de formatos para `date-time`.
