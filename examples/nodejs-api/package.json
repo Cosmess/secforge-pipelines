@@ -1,0 +1,7 @@
+{
+  "name": "secforge-nodejs-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": { "is-number": "7.0.0" }
+}

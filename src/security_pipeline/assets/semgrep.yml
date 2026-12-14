@@ -6,3 +6,18 @@ rules:
     pattern: exec(...)
     metadata:
       cwe: [CWE-95]
+  - id: javascript-eval
+    languages: [javascript, typescript]
+    message: Avaliação dinâmica exige revisão.
+    severity: ERROR
+    pattern: eval(...)
+  - id: java-process
+    languages: [java]
+    message: Execução de processo exige revisão.
+    severity: ERROR
+    pattern: Runtime.getRuntime().exec(...)
+  - id: csharp-process
+    languages: [csharp]
+    message: Execução de processo exige revisão.
+    severity: ERROR
+    pattern: System.Diagnostics.Process.Start(...)

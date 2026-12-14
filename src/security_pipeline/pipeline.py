@@ -81,6 +81,7 @@ def scan(
     toolchain: Toolchain,
     timeout: float = 120,
     policy_path: Path = ASSETS / "default.yml",
+    scanner_ids: tuple[ScannerId, ...] = SCANNERS,
 ) -> Report:
     repo = repo.resolve(strict=True)
     if not repo.is_dir():
@@ -97,7 +98,7 @@ def scan(
         home.mkdir()
         snapshot(repo, checkout)
         (checkout / ".semgrepignore").write_text("", encoding="utf-8")
-        for scanner in SCANNERS:
+        for scanner in scanner_ids:
             started = time.monotonic()
             status = "failed"
             findings = []
