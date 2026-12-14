@@ -17,3 +17,5 @@
 Logs estruturados não incluem stdout/stderr bruto do scanner. Use report_id, scanner, status e duração para correlacionar a execução. Relatórios podem conter caminhos relativos e identificadores de regras/pacotes; trate artifacts conforme a visibilidade do repositório.
 
 Na v0.1.0, IaC é explicitamente restrito a Dockerfile (--misconfig-scanners=dockerfile), o formato exercitado nos controles. Outros formatos só serão habilitados com testes e revisão próprios. Em tentativas de container que falharam antes da análise, image_digest registra o alvo solicitado e não comprova conclusão.
+
+Reexecução: use a chamada completa do workflow de segurança. Repetir somente jobs com falha mistura artifacts de tentativas diferentes e é rejeitado pelo agregador. Nomes de artifacts incluem run_attempt para preservar evidências anteriores sem colisão ou sobrescrita.

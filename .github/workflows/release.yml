@@ -39,7 +39,7 @@ jobs:
       id: publish
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
-        name: release-dist
+        name: release-dist-attempt-${{ github.run_attempt }}
         path: release-dist/
         retention-days: 7
         if-no-files-found: error

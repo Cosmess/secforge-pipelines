@@ -93,7 +93,7 @@ jobs:
       if: ${{ always() }}
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
-        name: ${{ inputs.artifact-prefix }}-${{ inputs.scanner }}
+        name: ${{ inputs.artifact-prefix }}-${{ inputs.scanner }}-attempt-${{ github.run_attempt }}
         path: ${{ runner.temp }}/secforge-output/report.json
         retention-days: 7
         if-no-files-found: error

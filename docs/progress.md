@@ -113,3 +113,5 @@ Próximo milestone: M4, fora do escopo desta etapa.
 Validação adicional: wheel instalado em ambiente virtual limpo, CLI --help e validação da política aprovados. O build reproduzível foi aprovado também no GitHub (run 49368746280). O publicador usa somente contents:write, com verificação administrativa prévia da política imutável e conferência immutable=true após publicação.
 
 Regressão defensiva: capacidades solicitadas não podem ser rebaixadas alterando required=false no relatório. O agregador recusa o campo adulterado e o gate exige conclusão de cada capacidade solicitada. Teste específico aprovado.
+
+Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate falharam corretamente. A revisão adiciona run_attempt aos nomes de artifacts para permitir reexecução completa sem sobrescrever evidências; o agregador mantém a rejeição de tentativas misturadas.
