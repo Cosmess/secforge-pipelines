@@ -12,7 +12,10 @@ Data de referência: 14/12/2026, America/Sao_Paulo. Escopo autorizado: exclusiva
 - [x] CLI --help, validação JSON de relatório/política e erros estruturados sem refletir entrada.
 - [x] CI de Ruff, formatação, mypy, pytest/cobertura, schemas, actionlint e zizmor.
 - [x] README com execução local/GitHub, SECURITY.md, threat model e CODEOWNERS.
-- [ ] Instalação a partir de clone limpo e evidência remota final (em verificação).
+- [x] Instalação a partir de clone limpo local: `uv sync --frozen`, ajuda, validação das duas fixtures, Ruff, mypy, 35 testes e comparação de schemas passaram.
+- [x] Evidência remota: [CI #1](https://github.com/Cosmess/secforge-pipelines/actions/runs/49357317578) concluiu com `success` para o commit `67ee4a0` no [PR #1](https://github.com/Cosmess/secforge-pipelines/pull/1), incluindo todos os checks em Linux.
+
+Critérios técnicos de aceite M0 atendidos. PR aberto para revisão do mantenedor, sem merge automático.
 
 ## Resultados locais reais
 
@@ -38,4 +41,4 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-Concluir a verificação limpa e evidências do PR M0. Revisar e mesclar via PR, com decisão do mantenedor. Somente após aceite e nova autorização iniciar M1, começando por casos de falha, loader YAML limitado e fixtures reais sanitizadas. M1–M4 não iniciados.
+A instalação limpa foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. Revisar e mesclar o PR M0, com decisão do mantenedor; configurar rulesets e revisão CODEOWNERS no GitHub. Somente após aceite e nova autorização iniciar M1, começando por casos de falha, loader YAML limitado e fixtures reais sanitizadas. M1–M4 não iniciados.
