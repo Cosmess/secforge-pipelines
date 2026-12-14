@@ -35,7 +35,21 @@ def parse_extra(
             summary = result.get("MisconfSummary")
             if not isinstance(summary, dict):
                 raise ValueError("missing_check_summary")
+            successes, failures = summary.get("Successes"), summary.get("Failures")
+            if (
+                type(successes) is not int
+                or type(failures) is not int
+                or successes < 0
+                or failures < 0
+                or successes + failures == 0
+            ):
+                raise ValueError("invalid_check_summary")
+            items = result.get("Misconfigurations") or []
+            if sum(item.get("Status") == "FAIL" for item in items) != failures:
+                raise ValueError("partial_check_output")
             for item in result.get("Misconfigurations") or []:
+                if item["Status"] not in {"PASS", "FAIL"}:
+                    raise ValueError("unknown_check_status")
                 if item["Status"] != "FAIL":
                     continue
                 rule = identifier(item["ID"])

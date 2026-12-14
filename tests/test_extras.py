@@ -82,6 +82,19 @@ def test_missing_check_summary_and_digest():
         parse_extra("container", fixture("container"))
 
 
+@pytest.mark.parametrize("mode", ["empty", "partial", "unknown"])
+def test_iac_checks_fail_closed(mode):
+    d = fixture("iac-safe")
+    if mode == "empty":
+        d["Results"][0]["MisconfSummary"] = {"Successes": 0, "Failures": 0}
+    elif mode == "partial":
+        d["Results"][0]["MisconfSummary"]["Failures"] = 1
+    else:
+        d["Results"][0]["Misconfigurations"][0]["Status"] = "UNKNOWN"
+    with pytest.raises(ValueError):
+        parse_extra("iac", d)
+
+
 @pytest.mark.parametrize("status", ["failed", "skipped", "timeout", "not_applicable"])
 def test_requested_extra_is_mandatory(status):
     r, p = base_report()
