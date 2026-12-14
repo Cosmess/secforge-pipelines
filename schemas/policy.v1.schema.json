@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "fail_on_required_scanner_error": {
+          "const": true,
+          "title": "Fail On Required Scanner Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fail_on_required_scanner_error"
+      ],
+      "title": "Execution",
+      "type": "object"
+    },
+    "PolicyException": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "justification": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "approved_by": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Approved By",
+          "type": "string"
+        },
+        "approval_reference": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Approval Reference",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?Z$",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "ticket": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Ticket",
+          "type": "string"
+        },
+        "policy_id": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "fingerprint",
+        "justification",
+        "owner",
+        "approved_by",
+        "approval_reference",
+        "expires_at",
+        "ticket",
+        "policy_id"
+      ],
+      "title": "PolicyException",
+      "type": "object"
+    },
+    "Secrets": {
+      "additionalProperties": false,
+      "properties": {
+        "block_on_detection": {
+          "const": true,
+          "title": "Block On Detection",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "block_on_detection"
+      ],
+      "title": "Secrets",
+      "type": "object"
+    },
+    "Thresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "critical": {
+          "minimum": 0,
+          "title": "Critical",
+          "type": "integer"
+        },
+        "high": {
+          "minimum": 0,
+          "title": "High",
+          "type": "integer"
+        },
+        "medium": {
+          "minimum": 0,
+          "title": "Medium",
+          "type": "integer"
+        },
+        "unknown": {
+          "minimum": 0,
+          "title": "Unknown",
+          "type": "integer"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "info": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Info"
+        }
+      },
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "unknown"
+      ],
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "title": "Version",
+      "type": "string"
+    },
+    "required_scanners": {
+      "items": {
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Required Scanners",
+      "type": "array"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    },
+    "secrets": {
+      "$ref": "#/$defs/Secrets"
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution"
+    },
+    "exceptions": {
+      "items": {
+        "$ref": "#/$defs/PolicyException"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "required_scanners",
+    "thresholds",
+    "secrets",
+    "execution",
+    "exceptions"
+  ],
+  "title": "Policy",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

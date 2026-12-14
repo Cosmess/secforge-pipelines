@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "b5837d35-c00f-4de3-a53e-9819df0fa028",
+  "generated_at": "2026-12-14T18:00:00Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "local",
+    "repository_id": null,
+    "repository": null,
+    "commit_sha": null,
+    "ref": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "policy": {
+    "id": "default",
+    "version": "1.0.0",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "requested_scanners": [
+    "semgrep",
+    "sca",
+    "gitleaks"
+  ],
+  "scanners": [
+    {
+      "id": "semgrep",
+      "version": "synthetic-fixture",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 0,
+      "findings_count": 1,
+      "reason": null
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "scanner_id": "semgrep",
+      "category": "sast",
+      "rule_id": "synthetic-rule",
+      "title": "Ocorrência sintética para teste de contrato",
+      "severity": "high",
+      "cwe": [
+        "CWE-89"
+      ],
+      "cve": [],
+      "location": {
+        "path": "src/example.py",
+        "line": 12
+      },
+      "remediation": "Usar consultas parametrizadas",
+      "confidence": "medium"
+    }
+  ],
+  "gate": {
+    "status": "incomplete",
+    "reasons": [
+      "Fixture sintética; scanners obrigatórios ausentes. Não houve execução."
+    ],
+    "exceptions_applied": []
+  }
+}
