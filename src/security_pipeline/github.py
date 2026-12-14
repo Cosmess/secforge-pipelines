@@ -152,6 +152,7 @@ def aggregate(
                 or imported.fingerprint_strategy_version != result.fingerprint_strategy_version
                 or len(imported.scanners) != 1
                 or imported.scanners[0].id != scanner
+                or not imported.scanners[0].required
                 or imported.scanners[0].version != VERSIONS[scanner]
                 or imported.scanners[0].engine
                 != (scanner if scanner in ("semgrep", "gitleaks") else "trivy")

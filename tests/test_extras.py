@@ -210,3 +210,19 @@ def test_extra_worker(tmp_path, monkeypatch):
     tools = Toolchain(semgrep=tool(), sca=tool(), gitleaks=tool())
     r = github.run_scanner(tmp_path, github.Inputs(), "iac", tools, True, github.github_source(ENV))
     assert r.scanners[0].id == "iac" and "iac" in r.requested_scanners
+
+
+def test_requested_capability_cannot_downgrade_required_flag():
+    r, p = base_report()
+    r.requested_scanners.append("iac")
+    r.scanners.append(
+        Scanner(
+            id="iac",
+            version="0.77.0",
+            required=False,
+            status="failed",
+            duration_ms=0,
+            findings_count=0,
+        )
+    )
+    assert evaluate(r, p, datetime.now(UTC)).status == "incomplete"

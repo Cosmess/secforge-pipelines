@@ -35,7 +35,9 @@ def evaluate(report: Report, policy: Policy, now: datetime) -> Gate:
         if s.required and s.status != "completed" and s.id not in missing
     )
     missing.extend(
-        name for name in report.requested_scanners if name not in scanners and name not in missing
+        name
+        for name in report.requested_scanners
+        if (name not in scanners or scanners[name].status != "completed") and name not in missing
     )
     if missing:
         return Gate(
