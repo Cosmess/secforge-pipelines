@@ -55,10 +55,13 @@ A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`
 - [x] Build local wheel/sdist concluído; os cinco assets centrais estão presentes no wheel.
 - [x] Evidências end-to-end reais canônicas em `docs/evidence/`: caso vulnerável reprovado (1 SAST, 43 SCA, 1 segredo; exit 1), caso final limpo sem findings aprovado (exit 0), scanner obrigatório ausente incompleto (exit 3).
 - [x] Valores sintéticos de segredo não aparecem em stdout/stderr publicados, JSON ou Markdown. Nenhum alvo de terceiros foi analisado.
-- [ ] CI do PR M1 e merge após os checks (em preparação).
+- [x] Clone limpo M1 (`/private/tmp/secforge-m1-clean`): instalação travada, ajuda, política, 98 testes e comparação de schemas passaram.
+- [x] [CI do PR #2](https://github.com/Cosmess/secforge-pipelines/actions/runs/49362037964) aprovado em Linux para `fc71bc7`, incluindo todos os checks de qualidade.
+
+Critérios técnicos M1 atendidos. O [PR #2](https://github.com/Cosmess/secforge-pipelines/pull/2) segue o fluxo autorizado de merge após checks. Esta atualização apenas registra evidências; sua execução de CI também deve passar antes de mesclar.
 
 Notas de execução: Semgrep precisou de Pydantic 2.11.7 em ambiente separado; lock com hashes reproduz a resolução testada. As versões Trivy inicialmente consultadas não estavam disponíveis no serviço de releases; foi adotada somente a versão real confirmada 0.77.0. Downloads Trivy/Gitleaks passaram pela comparação com checksums oficiais antes de executar. Uma tentativa de build sem acesso ao cache do uv falhou por permissão; repetida com acesso autorizado, concluiu. Resultados acima referem-se a execuções reais, não foram inferidos da cobertura.
 
 Limites M1: regra SAST inicial restrita a exec/Python, SCA realmente exercitada com requirements Python e Gitleaks sem histórico Git. Import offline não aprova execução. Não há baseline ativo, workflows reutilizáveis, container/IaC, quatro demos de linguagem ou release de MVP. A revisão de confiança do operador e proteção da política continua necessária.
 
-Próximo passo: concluir PR M1 e evidência de CI. Não iniciar M2 sem nova autorização.
+Próximo milestone: M2 (bootstrap confiável, workflows reutilizáveis, agregação de artifacts e quatro demos de linguagem). Não iniciar M2 sem nova autorização. O estado de merge definitivo pode ser consultado no PR #2.
