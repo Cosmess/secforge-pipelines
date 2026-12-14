@@ -1,5 +1,11 @@
 # Cobertura inicial e limitações — M1
 
+## Evolução M2 validada
+
+Semgrep agora inclui padrões mínimos de exec/Python, eval/JavaScript-TypeScript, Runtime.exec/Java e Process.Start/C#. Trivy foi exercitado com requirements, package-lock, pom.xml e packages.config; Gitleaks analisou os quatro diretórios. Todos os exemplos tiveram zero findings na execução registrada em `docs/evidence/m2-summary.json`. Isso não comprova cobertura completa dos ecossistemas, de todos os formatos de manifest ou de OWASP. Não houve build/restore de dependências.
+
+As limitações e o histórico abaixo referem-se à primeira integração M1. M2 mantém Gitleaks sem histórico Git, não adiciona container/IaC e não autoriza ausência de alvos como PASS. As regras são um conjunto pequeno de laboratório, não uma política SAST abrangente para produção.
+
 | Scanner | Versão testada | Cobertura implementada | Limitações |
 |---|---|---|---|
 | Semgrep CE | 1.145.0 | Regra central Python de execução dinâmica `exec` | Conjunto mínimo revisável; não representa cobertura completa de Python/OWASP. Sem regra para outras linguagens nesta etapa |

@@ -1,0 +1,16 @@
+name: Demo com falha conhecida M2
+'on':
+  pull_request:
+    branches:
+    - main
+    paths:
+    - .github/m2-negative.trigger
+permissions:
+  contents: read
+jobs:
+  positive:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: python
+      repo-path: examples/known-failure
+      artifact-prefix: demo-failure

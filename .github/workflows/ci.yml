@@ -49,4 +49,4 @@ jobs:
           GOTOOLCHAIN: local
         run: |
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
-          "$GOBIN/actionlint" -shellcheck= .github/workflows/ci.yml
+          "$GOBIN/actionlint" -shellcheck= .github/workflows/*.yml

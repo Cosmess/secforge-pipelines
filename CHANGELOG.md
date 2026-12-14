@@ -1,5 +1,12 @@
 # Histórico
 
+## Não publicado — M2
+
+- Workflows reutilizáveis SAST/SCA/secrets, core fixado em checkout separado e ferramentas verificadas por hash.
+- Agregação por IDs imutáveis de artifacts, correlação de origem e gate final fail-closed.
+- Exemplos estáticos Python, Node.js, Java e .NET com evidências reais de aprovação, reprovação e execução incompleta no GitHub.
+- Documentação de consumo/rulesets e testes de adulteração de artifacts e resultados de jobs.
+
 ## Não publicado — M1
 
 - Runner POSIX seguro com snapshot, integridade, limites e timeout.

@@ -1,0 +1,93 @@
+name: Pipeline de segurança
+'on':
+  workflow_call:
+    inputs:
+      language:
+        type: string
+        required: false
+        default: auto
+      profile:
+        type: string
+        required: false
+        default: default
+      repo-path:
+        type: string
+        required: false
+        default: .
+      artifact-prefix:
+        type: string
+        required: false
+        default: security
+      timeout:
+        type: number
+        required: false
+        default: 120
+      sast:
+        type: boolean
+        required: false
+        default: true
+      sca:
+        type: boolean
+        required: false
+        default: true
+      secret_scanning:
+        type: boolean
+        required: false
+        default: true
+      container_scanning:
+        type: boolean
+        required: false
+        default: false
+      iac_scanning:
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+jobs:
+  sast:
+    uses: ./.github/workflows/sast.yml
+    with:
+      language: ${{ inputs.language }}
+      profile: ${{ inputs.profile }}
+      repo-path: ${{ inputs.repo-path }}
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      timeout: ${{ inputs.timeout }}
+      enabled: ${{ inputs.sast }}
+      unsupported: ${{ inputs.container_scanning || inputs.iac_scanning }}
+  sca:
+    uses: ./.github/workflows/sca.yml
+    with:
+      language: ${{ inputs.language }}
+      profile: ${{ inputs.profile }}
+      repo-path: ${{ inputs.repo-path }}
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      timeout: ${{ inputs.timeout }}
+      enabled: ${{ inputs.sca }}
+      unsupported: ${{ inputs.container_scanning || inputs.iac_scanning }}
+  secrets:
+    uses: ./.github/workflows/secrets.yml
+    with:
+      language: ${{ inputs.language }}
+      profile: ${{ inputs.profile }}
+      repo-path: ${{ inputs.repo-path }}
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      timeout: ${{ inputs.timeout }}
+      enabled: ${{ inputs.secret_scanning }}
+      unsupported: ${{ inputs.container_scanning || inputs.iac_scanning }}
+  gate:
+    name: Security Gate
+    needs:
+    - sast
+    - sca
+    - secrets
+    if: ${{ always() }}
+    uses: ./.github/workflows/security-gate.yml
+    with:
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      semgrep-artifact: ${{ needs.sast.outputs.artifact-id }}
+      semgrep-result: ${{ needs.sast.result }}
+      sca-artifact: ${{ needs.sca.outputs.artifact-id }}
+      sca-result: ${{ needs.sca.result }}
+      gitleaks-artifact: ${{ needs.secrets.outputs.artifact-id }}
+      gitleaks-result: ${{ needs.secrets.result }}
