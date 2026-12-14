@@ -18,7 +18,7 @@ __all__ = ["MAX_INPUT_BYTES", "main"]
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="SecForge M1 — motor local de segurança")
+    parser = argparse.ArgumentParser(description="SecForge — motor de segurança")
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("validate-report", "validate-policy"):
         child = sub.add_parser(name, help="Valida contrato; não atesta execução")

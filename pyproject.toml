@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "secforge-pipelines"
-version = "0.0.1"
-description = "Motor local de segurança como código — M1"
+version = "0.1.0"
+description = "Pipelines de segurança como código"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 dependencies = ["pydantic==2.12.5", "PyYAML==6.0.3"]
