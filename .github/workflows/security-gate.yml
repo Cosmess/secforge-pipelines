@@ -27,6 +27,30 @@ name: Gate de segurança
       gitleaks-result:
         type: string
         required: true
+      container_scanning:
+        type: boolean
+        required: false
+        default: false
+      container-artifact:
+        type: string
+        required: false
+        default: ''
+      container-result:
+        type: string
+        required: false
+        default: skipped
+      iac_scanning:
+        type: boolean
+        required: false
+        default: false
+      iac-artifact:
+        type: string
+        required: false
+        default: ''
+      iac-result:
+        type: string
+        required: false
+        default: skipped
 permissions:
   contents: read
 jobs:
@@ -39,7 +63,7 @@ jobs:
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
         repository: Cosmess/secforge-pipelines
-        ref: 08da40794cf74bbb646fae8d832792dde2b24f47
+        ref: 79c555d572132dbe1c5ce72f049e6f02dbaefa52
         path: core
         persist-credentials: false
     - name: Preparar Python
@@ -71,15 +95,31 @@ jobs:
         artifact-ids: ${{ inputs.gitleaks-artifact }}
         path: ${{ runner.temp }}/incoming/gitleaks
         merge-multiple: true
+    - name: Obter artifact container
+      if: ${{ inputs.container-artifact != '' }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ inputs.container-artifact }}
+        path: ${{ runner.temp }}/incoming/container
+        merge-multiple: true
+    - name: Obter artifact iac
+      if: ${{ inputs.iac-artifact != '' }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ inputs.iac-artifact }}
+        path: ${{ runner.temp }}/incoming/iac
+        merge-multiple: true
     - name: Avaliar gate
       if: ${{ always() }}
       env:
         SECFORGE_MODE: aggregate
-        SECFORGE_INPUTS: '{}'
+        SECFORGE_INPUTS: ${{ format('{{"container_scanning":{0},"iac_scanning":{1}}}', toJSON(inputs.container_scanning),
+          toJSON(inputs.iac_scanning)) }}
         SECFORGE_ARTIFACTS: ${{ runner.temp }}/incoming
         SECFORGE_OUTPUT: ${{ runner.temp }}/secforge-final
-        SECFORGE_JOB_RESULTS: ${{ format('{{"semgrep":{0},"sca":{1},"gitleaks":{2}}}', toJSON(inputs.semgrep-result),
-          toJSON(inputs.sca-result), toJSON(inputs.gitleaks-result)) }}
+        SECFORGE_JOB_RESULTS: ${{ format('{{"semgrep":{0},"sca":{1},"gitleaks":{2},"container":{3},"iac":{4}}}',
+          toJSON(inputs.semgrep-result), toJSON(inputs.sca-result), toJSON(inputs.gitleaks-result), toJSON(inputs.container-result),
+          toJSON(inputs.iac-result)) }}
       run: core/.venv/bin/python -m security_pipeline.github
     - name: Publicar relatório final
       if: ${{ always() }}

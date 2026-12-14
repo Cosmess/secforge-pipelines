@@ -1,0 +1,18 @@
+name: Demo container vulnerável M3
+'on':
+  pull_request:
+    branches:
+    - main
+    paths:
+    - .github/m2-negative.trigger
+permissions:
+  contents: read
+jobs:
+  container:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: python
+      repo-path: examples/python-api
+      artifact-prefix: demo-container
+      container_scanning: true
+      container-image: docker.io/library/alpine@sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b

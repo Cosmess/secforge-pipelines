@@ -30,3 +30,10 @@ jobs:
       language: dotnet
       repo-path: examples/dotnet-api
       artifact-prefix: demo-dotnet
+  iac:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: python
+      repo-path: examples/python-api
+      artifact-prefix: demo-iac
+      iac_scanning: true

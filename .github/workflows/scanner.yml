@@ -33,6 +33,10 @@ name: Scanner isolado
         type: boolean
         required: false
         default: false
+      container-image:
+        type: string
+        required: false
+        default: ''
     outputs:
       artifact-id:
         value: ${{ jobs.scan.outputs.artifact-id }}
@@ -50,7 +54,7 @@ jobs:
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
         repository: Cosmess/secforge-pipelines
-        ref: 08da40794cf74bbb646fae8d832792dde2b24f47
+        ref: 79c555d572132dbe1c5ce72f049e6f02dbaefa52
         path: core
         persist-credentials: false
     - name: Obter consumidor
