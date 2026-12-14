@@ -1,0 +1,32 @@
+name: Demos seguras M2
+'on':
+  pull_request:
+    branches:
+    - main
+permissions:
+  contents: read
+jobs:
+  python:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: python
+      repo-path: examples/python-api
+      artifact-prefix: demo-python
+  nodejs:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: nodejs
+      repo-path: examples/nodejs-api
+      artifact-prefix: demo-nodejs
+  java:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: java
+      repo-path: examples/java-api
+      artifact-prefix: demo-java
+  dotnet:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: dotnet
+      repo-path: examples/dotnet-api
+      artifact-prefix: demo-dotnet

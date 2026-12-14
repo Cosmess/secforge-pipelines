@@ -1,0 +1,49 @@
+name: semgrep
+'on':
+  workflow_call:
+    inputs:
+      language:
+        type: string
+        required: false
+        default: auto
+      profile:
+        type: string
+        required: false
+        default: default
+      repo-path:
+        type: string
+        required: false
+        default: .
+      artifact-prefix:
+        type: string
+        required: false
+        default: security
+      timeout:
+        type: number
+        required: false
+        default: 120
+      enabled:
+        type: boolean
+        required: false
+        default: true
+      unsupported:
+        type: boolean
+        required: false
+        default: false
+    outputs:
+      artifact-id:
+        value: ${{ jobs.scanner.outputs.artifact-id }}
+permissions:
+  contents: read
+jobs:
+  scanner:
+    uses: ./.github/workflows/scanner.yml
+    with:
+      language: ${{ inputs.language }}
+      profile: ${{ inputs.profile }}
+      repo-path: ${{ inputs.repo-path }}
+      artifact-prefix: ${{ inputs.artifact-prefix }}
+      timeout: ${{ inputs.timeout }}
+      enabled: ${{ inputs.enabled }}
+      unsupported: ${{ inputs.unsupported }}
+      scanner: semgrep

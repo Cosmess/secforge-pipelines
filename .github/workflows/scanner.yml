@@ -1,0 +1,95 @@
+name: Scanner isolado
+'on':
+  workflow_call:
+    inputs:
+      language:
+        type: string
+        required: false
+        default: auto
+      profile:
+        type: string
+        required: false
+        default: default
+      repo-path:
+        type: string
+        required: false
+        default: .
+      artifact-prefix:
+        type: string
+        required: false
+        default: security
+      timeout:
+        type: number
+        required: false
+        default: 120
+      scanner:
+        type: string
+        required: true
+      enabled:
+        type: boolean
+        required: false
+        default: true
+      unsupported:
+        type: boolean
+        required: false
+        default: false
+    outputs:
+      artifact-id:
+        value: ${{ jobs.scan.outputs.artifact-id }}
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: ${{ inputs.scanner }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      artifact-id: ${{ steps.publish.outputs.artifact-id }}
+    steps:
+    - name: Obter core confiável
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        repository: Cosmess/secforge-pipelines
+        ref: 08da40794cf74bbb646fae8d832792dde2b24f47
+        path: core
+        persist-credentials: false
+    - name: Obter consumidor
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: consumer
+        persist-credentials: false
+    - name: Preparar Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: 3.12.12
+    - name: Instalar core fixado
+      run: |-
+        python -m pip install uv==0.9.17
+        uv sync --frozen --no-dev --project core
+    - name: Validar inputs
+      env:
+        SECFORGE_INPUTS: ${{ toJSON(inputs) }}
+      run: core/.venv/bin/python -c 'import json,os; from security_pipeline.github import Inputs; Inputs.model_validate(json.loads(os.environ["SECFORGE_INPUTS"])).validate_bounds()'
+    - name: Instalar scanner verificado
+      env:
+        SECFORGE_SCANNER: ${{ inputs.scanner }}
+      run: core/.venv/bin/python core/scripts/ci_bootstrap.py
+    - name: Executar scanner isolado
+      env:
+        SECFORGE_MODE: worker
+        SECFORGE_SCANNER: ${{ inputs.scanner }}
+        SECFORGE_ENABLED: ${{ inputs.enabled }}
+        SECFORGE_INPUTS: ${{ toJSON(inputs) }}
+        SECFORGE_CONSUMER: ${{ github.workspace }}/consumer
+        SECFORGE_TOOLCHAIN: ${{ runner.temp }}/secforge-tools/toolchain.json
+        SECFORGE_OUTPUT: ${{ runner.temp }}/secforge-output
+      run: core/.venv/bin/python -m security_pipeline.github
+    - name: Publicar relatório redigido
+      id: publish
+      if: ${{ always() }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: ${{ inputs.artifact-prefix }}-${{ inputs.scanner }}
+        path: ${{ runner.temp }}/secforge-output/report.json
+        retention-days: 7
+        if-no-files-found: error

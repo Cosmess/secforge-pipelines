@@ -1,0 +1,17 @@
+name: Demo incompleta M2
+'on':
+  pull_request:
+    branches:
+    - main
+    paths:
+    - .github/m2-negative.trigger
+permissions:
+  contents: read
+jobs:
+  incomplete:
+    uses: ./.github/workflows/security-pipeline.yml
+    with:
+      language: python
+      repo-path: examples/python-api
+      artifact-prefix: demo-incomplete
+      sca: false
