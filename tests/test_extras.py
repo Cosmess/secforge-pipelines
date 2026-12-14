@@ -127,6 +127,8 @@ def test_execution_mapping(tmp_path, monkeypatch, capability, mode):
     def capture(args, cwd, home, timeout):
         if "--version" in args:
             return "completed", 0, b"wrong" if mode == "version" else b"Version: 0.77.0"
+        if capability == "iac":
+            assert "--misconfig-scanners=dockerfile" in args
         if mode == "exit":
             return "completed", 2, b""
         if mode == "malformed":

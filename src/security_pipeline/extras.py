@@ -139,6 +139,7 @@ def execute_extra(
                     str(executable),
                     "config",
                     "--include-non-failures",
+                    "--misconfig-scanners=dockerfile",
                     "--skip-check-update",
                     str(target),
                 ]
