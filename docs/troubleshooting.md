@@ -15,3 +15,5 @@
 | Release não publica | Imutabilidade desabilitada, tag existente ou build divergente | Corrigir a causa antes da publicação; nunca mover tag nem sobrescrever assets existentes |
 
 Logs estruturados não incluem stdout/stderr bruto do scanner. Use report_id, scanner, status e duração para correlacionar a execução. Relatórios podem conter caminhos relativos e identificadores de regras/pacotes; trate artifacts conforme a visibilidade do repositório.
+
+Na v0.1.0, IaC é explicitamente restrito a Dockerfile (--misconfig-scanners=dockerfile), o formato exercitado nos controles. Outros formatos só serão habilitados com testes e revisão próprios. Em tentativas de container que falharam antes da análise, image_digest registra o alvo solicitado e não comprova conclusão.

@@ -54,7 +54,7 @@ jobs:
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
         repository: Cosmess/secforge-pipelines
-        ref: 3b7f118943b97ed0d79bca52faccd2beaf8594f8
+        ref: 2749811629d7648f1f7ff5bf3408bb588cc42030
         path: core
         persist-credentials: false
     - name: Obter consumidor
