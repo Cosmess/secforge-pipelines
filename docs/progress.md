@@ -96,7 +96,7 @@ M3 documentado na seção seguinte.
 - [x] Imagem por digest/namespace allowlisted, plataforma linux/amd64, limite 500 MB; sem Docker socket, build ou execução de imagem.
 - [x] IaC com checks embutidos e parser fail-closed para sumário ausente/parcial ou status desconhecido.
 - [x] Fixtures reais sanitizadas; campo opcional Scanner.image_digest incluído antes da primeira release pública do contrato.
-- [x] 175 testes locais passaram, cobertura 95,88%; Ruff, mypy, actionlint e zizmor auditor passaram.
+- [x] 176 testes locais passaram, cobertura 95,88%; Ruff, mypy, actionlint e zizmor auditor passaram.
 - [x] [IaC seguro no GitHub](https://github.com/Cosmess/secforge-pipelines/actions/runs/49367615271) aprovado com zero findings, quatro scanners concluídos.
 - [x] [IaC vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49367688471) reprovado, com dois findings IaC incluindo high.
 - [x] [Container por digest](https://github.com/Cosmess/secforge-pipelines/actions/runs/49367688504) reprovado com 28 findings e quatro scanners concluídos; falha de política, não operacional.
@@ -111,3 +111,5 @@ A imagem de laboratório é um controle positivo com vulnerabilidades conhecidas
 Próximo milestone: M4, fora do escopo desta etapa.
 
 Validação adicional: wheel instalado em ambiente virtual limpo, CLI --help e validação da política aprovados. O build reproduzível foi aprovado também no GitHub (run 49368746280). O publicador usa somente contents:write, com verificação administrativa prévia da política imutável e conferência immutable=true após publicação.
+
+Regressão defensiva: capacidades solicitadas não podem ser rebaixadas alterando required=false no relatório. O agregador recusa o campo adulterado e o gate exige conclusão de cada capacidade solicitada. Teste específico aprovado.
