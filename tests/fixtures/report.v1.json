@@ -30,7 +30,10 @@
       "status": "completed",
       "duration_ms": 0,
       "findings_count": 1,
-      "reason": null
+      "reason": null,
+      "engine": null,
+      "binary_digest": null,
+      "rules_digest": null
     }
   ],
   "findings": [

@@ -1,0 +1,8 @@
+rules:
+  - id: python-exec
+    languages: [python]
+    message: Execução dinâmica exige revisão.
+    severity: ERROR
+    pattern: exec(...)
+    metadata:
+      cwe: [CWE-95]

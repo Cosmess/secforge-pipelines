@@ -1,0 +1,881 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "6fc423fc-bdb4-4f91-99be-f23bc8639316",
+  "generated_at": "2026-12-14T18:31:36.013617Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "local",
+    "repository_id": null,
+    "repository": null,
+    "commit_sha": null,
+    "ref": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "policy": {
+    "id": "default",
+    "version": "1.0.0",
+    "digest": "sha256:f0171ff370ec6566f6b41c36141b6be0a271de5f85f30f5f4fbdda04037966de"
+  },
+  "requested_scanners": [
+    "semgrep",
+    "sca",
+    "gitleaks"
+  ],
+  "scanners": [
+    {
+      "id": "semgrep",
+      "version": "1.145.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 2780,
+      "findings_count": 1,
+      "reason": null,
+      "engine": "semgrep",
+      "binary_digest": "sha256:d3321e3f3eddcf80ea2565e48bbb53bf6c65a5a1cd08de89e0a6733d05193401",
+      "rules_digest": "sha256:402eb6cfe276815a13cf62bddb752c3bc03050e261b477f9773350a05c5c4094"
+    },
+    {
+      "id": "sca",
+      "version": "0.77.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 18247,
+      "findings_count": 43,
+      "reason": null,
+      "engine": "trivy",
+      "binary_digest": "sha256:eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+      "rules_digest": "sha256:92a69ce8971c61ed05eb044fd0b8442fd4079df6697fe6ff8644caf9dd8218a2"
+    },
+    {
+      "id": "gitleaks",
+      "version": "8.30.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 823,
+      "findings_count": 1,
+      "reason": null,
+      "engine": "gitleaks",
+      "binary_digest": "sha256:095bc4be1624239f52ebb90ff91668d1d3e78e0f8c5286e2d981887905c27561",
+      "rules_digest": "sha256:6fee8cb6cd5a4772d962c1acbecd1f4c37a7a25454e09b3e7cd903235d3f1973"
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:feba3492900737790f169591fa96c915b73ee9d4130f927ff7e131589c7996b3",
+      "scanner_id": "semgrep",
+      "category": "sast",
+      "rule_id": "Users.cosmesousa.projetos.secforge-pipelines.src.security_pipeline.assets.python-exec",
+      "title": "Ocorr\u00eancia SAST; revisar regra central",
+      "severity": "high",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "example.py",
+        "line": 2
+      },
+      "remediation": "Revisar a ocorr\u00eancia conforme a regra central.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:02389f384fd753237b5bcbf71c13187f28859674712aec6cbe96b4050e0cde5b",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2025-57833",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2025-57833"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:054626541131e8f3fc297ed7cc9178bc3715621c5b4d65913d4bcc8c6855c4ed",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-33571",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-33571"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:059518640c6a24d75258dbeb596ace2521a8443bb3ce145c41c073a0e425d666",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2020-13254",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2020-13254"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:1b624219ec82b9600e3ddb82cd89bf138dfc8b8e41322b15f85b25035d0dd328",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-53878",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-53878"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:293e49994cfd01d176363cf70debc11966c78f7f079315c3d06e1c2febb7ede8",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-33203",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-33203"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:31b6e54ff8e78aa07a17a7432a90c79d7c6a407952aa9af7f74c2e6592e27de7",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2022-28346",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "critical",
+      "cwe": [],
+      "cve": [
+        "CVE-2022-28346"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:31c5e9244fbdd16d572ebe269208f729dc695787de0aaa34b6ff665a9e92d8a4",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2020-7471",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "critical",
+      "cwe": [],
+      "cve": [
+        "CVE-2020-7471"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:38111254b07bb5f4344fa8db2ee72b9cc84a1d950cb93d77d97d3a7c72c15d35",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2020-9402",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2020-9402"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:3a757ec63d45e653a20f7658326bca8cafdfa059850f9b1e124fbc32d66a8a25",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-3281",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-3281"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:3bd1049ab56807fe563b6e647d85afb1ac276b25825795cee25b48710f96a4a0",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2024-45231",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2024-45231"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:3e4769452c2be2251f87767c06cf88424c79bdf7868624e062d5df9bca0a9023",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-11358",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-11358"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:47dfb4cc919786ed103fc3ff8360869cb6f5c4b09390510997f4666ca935b32d",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-45115",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-45115"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:4ac1be2ffeb381159760d3003977be45e79caeefe5a049c35e4bed21c7b6f5aa",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-45452",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-45452"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:4dd3a36784c07bc146e10d0d5ed2f020051d07d54e14ccf435ea14429e3fdf43",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2022-36359",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2022-36359"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:552d30b922ff0d87c426045805bd4070ce993928393b47228bf130c07d72c533",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2020-24583",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2020-24583"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:5694bfc36fcdbea5168b63983ab67b39b20260a9cb04b24eca7fc1ccaee7bf7d",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2020-13596",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2020-13596"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:6a244d1f285782abf6295e51d2aa6b0618efc7f8cd072d55db2a2af820877be9",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-14233",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-14233"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:6e8f1eab452fb36d65dbc8d63ff18e593fc3c7a0293b953b43089547b445b596",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-8404",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-8404"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:6f96c2ed090925c74eba1e50f2622a2ab2b02d175a365f35263d0362f60c7ab9",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2025-64458",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2025-64458"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:71916bb3339694b714298d2b9034de48ba1206d0854ae587cc78c52afa2ea613",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-48588",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-48588"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:7febd9b3d535b5432c8d1ebdc2ee90dc4de0cbb8c968c39da27ca319124c0170",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-14235",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-14235"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:80fb2c6c76e457183e087f1cc1395335a03f3f1b06657a0d717418b09e4bee03",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-32052",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-32052"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:824446cf43428ffff21d0898596ced9891976972f4aacef77d67560107298b61",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-14232",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-14232"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:8492e6fb0b5b730b0c2b7bd1796c3dc3ca43520b566c6d0e50880ebc191b3721",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-12308",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-12308"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:865729e30e5798a4d495558b0dafac3cce9123184b12fe1698769337638095e4",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-6873",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-6873"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:95e1348bb31ae8b50890cb6db69bce082f2a585690918cf06057897150cee1b5",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-45116",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-45116"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:9c726259bb9b3ee46589cef22b8472cf9d158a9f01b0020eadd662406c0bb6eb",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-31542",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-31542"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:b2595af10a7128a7ab74e00d74dcb51c24d8ffa45454ea6d478006047c779373",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-53877",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-53877"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:b508facad862feb0381c986763bc0e98c16c1e4bd0573771695f38a9885290f9",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-48587",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "low",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-48587"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:b84fdc43ca31cf4893c5b24dd8fe6e0b5c65b8f83f77691641f1b462fc77cc6a",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2025-64459",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "critical",
+      "cwe": [],
+      "cve": [
+        "CVE-2025-64459"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:bb43f09eded3ee8d6dde94b82c1201c6bf70adef291125cac416cdcc268fb916",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-14234",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "critical",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-14234"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:bb89a0c7eb30539eac710482f988f7cb5fda2da050518535b0e225229ad77483",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2022-23833",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2022-23833"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:bdbadf3945dad97de66c1af95c68549351af81144663d18124b067fe99e6ca0e",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2022-28347",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "critical",
+      "cwe": [],
+      "cve": [
+        "CVE-2022-28347"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:c894cda2f62dcfee61c8e94b50c39d29ac225fe5f589991770ba314db0561be0",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2022-22818",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2022-22818"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:c9e584c14ce446e72a795e70e9ba2a5de9b9f17b497aa2264afc59e2f9641788",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-19118",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-19118"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:cdf6f033405b9af7678adfc86be9d4fa571a5d08b3683760e310cee8f0c8c4a4",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-15830",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-15830"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:d1dd0120758ba6433fd05719750ef3989deadeff01470595c393875caa67ba48",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2020-24584",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2020-24584"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:d7e05c128230a25593aa6802df584fe0a1bcafbf244ae3bed917540abda39610",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-19844",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "critical",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-19844"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:dabbcb53efd1f3d540c5ba889168df2580b4de8899660fd386ec7c650eb6267a",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-15307",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "high",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-15307"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:e3a7b7485ae9aa37dae11fc6d2334dd35b67270c476cf54501090e4338b15126",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2025-48432",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2025-48432"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:e58094b0a88d884d903d23abba4b10714a4d69f5680f47ff8ac0c2f716283854",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2019-12781",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2019-12781"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:e8c2149445b995dc26b59e7d0460e9579e9eb9f0533079c56aaf149a056cd916",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-44420",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-44420"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:ee975d9f93f1fe13f75a52a978497ad7616a4c3e17e4f93fd0f652c9f4e3024d",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2021-28658",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2021-28658"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    },
+    {
+      "fingerprint": "sha256:3af319d20e711e1e19bce8407dec5d162c6e65276b40d2d41602e1c593dc7998",
+      "scanner_id": "gitleaks",
+      "category": "secret",
+      "rule_id": "aws-access-token",
+      "title": "Segredo detectado; conte\u00fado omitido",
+      "severity": "high",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "credentials.txt",
+        "line": 1
+      },
+      "remediation": "Revogar e substituir o segredo; revisar o hist\u00f3rico.",
+      "confidence": "high"
+    }
+  ],
+  "gate": {
+    "status": "fail",
+    "reasons": [
+      "threshold_exceeded:critical",
+      "threshold_exceeded:high",
+      "threshold_exceeded:medium",
+      "secret_detected"
+    ],
+    "exceptions_applied": []
+  }
+}

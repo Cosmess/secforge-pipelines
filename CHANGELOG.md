@@ -1,5 +1,13 @@
 # Histórico
 
+## Não publicado — M1
+
+- Runner POSIX seguro com snapshot, integridade, limites e timeout.
+- Adaptadores Semgrep 1.145.0, Trivy filesystem 0.77.0 e Gitleaks 8.30.0 baseados em saídas reais sanitizadas.
+- Normalização, redação, fingerprints, deduplicação, JSON/Markdown e CLI end-to-end.
+- Loader YAML limitado, política default, gate determinístico e exceções precisas com expiração.
+- Testes defensivos e evidências reais de laboratório; sem avanço aos workflows reutilizáveis M2.
+
 ## 0.0.1 — Fundação M0 (sem release publicada)
 
 - Modelos e schemas v1, fixtures sintéticas e CLI de validação estrutural.

@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "fail",
+    "exit_code": 1,
+    "report_id": "6fc423fc-bdb4-4f91-99be-f23bc8639316",
+    "scanners": [
+      {
+        "id": "semgrep",
+        "status": "completed",
+        "findings": 1
+      },
+      {
+        "id": "sca",
+        "status": "completed",
+        "findings": 43
+      },
+      {
+        "id": "gitleaks",
+        "status": "completed",
+        "findings": 1
+      }
+    ]
+  },
+  {
+    "scenario": "pass",
+    "exit_code": 0,
+    "report_id": "a79776cf-4443-4093-97e7-8bb51f5c377a",
+    "scanners": [
+      {
+        "id": "semgrep",
+        "status": "completed",
+        "findings": 0
+      },
+      {
+        "id": "sca",
+        "status": "completed",
+        "findings": 0
+      },
+      {
+        "id": "gitleaks",
+        "status": "completed",
+        "findings": 0
+      }
+    ]
+  },
+  {
+    "scenario": "scanner_missing",
+    "exit_code": 3,
+    "report_id": "3e56faec-9831-4f8b-a360-1122e4e47422"
+  }
+]

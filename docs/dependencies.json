@@ -93,5 +93,33 @@
       "Documentation, https://docs.zizmor.sh",
       "Source Code, https://github.com/zizmorcore/zizmor"
     ]
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.3",
+    "license": "MIT",
+    "classifiers": [
+      "License :: OSI Approved :: MIT License"
+    ],
+    "project_urls": [
+      "Bug Tracker, https://github.com/yaml/pyyaml/issues",
+      "CI, https://github.com/yaml/pyyaml/actions",
+      "Documentation, https://pyyaml.org/wiki/PyYAMLDocumentation",
+      "Mailing lists, http://lists.sourceforge.net/lists/listinfo/yaml-core",
+      "Source Code, https://github.com/yaml/pyyaml"
+    ]
+  },
+  {
+    "name": "types-PyYAML",
+    "version": "6.0.12.20250915",
+    "license": "Apache-2.0",
+    "classifiers": [],
+    "project_urls": [
+      "Homepage, https://github.com/python/typeshed",
+      "GitHub, https://github.com/python/typeshed",
+      "Changes, https://github.com/typeshed-internal/stub_uploader/blob/main/data/changelogs/PyYAML.md",
+      "Issue tracker, https://github.com/python/typeshed/issues",
+      "Chat, https://gitter.im/python/typing"
+    ]
   }
 ]

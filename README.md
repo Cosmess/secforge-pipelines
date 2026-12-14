@@ -1,13 +1,14 @@
 # SecForge Pipelines
 
-Biblioteca open source de segurança como código. **Estado atual: M0 — fundação.**
-Há contratos JSON v1, validação estrutural e CI de qualidade. Scanners e gate de segurança
-serão implementados em milestones seguintes; este projeto ainda não é um MVP utilizável.
-Licença Apache-2.0 preservada do repositório original.
+Biblioteca open source de segurança como código. **M0 e M1 implementados**: contratos v1,
+CLI local, Semgrep/SCA/Gitleaks e gate determinístico. Ainda não há workflows reutilizáveis
+para consumidores: eles pertencem ao M2. O MVP utilizável é a entrega M3.
+Licença Apache-2.0 preservada.
 
-## Executar localmente
+## Instalar e verificar o core
 
-Requisitos: Git, Python 3.12.12 e uv 0.9.17. Instale uv em ambiente isolado:
+Requisitos: Git, uv 0.9.17 e Python 3.12.12 (provisionado por uv se necessário).
+O runner M1 suporta Linux/macOS; Windows nativo ainda não é suportado.
 
 ```bash
 git clone https://github.com/Cosmess/secforge-pipelines.git
@@ -16,21 +17,62 @@ python3 -m venv .tools
 .tools/bin/python -m pip install uv==0.9.17
 .tools/bin/uv sync --frozen
 .tools/bin/uv run --frozen security-pipeline --help
+.tools/bin/uv run --frozen security-pipeline validate-policy --policy policies/default.yml
 .tools/bin/uv run --frozen security-pipeline validate-report --input tests/fixtures/report.v1.json
-.tools/bin/uv run --frozen security-pipeline validate-policy --input tests/fixtures/policy.v1.json
 ```
 
-uv provisiona a versão de Python fixada se necessário. No Windows use os executáveis
-equivalentes em `Scripts`. O arquivo de política aceito nesta etapa é **JSON**;
-loader YAML e avaliação de política pertencem ao M1.
+Validação estrutural retorna 0 sem atestar execução ou aprovar segurança.
 
-Retorno 0 significa contrato estrutural válido, nunca aprovação de segurança.
-Retorno 2 indica entrada inválida ou erro operacional, com mensagem JSON genérica.
-Erros de argumentos usam o diagnóstico padrão do argparse e retorno 2.
-Os códigos 1 (gate reprovado) e 3 (execução obrigatória incompleta) ficam reservados
-para M1. `scan`, `normalize`, `gate` e `report` ainda não existem.
+## Preparar os scanners
 
-## Verificações de qualidade
+Instale Semgrep CE **1.145.0** em ambiente Python separado, usando o lock com hashes:
+
+```bash
+.tools/bin/uv venv .tools/semgrep --python 3.12.12
+.tools/bin/uv pip sync --python .tools/semgrep/bin/python --require-hashes tools/semgrep-requirements.lock
+```
+
+Instale Trivy **0.77.0** e Gitleaks **8.30.0** a partir das releases oficiais.
+Antes de extrair/executar, compare SHA-256 do arquivo com o manifesto oficial da mesma
+release. Os checksums macOS arm64 realmente testados estão em `docs/scanner-integrity.json`.
+Para outra plataforma, obtenha/verifique seu artefato correspondente; não reutilize hashes
+de macOS. O core não baixa binários nem instala dependências do consumidor.
+
+Crie um manifesto de toolchain em local confiável, externo ao repositório consumidor.
+Ele contém as chaves `semgrep`, `sca` e `gitleaks`, cada uma com caminho absoluto `path`
+e digest `sha256`. Gere os digests somente de executáveis já revisados pelo operador.
+O formato dos valores é descrito em [configuração](docs/configuration.md).
+Não use manifesto recebido de PR. O hash do launcher Semgrep também exige proteção do
+seu ambiente Python e das bibliotecas instaladas pelo lock.
+
+## Executar a CLI
+
+O exemplo abaixo usa caminhos locais que o operador deve substituir pelos seus caminhos
+reais: consumidor autorizado, manifesto confiável e diretório de saída fora do consumidor.
+
+```bash
+security-pipeline scan --repo /caminho/consumidor --toolchain /caminho/confiavel/toolchain.json --profile default --output /caminho/relatorios
+security-pipeline gate --report /caminho/relatorios/report.json --policy policies/default.yml --output /caminho/relatorios/gated.json
+security-pipeline report --input /caminho/relatorios/gated.json --format markdown --output /caminho/relatorios/resumo.md
+```
+
+Se a CLI não estiver no PATH, use `.tools/bin/uv run --frozen` antes do comando.
+`scan` publica `report.json` e `report.md`, inclusive quando um scanner falha. Códigos:
+0 = aprovado; 1 = política reprovada; 2 = erro/entrada inválida; 3 = execução obrigatória
+incompleta. Scanners ausentes, timeout, erros e relatórios parciais nunca produzem PASS.
+Logs JSON contêm apenas scanner, status, duração e ID da execução.
+
+Para importar saídas reais existentes sem executá-las:
+
+```bash
+security-pipeline normalize --input tests/fixtures/scanners --output /tmp/normalized.json
+```
+
+Essa importação retorna **3** e status incomplete: saídas importadas não comprovam execução.
+`gate` recalcula o status, mas não autentica artifacts arbitrários de terceiros.
+A política efetiva deve ser confiável; veja os ADRs de fronteiras de confiança.
+
+## Qualidade local e GitHub
 
 ```bash
 .tools/bin/uv run --frozen ruff check .
@@ -40,36 +82,24 @@ para M1. `scan`, `normalize`, `gate` e `report` ainda não existem.
 .tools/bin/uv run --frozen python scripts/export_schemas.py
 git diff --exit-code -- schemas/
 .tools/bin/uv run --frozen zizmor --offline .github/workflows/
-```
-
-Para actionlint, é necessário Go 1.23 ou superior:
-
-```bash
 GOBIN="$PWD/.tools/bin" go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
 .tools/bin/actionlint -shellcheck= .github/workflows/ci.yml
 ```
 
-ShellCheck não faz parte desta etapa; a opção acima desativa somente essa integração
-opcional. Não há comandos shell recebidos de usuários ou scanners.
+Go 1.23+ é necessário para actionlint; a integração opcional ShellCheck está desativada.
+O workflow `Qualidade` executa os checks em PRs/push para `main` sem segredos ou nuvem.
+O administrador deve configurar rulesets e revisão CODEOWNERS. O check ainda se chama
+`Qualidade M0` para preservar seu nome estável; também verifica os testes M1.
+O CI de qualidade não executa scanners contra repositórios externos.
 
-## Executar no GitHub
+## Documentação e limites
 
-Abra um PR para `main`: o workflow `Qualidade` executa instalação travada, lint,
-formatação, tipos, testes/cobertura, comparação dos schemas, zizmor e actionlint.
-Também executa em push para `main`, sem segredos ou credenciais de nuvem.
-O administrador deve exigir revisão CODEOWNERS e o check `Qualidade M0` nas rulesets.
-Essas configurações administrativas não são aplicadas pelo YAML.
-Não há reusable workflow de segurança para consumidores no M0.
+- [Especificação](codex.md), [instruções](AGENTS.md), [plano](docs/implementation-plan.md) e [progresso](docs/progress.md).
+- [Arquitetura](docs/architecture.md), [ADRs](docs/adr/) e [ameaças](docs/threat-model.md).
+- [Contrato v1](docs/report-contract.md), [configuração](docs/configuration.md) e [cobertura dos scanners](docs/scanner-support.md).
+- [Evidências reais de laboratório](docs/evidence/), [segurança](SECURITY.md) e [contribuição](CONTRIBUTING.md).
 
-## Contratos e documentação
-
-- [Especificação integral](codex.md) e [instruções permanentes](AGENTS.md).
-- [Plano incremental](docs/implementation-plan.md) e [progresso/evidências](docs/progress.md).
-- [Decisões arquiteturais](docs/adr/) e [modelo de ameaças](docs/threat-model.md).
-- [Schemas v1](schemas/) gerados dos [modelos](src/security_pipeline/models.py).
-- [Fixtures sintéticas](tests/fixtures/): digests ilustrativos e status incompleto; não são scans.
-- [Segurança](SECURITY.md) e [contribuição](CONTRIBUTING.md).
-
-Os schemas proíbem campos desconhecidos e não admitem valores de segredo/snippets.
-Isso não substitui redação de conteúdo livre, autenticação de origem ou validação
-semântica de resultados. Esses controles serão desenvolvidos com o motor em M1.
+A regra SAST inicial cobre somente `exec` em Python. SCA foi exercitado realmente com
+requirements Python. Não declaramos cobertura das quatro linguagens antes das demos M2.
+Sem alvos SAST/manifests SCA suportados, o gate fica incompleto. Gitleaks examina o diretório,
+sem histórico Git. Nenhum resultado comprova ausência de vulnerabilidades.

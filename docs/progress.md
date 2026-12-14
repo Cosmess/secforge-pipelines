@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 14/12/2026, America/Sao_Paulo. Escopo autorizado: exclusivamente M0.
+Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M1. M0 mesclado pelo PR #1.
 
 ## Entregas
 
@@ -15,7 +15,7 @@ Data de referência: 14/12/2026, America/Sao_Paulo. Escopo autorizado: exclusiva
 - [x] Instalação a partir de clone limpo local: `uv sync --frozen`, ajuda, validação das duas fixtures, Ruff, mypy, 35 testes e comparação de schemas passaram.
 - [x] Evidência remota: [CI #1](https://github.com/Cosmess/secforge-pipelines/actions/runs/49357317578) concluiu com `success` para o commit `67ee4a0` no [PR #1](https://github.com/Cosmess/secforge-pipelines/pull/1), incluindo todos os checks em Linux.
 
-Critérios técnicos de aceite M0 atendidos. O usuário autorizou o merge dos PRs sem novo aceite pessoal, condicionado aos checks e proteções do GitHub.
+Critérios técnicos de aceite M0 atendidos; integração concluída pelo PR #1.
 
 ## Resultados locais reais
 
@@ -41,4 +41,27 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-A instalação limpa foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. Mesclar o PR M0 após verificar os checks; configurar rulesets e revisão CODEOWNERS no GitHub. M1 exige autorização de escopo, pois a solicitação inicial limita a implementação ao M0; dispensa de aceite de PR não altera esse limite. M1–M4 não iniciados.
+A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M2–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
+
+## M1 — Motor local de segurança
+
+- [x] Runner sem shell com ambiente mínimo, snapshot limitado, hash/versão verificados, timeout de grupo e limite de stdout.
+- [x] Adaptadores Semgrep 1.145.0, Trivy filesystem 0.77.0 e Gitleaks 8.30.0 com fixtures reais sanitizadas.
+- [x] Redação por allowlist, fingerprints determinísticos sem segredo, deduplicação e publicação JSON/Markdown.
+- [x] YAML seguro, política default empacotada, gate determinístico e exceções precisas não expiradas.
+- [x] CLI scan/normalize/gate/report e códigos 0/1/2/3 documentados.
+- [x] ADRs 0004/0005, cobertura real/limites, configuração e modelo de ameaças atualizados.
+- [x] 98 testes passaram; cobertura total 96,77%; gate, adaptadores e CLI com 100% na suíte. Ruff, formatação, mypy, schemas, actionlint e zizmor passaram.
+- [x] Build local wheel/sdist concluído; os cinco assets centrais estão presentes no wheel.
+- [x] Evidências end-to-end reais canônicas em `docs/evidence/`: caso vulnerável reprovado (1 SAST, 43 SCA, 1 segredo; exit 1), caso final limpo sem findings aprovado (exit 0), scanner obrigatório ausente incompleto (exit 3).
+- [x] Valores sintéticos de segredo não aparecem em stdout/stderr publicados, JSON ou Markdown. Nenhum alvo de terceiros foi analisado.
+- [x] Clone limpo M1 (`/private/tmp/secforge-m1-clean`): instalação travada, ajuda, política, 98 testes e comparação de schemas passaram.
+- [x] [CI do PR #2](https://github.com/Cosmess/secforge-pipelines/actions/runs/49362037964) aprovado em Linux para `fc71bc7`, incluindo todos os checks de qualidade.
+
+Critérios técnicos M1 atendidos. O [PR #2](https://github.com/Cosmess/secforge-pipelines/pull/2) reúne a implementação e as evidências de validação. O merge depende dos checks de qualidade.
+
+Notas de execução: Semgrep precisou de Pydantic 2.11.7 em ambiente separado; lock com hashes reproduz a resolução testada. As versões Trivy inicialmente consultadas não estavam disponíveis no serviço de releases; foi adotada somente a versão real confirmada 0.77.0. Downloads Trivy/Gitleaks passaram pela comparação com checksums oficiais antes de executar. Uma tentativa de build sem acesso ao cache do uv falhou por permissão; repetida com acesso autorizado, concluiu. Resultados acima referem-se a execuções reais, não foram inferidos da cobertura.
+
+Limites M1: regra SAST inicial restrita a exec/Python, SCA realmente exercitada com requirements Python e Gitleaks sem histórico Git. Import offline não aprova execução. Não há baseline ativo, workflows reutilizáveis, container/IaC, quatro demos de linguagem ou release de MVP. A revisão de confiança do operador e proteção da política continua necessária.
+
+Próximo milestone: M2 (bootstrap confiável, workflows reutilizáveis, agregação de artifacts e quatro demos de linguagem), ainda não iniciado. O estado de merge definitivo pode ser consultado no PR #2.

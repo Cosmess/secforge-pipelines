@@ -1,31 +1,78 @@
-"""CLI inicial: valida somente contratos JSON, sem executar scanners."""
+"""CLI local de validação, execução e gate determinístico."""
 
 import argparse
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
-from pydantic import ValidationError
+import yaml
 
-from security_pipeline.models import Policy, Report
+from security_pipeline.config import ASSETS, MAX_INPUT_BYTES, load_policy, read_json
+from security_pipeline.execution import Toolchain
+from security_pipeline.models import Report
+from security_pipeline.pipeline import normalize, scan
+from security_pipeline.policies import EXIT_CODES, evaluate
+from security_pipeline.reporting import markdown, publish, write_atomic
 
-MAX_INPUT_BYTES = 2 * 1024 * 1024
+__all__ = ["MAX_INPUT_BYTES", "main"]
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="SecForge M0 — validação estrutural de contratos")
+    parser = argparse.ArgumentParser(description="SecForge M1 — motor local de segurança")
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("validate-report", "validate-policy"):
-        child = sub.add_parser(command, help="Valida contrato JSON v1; não avalia o gate")
-        child.add_argument("--input", required=True, type=Path)
+    for name in ("validate-report", "validate-policy"):
+        child = sub.add_parser(name, help="Valida contrato; não atesta execução")
+        child.add_argument("--input", "--policy", required=True, type=Path)
+    child = sub.add_parser("scan", help="Executa scanners oficiais em snapshot limitado")
+    child.add_argument("--repo", required=True, type=Path)
+    child.add_argument("--toolchain", required=True, type=Path)
+    child.add_argument("--policy", type=Path, default=ASSETS / "default.yml")
+    child.add_argument("--profile", choices=["default"], default="default")
+    child.add_argument("--timeout", type=float, default=120)
+    child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("normalize", help="Importa JSON; não atesta execução")
+    child.add_argument("--input", required=True, type=Path)
+    child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("gate", help="Reavalia relatório com política confiável do operador")
+    child.add_argument("--report", required=True, type=Path)
+    child.add_argument("--policy", type=Path, default=ASSETS / "default.yml")
+    child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("report", help="Exporta resumo Markdown")
+    child.add_argument("--input", required=True, type=Path)
+    child.add_argument("--format", choices=["markdown"], default="markdown")
+    child.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
-        with args.input.open("rb") as stream:
-            raw = stream.read(MAX_INPUT_BYTES + 1)
-        if len(raw) > MAX_INPUT_BYTES:
-            raise ValueError("limite de entrada excedido")
-        model = Report if args.command == "validate-report" else Policy
-        model.model_validate_json(raw)
-    except (OSError, ValueError, ValidationError):
+        if args.command == "validate-policy":
+            load_policy(args.input)
+        elif args.command == "validate-report":
+            Report.model_validate(read_json(args.input))
+        elif args.command == "report":
+            write_atomic(args.output, markdown(Report.model_validate(read_json(args.input))))
+        else:
+            if args.command == "scan":
+                if not 0 < args.timeout <= 300:
+                    raise ValueError("invalid_timeout")
+                repo = args.repo.resolve(strict=True)
+                if args.output.resolve().is_relative_to(repo):
+                    raise ValueError("output_inside_repository")
+                result = scan(
+                    repo,
+                    Toolchain.model_validate(read_json(args.toolchain)),
+                    args.timeout,
+                    policy_path=args.policy,
+                )
+                publish(result, args.output)
+            elif args.command == "normalize":
+                result = normalize(args.input)
+                write_atomic(args.output, result.model_dump_json(indent=2) + "\n")
+            else:
+                result = Report.model_validate(read_json(args.report))
+                result.gate = evaluate(result, load_policy(args.policy), datetime.now(UTC))
+                write_atomic(args.output, result.model_dump_json(indent=2) + "\n")
+            print(json.dumps({"status": result.gate.status, "report_id": result.report_id}))
+            return EXIT_CODES[result.gate.status]
+    except (OSError, ValueError, KeyError, TypeError, RecursionError, yaml.YAMLError):
         print(json.dumps({"status": "error", "code": "invalid_input"}))
         return 2
     print(json.dumps({"status": "valid", "scope": "contract_only"}))
