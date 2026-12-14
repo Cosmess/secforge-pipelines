@@ -19,7 +19,11 @@ def main() -> None:
     sha = os.environ["GITHUB_SHA"]
     if repo != "Cosmess/secforge-pipelines" or not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise ValueError("invalid_release_origin")
-    if not json.loads(gh("api", f"repos/{repo}/immutable-releases"))["enabled"]:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # A API da configuração exige Administration:read, ausente no token mínimo do job.
+        if os.environ.get("SECFORGE_IMMUTABILITY_CONFIRMED") != "true":
+            raise ValueError("immutable_policy_confirmation_required")
+    elif not json.loads(gh("api", f"repos/{repo}/immutable-releases"))["enabled"]:
         raise ValueError("immutable_releases_required")
     path = Path(os.environ["SECFORGE_RELEASE_DIST"])
     expected_names = {

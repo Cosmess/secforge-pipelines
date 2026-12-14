@@ -3,7 +3,13 @@ name: Release v0.1.0
   pull_request:
     branches:
     - main
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      immutable-policy-confirmed:
+        description: Política de releases imutáveis verificada na configuração administrativa
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -64,5 +70,6 @@ jobs:
     - name: Publicar release imutável
       env:
         GH_TOKEN: ${{ github.token }}
+        SECFORGE_IMMUTABILITY_CONFIRMED: ${{ inputs.immutable-policy-confirmed }}
         SECFORGE_RELEASE_DIST: ${{ github.workspace }}/release-dist
       run: python scripts/publish_release.py

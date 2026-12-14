@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   security:
-    uses: Cosmess/secforge-pipelines/.github/workflows/security-pipeline.yml@55fc9170d8b018a58008bdb5a222d347cc3f1f8e
+    uses: Cosmess/secforge-pipelines/.github/workflows/security-pipeline.yml@c73fab34ebb21e98733040dacbd4c3e764a90e9d
     with:
       language: auto
       profile: default

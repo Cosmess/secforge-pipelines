@@ -58,3 +58,5 @@ Fronteiras: PR/runner, fornecedor/runner e revisão/main. No M0 nenhum resultado
 | Supply chain | Pacote/Action adulterado | Lock/hashes, SHA verificado, revisão de atualização | Índice/bootstrap e imagens do runner confiados |
 
 Testes defensivos usam somente fixtures locais. Sem DAST, infraestrutura, Docker socket ou execução de alvos externos. Atualizar este documento ao introduzir cada fronteira futura.
+
+Publicação no GitHub Actions: a consulta da configuração de imutabilidade exige Administration:read, permissão que não é concedida ao publicador. A política deve ser verificada administrativamente antes do dispatch; o input booleano immutable-policy-confirmed registra essa pré-condição e o script exige seu valor verdadeiro. Após publicar, a API da release deve retornar immutable=true; caso contrário a execução falha. Não é usado token administrativo no job.

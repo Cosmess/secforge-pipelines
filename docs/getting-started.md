@@ -25,3 +25,5 @@ O comando `scan` recebe `--repo`, `--toolchain` e `--output` fora do consumidor.
 Exit codes: 0 aprovado; 1 política reprovada; 2 erro/entrada inválida; 3 execução obrigatória incompleta. Os relatórios incluem findings ativos, status dos scanners, política/digests e motivos do gate. Nunca interprete a validação estrutural isolada como aprovação.
 
 Para reproduzir os testes: `uv run --frozen pytest`, Ruff, mypy, actionlint e zizmor conforme README. Exemplos não são APIs implantáveis; são fontes/manifests para análise estática. Ausência de findings não comprova segurança.
+
+Publicação no GitHub Actions: a consulta da configuração de imutabilidade exige Administration:read, permissão que não é concedida ao publicador. A política deve ser verificada administrativamente antes do dispatch; o input booleano immutable-policy-confirmed registra essa pré-condição e o script exige seu valor verdadeiro. Após publicar, a API da release deve retornar immutable=true; caso contrário a execução falha. Não é usado token administrativo no job.

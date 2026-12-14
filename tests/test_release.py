@@ -21,6 +21,7 @@ def module():
 def test_release_boundaries(tmp_path, monkeypatch, fault):
     publisher = module()
     calls = []
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     monkeypatch.setenv(
         "GITHUB_REF", "refs/pull/1/merge" if fault == "branch" else "refs/heads/main"
     )
@@ -62,3 +63,17 @@ def test_release_boundaries(tmp_path, monkeypatch, fault):
         with pytest.raises(ValueError):
             publisher.main()
         assert not any("create" in call or "ref=refs/tags/v0.1.0" in call for call in calls)
+
+
+def test_workflow_requires_verified_immutability_policy(tmp_path, monkeypatch):
+    publisher = module()
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "Cosmess/secforge-pipelines")
+    monkeypatch.setenv("GITHUB_SHA", "a" * 40)
+    monkeypatch.delenv("SECFORGE_IMMUTABILITY_CONFIRMED", raising=False)
+    monkeypatch.setattr(
+        publisher, "gh", lambda *args: pytest.fail("não deve chamar API antes da validação")
+    )
+    with pytest.raises(ValueError, match="immutable_policy_confirmation_required"):
+        publisher.main()
