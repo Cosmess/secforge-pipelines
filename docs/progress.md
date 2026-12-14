@@ -81,7 +81,9 @@ O M2 está documentado na seção seguinte; M3 ainda não iniciado.
 - [x] [SCA obrigatório desativado no PR #4](https://github.com/Cosmess/secforge-pipelines/actions/runs/49364483526): produtor reprovado e gate incomplete, workflow failure.
 - [x] [Qualidade no GitHub](https://github.com/Cosmess/secforge-pipelines/actions/runs/49364397279) aprovada para o commit de workflows; relatórios remotos canônicos validados e versionados em docs/evidence/m2-*.json.
 - [x] PR #4 de laboratório encerrado sem merge; marcador negativo ausente da implementação. Não houve análise de terceiros nem uso de credenciais de nuvem.
-- [ ] CI do commit final de documentação/evidências e merge do PR #3.
+- [x] [Qualidade final](https://github.com/Cosmess/secforge-pipelines/actions/runs/49365189421) aprovada com 136 testes; os 16 jobs das [demos finais](https://github.com/Cosmess/secforge-pipelines/actions/runs/49365189397) concluíram com success, incluindo os quatro gates.
+
+Critérios técnicos M2 atendidos. O [PR #3](https://github.com/Cosmess/secforge-pipelines/pull/3) reúne a implementação, documentação e evidências; seu estado de integração definitivo está registrado no GitHub.
 
 Decisões: ADR 0006. Limites: regras SAST mínimas, não cobertura integral OWASP; exemplo .NET usa NuGet clássico, não todos os formatos SDK. Campos de origem não são assinatura independente: a fronteira usa workflow fixado, IDs dos produtores e jobs sem privilégios adicionais. Rulesets/revisão CODEOWNERS devem proteger o chamador; nenhuma configuração administrativa foi alterada. Os exemplos são fontes/manifests de laboratório, não APIs implantáveis.
 
