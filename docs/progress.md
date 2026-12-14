@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 14/12/2026, America/Sao_Paulo. Escopo atual autorizado: M1. M0 já mesclado pelo PR #1.
+Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M1. M0 mesclado pelo PR #1.
 
 ## Entregas
 
@@ -15,7 +15,7 @@ Data de referência: 14/12/2026, America/Sao_Paulo. Escopo atual autorizado: M1.
 - [x] Instalação a partir de clone limpo local: `uv sync --frozen`, ajuda, validação das duas fixtures, Ruff, mypy, 35 testes e comparação de schemas passaram.
 - [x] Evidência remota: [CI #1](https://github.com/Cosmess/secforge-pipelines/actions/runs/49357317578) concluiu com `success` para o commit `67ee4a0` no [PR #1](https://github.com/Cosmess/secforge-pipelines/pull/1), incluindo todos os checks em Linux.
 
-Critérios técnicos de aceite M0 atendidos. O usuário autorizou o merge dos PRs sem novo aceite pessoal, condicionado aos checks e proteções do GitHub.
+Critérios técnicos de aceite M0 atendidos; integração concluída pelo PR #1.
 
 ## Resultados locais reais
 
@@ -41,7 +41,7 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. O usuário autorizou explicitamente o próximo milestone (M1). M2–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
+A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M2–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
 
 ## M1 — Motor local de segurança
 
@@ -58,10 +58,10 @@ A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`
 - [x] Clone limpo M1 (`/private/tmp/secforge-m1-clean`): instalação travada, ajuda, política, 98 testes e comparação de schemas passaram.
 - [x] [CI do PR #2](https://github.com/Cosmess/secforge-pipelines/actions/runs/49362037964) aprovado em Linux para `fc71bc7`, incluindo todos os checks de qualidade.
 
-Critérios técnicos M1 atendidos. O [PR #2](https://github.com/Cosmess/secforge-pipelines/pull/2) segue o fluxo autorizado de merge após checks. Esta atualização apenas registra evidências; sua execução de CI também deve passar antes de mesclar.
+Critérios técnicos M1 atendidos. O [PR #2](https://github.com/Cosmess/secforge-pipelines/pull/2) reúne a implementação e as evidências de validação. O merge depende dos checks de qualidade.
 
 Notas de execução: Semgrep precisou de Pydantic 2.11.7 em ambiente separado; lock com hashes reproduz a resolução testada. As versões Trivy inicialmente consultadas não estavam disponíveis no serviço de releases; foi adotada somente a versão real confirmada 0.77.0. Downloads Trivy/Gitleaks passaram pela comparação com checksums oficiais antes de executar. Uma tentativa de build sem acesso ao cache do uv falhou por permissão; repetida com acesso autorizado, concluiu. Resultados acima referem-se a execuções reais, não foram inferidos da cobertura.
 
 Limites M1: regra SAST inicial restrita a exec/Python, SCA realmente exercitada com requirements Python e Gitleaks sem histórico Git. Import offline não aprova execução. Não há baseline ativo, workflows reutilizáveis, container/IaC, quatro demos de linguagem ou release de MVP. A revisão de confiança do operador e proteção da política continua necessária.
 
-Próximo milestone: M2 (bootstrap confiável, workflows reutilizáveis, agregação de artifacts e quatro demos de linguagem). Não iniciar M2 sem nova autorização. O estado de merge definitivo pode ser consultado no PR #2.
+Próximo milestone: M2 (bootstrap confiável, workflows reutilizáveis, agregação de artifacts e quatro demos de linguagem), ainda não iniciado. O estado de merge definitivo pode ser consultado no PR #2.
