@@ -1,0 +1,13 @@
+# Cobertura inicial e limitações — M1
+
+| Scanner | Versão testada | Cobertura implementada | Limitações |
+|---|---|---|---|
+| Semgrep CE | 1.145.0 | Regra central Python de execução dinâmica `exec` | Conjunto mínimo revisável; não representa cobertura completa de Python/OWASP. Sem regra para outras linguagens nesta etapa |
+| Trivy filesystem | 0.77.0 | SCA estática de manifests/lockfiles reconhecidos pelo Trivy | Testado realmente com requirements Python; demais ecossistemas precisam evidência M2; base pública pode mudar |
+| Gitleaks | 8.30.0 | Diretório com regras padrão da versão, configuração central e redação | Não examina histórico Git no M1; cobertura depende das regras e dos arquivos suportados |
+
+Nenhum build/restore/install de dependência do consumidor. Sem regra/alvo SAST ou sem manifest SCA reconhecido, a execução é incompleta; nunca inferir cobertura inexistente a partir de array vazio. Não há container, IaC, DAST, SARIF ou exemplos nas quatro linguagens nesta entrega.
+
+`tests/fixtures/scanners/` contém saídas reais de execução em laboratório próprio: `exec(value)`, dependência `Django==2.2.0` e chave AWS deliberadamente sintética (sem conta associada). Gitleaks já produziu `REDACTED`; a fixture descarta Match e campos pessoais. Semgrep conserva somente estrutura necessária e expressão sintética. Trivy conserva três dos 43 advisories observados e omite descrições/URLs/metadata; todas as informações foram selecionadas da saída real, sem inventar findings.
+
+As evidências completas **canônicas** de execução da CLI estão em `docs/evidence/`, com IDs, status e digests reais. Não incluem saídas brutas. O caso final limpo usa `idna==3.22` e teve zero findings. Uma tentativa anterior com `idna==3.11` teve um finding abaixo dos limiares e foi corretamente aprovada; não foi tratada como evidência de zero findings. Outra tentativa com Django recebeu findings acima dos limiares e foi reprovada. O resultado limpo é específico à base consultada naquela execução, não uma recomendação de versão nem garantia permanente.

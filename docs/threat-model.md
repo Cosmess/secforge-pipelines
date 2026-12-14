@@ -1,5 +1,22 @@
 # Modelo de ameaças inicial — M0
 
+## Atualização M1
+
+Novos ativos: snapshot temporário, ambiente de scanners, política efetiva e relatório canônico. Novas fronteiras: operador/toolchain, consumidor/snapshot, processo/parser e relatório/gate. O runner local requer host confiável; ainda não é isolamento organizacional para PR remoto.
+
+| Abuso M1 | Controle implementado | Evidência |
+|---|---|---|
+| Binário ou política do consumidor | Caminho externo, hash e versão; política central empacotada | Testes de toolchain e política sob consumidor |
+| Shell injection / token herdado | Argumentos separados, sem shell, ambiente mínimo | Teste real de processo com variável sentinela ausente |
+| Path traversal / symlink | Paths relativos e snapshot com O_NOFOLLOW | Testes de traversal, arquivos ocultos e links |
+| JSON truncado / duplicado / gigante | Limites, parsing estrito, sem eco de entrada | Testes CLI/contratos e runner |
+| Scanner parcial/ausente/timeout | Fail-closed e publicação incomplete | Evidência real scanner ausente; testes de timeout/exit/parsing |
+| Segredo em artifact | Gitleaks redigido, campos allowlisted, textos fixos | Sentinelas nos testes e inspeção dos artifacts reais |
+| Política/exceção/baseline fraudados | Digest coerente, mínimo obrigatório, fingerprint exato e expiração | Testes de adulteração e rejeição de baseline |
+| Artifact com PASS inventado | Reavaliação sem confiar no gate recebido; import offline skipped | Testes do gate/normalize |
+
+Riscos residuais: vulnerabilidade no próprio scanner; ambiente Semgrep adulterado além do launcher; corrida em árvore mutável (usar checkout imutável); versão da base Trivy variável; aprovações falsas em política publicada por operador comprometido; assinaturas/autenticação de artifacts ainda fora do M1. Não executar PR remoto em host com segredos. A aplicação de trust boundaries no GitHub será M2.
+
 Ativos: código, integridade de regras/políticas, token GitHub, dependências, resultados, disponibilidade do CI e reputação. Atores: mantenedor, contribuidor externo, fornecedor comprometido e futuro consumidor.
 
 ```mermaid

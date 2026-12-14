@@ -1,0 +1,12 @@
+[
+  {
+    "archive": "gitleaks_8.30.0_darwin_arm64.tar.gz",
+    "sha256": "b251ab2bcd4cd8ba9e56ff37698c033ebf38582b477d21ebd86586d927cf87e7",
+    "binary_sha256": "095bc4be1624239f52ebb90ff91668d1d3e78e0f8c5286e2d981887905c27561"
+  },
+  {
+    "archive": "trivy_0.77.0_macOS-ARM64.tar.gz",
+    "sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+    "binary_sha256": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2"
+  }
+]

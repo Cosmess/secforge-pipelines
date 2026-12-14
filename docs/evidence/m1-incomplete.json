@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "3e56faec-9831-4f8b-a360-1122e4e47422",
+  "generated_at": "2026-12-14T18:32:14.682798Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "local",
+    "repository_id": null,
+    "repository": null,
+    "commit_sha": null,
+    "ref": null,
+    "run_id": null,
+    "run_attempt": null
+  },
+  "policy": {
+    "id": "default",
+    "version": "1.0.0",
+    "digest": "sha256:f0171ff370ec6566f6b41c36141b6be0a271de5f85f30f5f4fbdda04037966de"
+  },
+  "requested_scanners": [
+    "semgrep",
+    "sca",
+    "gitleaks"
+  ],
+  "scanners": [
+    {
+      "id": "semgrep",
+      "version": "1.145.0",
+      "required": true,
+      "status": "failed",
+      "duration_ms": 0,
+      "findings_count": 0,
+      "reason": "scanner_unavailable_or_invalid_output",
+      "engine": "semgrep",
+      "binary_digest": "sha256:d3321e3f3eddcf80ea2565e48bbb53bf6c65a5a1cd08de89e0a6733d05193401",
+      "rules_digest": "sha256:402eb6cfe276815a13cf62bddb752c3bc03050e261b477f9773350a05c5c4094"
+    },
+    {
+      "id": "sca",
+      "version": "0.77.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 11891,
+      "findings_count": 1,
+      "reason": null,
+      "engine": "trivy",
+      "binary_digest": "sha256:eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+      "rules_digest": "sha256:92a69ce8971c61ed05eb044fd0b8442fd4079df6697fe6ff8644caf9dd8218a2"
+    },
+    {
+      "id": "gitleaks",
+      "version": "8.30.0",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 522,
+      "findings_count": 0,
+      "reason": null,
+      "engine": "gitleaks",
+      "binary_digest": "sha256:095bc4be1624239f52ebb90ff91668d1d3e78e0f8c5286e2d981887905c27561",
+      "rules_digest": "sha256:6fee8cb6cd5a4772d962c1acbecd1f4c37a7a25454e09b3e7cd903235d3f1973"
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:066c6b1e72eba1231e6869778108cb3801e1148f54b4c7dfc08538c4a0d9b67a",
+      "scanner_id": "sca",
+      "category": "sca",
+      "rule_id": "CVE-2026-45409",
+      "title": "Vulnerabilidade em depend\u00eancia; consultar advisory",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [
+        "CVE-2026-45409"
+      ],
+      "location": {
+        "path": "requirements.txt",
+        "line": null
+      },
+      "remediation": "Atualizar a depend\u00eancia conforme o advisory.",
+      "confidence": "unknown"
+    }
+  ],
+  "gate": {
+    "status": "incomplete",
+    "reasons": [
+      "required_scanner_incomplete:semgrep"
+    ],
+    "exceptions_applied": []
+  }
+}

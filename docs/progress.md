@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 14/12/2026, America/Sao_Paulo. Escopo autorizado: exclusivamente M0.
+Data de referência: 14/12/2026, America/Sao_Paulo. Escopo atual autorizado: M1. M0 já mesclado pelo PR #1.
 
 ## Entregas
 
@@ -41,4 +41,24 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-A instalação limpa foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. Mesclar o PR M0 após verificar os checks; configurar rulesets e revisão CODEOWNERS no GitHub. M1 exige autorização de escopo, pois a solicitação inicial limita a implementação ao M0; dispensa de aceite de PR não altera esse limite. M1–M4 não iniciados.
+A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. O usuário autorizou explicitamente o próximo milestone (M1). M2–M4 permanecem fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
+
+## M1 — Motor local de segurança
+
+- [x] Runner sem shell com ambiente mínimo, snapshot limitado, hash/versão verificados, timeout de grupo e limite de stdout.
+- [x] Adaptadores Semgrep 1.145.0, Trivy filesystem 0.77.0 e Gitleaks 8.30.0 com fixtures reais sanitizadas.
+- [x] Redação por allowlist, fingerprints determinísticos sem segredo, deduplicação e publicação JSON/Markdown.
+- [x] YAML seguro, política default empacotada, gate determinístico e exceções precisas não expiradas.
+- [x] CLI scan/normalize/gate/report e códigos 0/1/2/3 documentados.
+- [x] ADRs 0004/0005, cobertura real/limites, configuração e modelo de ameaças atualizados.
+- [x] 98 testes passaram; cobertura total 96,77%; gate, adaptadores e CLI com 100% na suíte. Ruff, formatação, mypy, schemas, actionlint e zizmor passaram.
+- [x] Build local wheel/sdist concluído; os cinco assets centrais estão presentes no wheel.
+- [x] Evidências end-to-end reais canônicas em `docs/evidence/`: caso vulnerável reprovado (1 SAST, 43 SCA, 1 segredo; exit 1), caso final limpo sem findings aprovado (exit 0), scanner obrigatório ausente incompleto (exit 3).
+- [x] Valores sintéticos de segredo não aparecem em stdout/stderr publicados, JSON ou Markdown. Nenhum alvo de terceiros foi analisado.
+- [ ] CI do PR M1 e merge após os checks (em preparação).
+
+Notas de execução: Semgrep precisou de Pydantic 2.11.7 em ambiente separado; lock com hashes reproduz a resolução testada. As versões Trivy inicialmente consultadas não estavam disponíveis no serviço de releases; foi adotada somente a versão real confirmada 0.77.0. Downloads Trivy/Gitleaks passaram pela comparação com checksums oficiais antes de executar. Uma tentativa de build sem acesso ao cache do uv falhou por permissão; repetida com acesso autorizado, concluiu. Resultados acima referem-se a execuções reais, não foram inferidos da cobertura.
+
+Limites M1: regra SAST inicial restrita a exec/Python, SCA realmente exercitada com requirements Python e Gitleaks sem histórico Git. Import offline não aprova execução. Não há baseline ativo, workflows reutilizáveis, container/IaC, quatro demos de linguagem ou release de MVP. A revisão de confiança do operador e proteção da política continua necessária.
+
+Próximo passo: concluir PR M1 e evidência de CI. Não iniciar M2 sem nova autorização.

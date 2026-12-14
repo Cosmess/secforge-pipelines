@@ -1,4 +1,10 @@
-# Arquitetura M0
+# Arquitetura atual — M1
+
+O core local separa `execution` (processos, integridade, timeout), `adapters` (parsing allowlisted), `pipeline` (snapshot/orquestração), `policies` (gate puro), `reporting` (JSON/Markdown atômicos) e `config` (política/entradas limitadas). O contrato Pydantic continua sendo a fonte dos schemas. Scanners são processos externos confiáveis, sem dependências do consumidor instaladas.
+
+Fluxo de execução: política confiável → snapshot limitado sem symlinks → validação de toolchain/versão → scanner sem shell/credenciais → parsing em memória → redação por construção → fingerprint/deduplicação → gate → publicação mesmo em falha. Importação offline mantém o status incompleto e não estabelece origem confiável.
+
+Novas decisões: ADRs 0004 e 0005. Os parágrafos abaixo registram o estado histórico do M0, substituído pelo motor local nos pontos indicados.
 
 O pacote `security_pipeline` expõe modelos Pydantic e CLI argparse. A CLI lê JSON com limite de tamanho e valida o modelo; não invoca subprocessos, rede, scanner ou gate. `scripts/export_schemas.py` publica schemas derivados e os testes detectam divergência. As fixtures pertencem somente aos testes.
 

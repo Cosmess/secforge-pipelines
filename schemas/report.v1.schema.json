@@ -156,7 +156,7 @@
       "properties": {
         "path": {
           "maxLength": 4096,
-          "pattern": "^[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*(/[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*)*$",
+          "pattern": "^(?:\\.?[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*)(/\\.?[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*)*$",
           "title": "Path",
           "type": "string"
         },
@@ -261,6 +261,49 @@
           ],
           "default": null,
           "title": "Reason"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "enum": [
+                "semgrep",
+                "trivy",
+                "gitleaks"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "binary_digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Binary Digest"
+        },
+        "rules_digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rules Digest"
         }
       },
       "required": [

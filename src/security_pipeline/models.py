@@ -29,7 +29,7 @@ RelativePath = Annotated[
     str,
     Field(
         max_length=4096,
-        pattern=r"^[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*(/[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*)*$",
+        pattern=r"^(?:\.?[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*)(/\.?[A-Za-z0-9_@-][A-Za-z0-9_@ .-]*)*$",
     ),
 ]
 
@@ -62,6 +62,9 @@ class Scanner(Contract):
     duration_ms: Count
     findings_count: Count
     reason: Text | None = None
+    engine: Literal["semgrep", "trivy", "gitleaks"] | None = None
+    binary_digest: Digest | None = None
+    rules_digest: Digest | None = None
 
 
 class Location(Contract):

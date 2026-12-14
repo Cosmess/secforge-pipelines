@@ -1,0 +1,8 @@
+[
+  {
+    "RuleID": "aws-access-token",
+    "StartLine": 1,
+    "File": "credentials.txt",
+    "Secret": "REDACTED"
+  }
+]
