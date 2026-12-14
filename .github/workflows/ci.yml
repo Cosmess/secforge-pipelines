@@ -1,0 +1,52 @@
+name: Qualidade
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: qualidade-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    name: Qualidade M0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obter código
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Preparar Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12.12'
+      - name: Instalar ferramenta de dependências
+        run: python -m pip install uv==0.9.17
+      - name: Instalar dependências travadas
+        run: uv sync --frozen
+      - name: Verificar estilo
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+      - name: Verificar tipos
+        run: uv run --frozen mypy
+      - name: Testar contratos e CLI
+        run: |
+          uv run --frozen pytest
+          uv run --frozen security-pipeline --help
+      - name: Verificar schemas versionados
+        run: |
+          uv run --frozen python scripts/export_schemas.py
+          git diff --exit-code -- schemas/
+      - name: Verificar segurança dos workflows
+        run: uv run --frozen zizmor --offline .github/workflows/
+      - name: Verificar sintaxe dos workflows
+        env:
+          GOBIN: ${{ runner.temp }}/actionlint-bin
+          GOTOOLCHAIN: local
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          "$GOBIN/actionlint" -shellcheck= .github/workflows/ci.yml

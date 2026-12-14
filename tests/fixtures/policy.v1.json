@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "id": "default",
+  "version": "1.0.0",
+  "required_scanners": [
+    "semgrep",
+    "sca",
+    "gitleaks"
+  ],
+  "thresholds": {
+    "critical": 0,
+    "high": 0,
+    "medium": 10,
+    "unknown": 0,
+    "low": null,
+    "info": null
+  },
+  "secrets": {
+    "block_on_detection": true
+  },
+  "execution": {
+    "fail_on_required_scanner_error": true
+  },
+  "exceptions": []
+}
