@@ -151,6 +151,8 @@ A release v0.1.0 e seus assets imutáveis permanecem preservados. Os incrementos
 - [x] [Controle vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49536833888): scanner completed, uma requisição observada, um high, gate fail. PR #10 encerrado sem merge.
 - [x] Relatórios remotos validados contra schema v1, registrados em docs/evidence/m4-nuclei-*.json.
 - [x] 216 testes locais aprovados, cobertura 96,59%; Nuclei 100% de linhas/branches. Casos incluem JSON incompatível, ZIP com symlink/membro duplicado e checksum adulterado.
-- [ ] Checks finais do PR #9 e integração.
+- [x] Validação remota aprovada: [qualidade](https://github.com/Cosmess/secforge-pipelines/actions/runs/49537192059), [Nuclei](https://github.com/Cosmess/secforge-pipelines/actions/runs/49537192240), [SBOM](https://github.com/Cosmess/secforge-pipelines/actions/runs/49537192276), [demos de regressão](https://github.com/Cosmess/secforge-pipelines/actions/runs/49537192269) e [build reproduzível](https://github.com/Cosmess/secforge-pipelines/actions/runs/49537192105).
+
+Critérios técnicos deste incremento atendidos. O estado definitivo de integração consta no [PR #9](https://github.com/Cosmess/secforge-pipelines/pull/9).
 
 O template detecta somente depuração deliberada do laboratório; não declara cobertura CVE ou avaliação de aplicações reais. Nuclei Lab não substitui o Security Gate. Próximo incremento: SARIF opcional, em PR próprio. Demais capacidades M4 permanecem pendentes.
