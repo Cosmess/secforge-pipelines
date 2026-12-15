@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 15/12/2026, America/Sao_Paulo. Etapa atual: M4. M0, M1 e M2 integrados na main.
+Data de referência: 15/12/2026, America/Sao_Paulo. Etapa atual: M4. M0–M3 integrados na main.
 
 ## Entregas
 
@@ -124,8 +124,8 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 
 ## M4 — Incrementos pós-MVP
 
-1. SBOM CycloneDX/Syft — implementado no PR #8, em validação final.
-2. Nuclei opcional — planejado para laboratório local controlado, templates próprios/revisados e nenhuma varredura contra terceiros.
+1. SBOM CycloneDX/Syft — integrado na main pelo PR #8.
+2. Nuclei opcional — implementado no PR #9, laboratório local controlado, template central e nenhuma varredura contra terceiros.
 3. SARIF opcional, DAST baseline, assinatura/proveniência e Kubernetes — um recurso por PR.
 4. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
 5. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
@@ -138,6 +138,19 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 - [x] Casos reais Python/Node/Java; .NET/packages.config explicitamente não aplicável no catálogo usado, sem inventário vazio aprovado.
 - [x] [Demo GitHub](https://github.com/Cosmess/secforge-pipelines/actions/runs/49534844510) concluída: dois componentes, schema válido. Evidências em docs/evidence/m4-sbom-*.json.
 - [x] Testes de metadata sensível, entrada inválida, falha operacional e versão/integridade.
-- [ ] Checks do último commit e integração do PR #8.
+- [x] Checks finais aprovados e PR #8 integrado à main; 192 testes e cobertura 96,22%.
 
 A release v0.1.0 e seus assets imutáveis permanecem preservados. Os incrementos M4 estão inicialmente disponíveis no desenvolvimento, sem declarar o milestone inteiro concluído.
+
+### Nuclei
+
+- [x] Nuclei 3.11.1 MIT, binários macOS/Linux verificados por checksum, template HTTP central e ADR 0009.
+- [x] CLI/workflow sem alvo externo, serviço efêmero próprio, limites e controles contra execução sem requisição observada.
+- [x] Relatório v1 redigido, perfil separado nuclei-lab, sem alterar o enum engine publicado.
+- [x] [Controle seguro](https://github.com/Cosmess/secforge-pipelines/actions/runs/49536766342): scanner completed, uma requisição observada, zero findings, gate pass.
+- [x] [Controle vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49536833888): scanner completed, uma requisição observada, um high, gate fail. PR #10 encerrado sem merge.
+- [x] Relatórios remotos validados contra schema v1, registrados em docs/evidence/m4-nuclei-*.json.
+- [x] 216 testes locais aprovados, cobertura 96,59%; Nuclei 100% de linhas/branches. Casos incluem JSON incompatível, ZIP com symlink/membro duplicado e checksum adulterado.
+- [ ] Checks finais do PR #9 e integração.
+
+O template detecta somente depuração deliberada do laboratório; não declara cobertura CVE ou avaliação de aplicações reais. Nuclei Lab não substitui o Security Gate. Próximo incremento: SARIF opcional, em PR próprio. Demais capacidades M4 permanecem pendentes.

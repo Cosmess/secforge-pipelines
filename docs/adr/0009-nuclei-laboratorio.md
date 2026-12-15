@@ -1,6 +1,6 @@
 # ADR 0009 — Nuclei em laboratório controlado
 
-Data: 15/12/2026. Estado: em validação.
+Data: 15/12/2026. Estado: aceita; controles seguro/vulnerável validados localmente e no GitHub.
 
 Nuclei 3.11.1 (MIT) complementa análise dinâmica. A integração inicial aceita somente o serviço HTTP iniciado pelo próprio core em 127.0.0.1 e porta efêmera. Não oferece input de URL, DNS, CIDR, lista de alvos, template, comando ou credencial externa. Assim não pressupõe autorização de terceiros nem varre serviços já existentes do operador.
 

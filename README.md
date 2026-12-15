@@ -119,3 +119,5 @@ A release v0.1.0 usa wheel/sdist reproduzíveis e SHA256SUMS. O workflow de publ
 ## Desenvolvimento M4
 
 Os incrementos pós-v0.1.0 são entregues em PRs separados. O primeiro adiciona [SBOM CycloneDX/Syft](docs/sbom.md), como inventário opcional sanitizado, sem representar aprovação de vulnerabilidades. Nuclei será limitado inicialmente a laboratório local e templates centrais revisados. Os assets imutáveis v0.1.0 não são alterados.
+
+Nuclei opcional: consulte [execução em laboratório](docs/nuclei.md). O controle HTTP local não aceita alvos externos e possui check separado do Security Gate. Disponível no desenvolvimento M4, fora da release v0.1.0.

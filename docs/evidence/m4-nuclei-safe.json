@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "55ea8214-d57f-4d9f-8c6e-73784ddfc71a",
+  "generated_at": "2026-12-15T12:10:37.461539Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "90e5bbaccfe1a45979389734dd7427c93b9ed4fe",
+    "ref": "refs/pull/9/merge",
+    "run_id": "49536766342",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "nuclei-lab",
+    "version": "1.0.0",
+    "digest": "sha256:9e84ecfb34edad0002d768a4da69d90136c3adfa52924d249c87000b97621832"
+  },
+  "requested_scanners": [
+    "nuclei"
+  ],
+  "scanners": [
+    {
+      "id": "nuclei",
+      "version": "3.11.1",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 868,
+      "findings_count": 0,
+      "reason": "lab_http_requests_observed:1",
+      "engine": null,
+      "binary_digest": "sha256:c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+      "rules_digest": "sha256:62ca4bde8abffb037c7017aa0f0b60e2afa580d91275fae9175b5c5b21326b70",
+      "image_digest": null
+    }
+  ],
+  "findings": [],
+  "gate": {
+    "status": "pass",
+    "reasons": [],
+    "exceptions_applied": []
+  }
+}
