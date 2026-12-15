@@ -1,0 +1,13 @@
+name: Laboratório Kubernetes negativo
+'on':
+  pull_request:
+    branches: [main]
+    paths: [.github/m4-kubernetes-negative.trigger]
+permissions:
+  contents: read
+jobs:
+  vulnerable:
+    uses: ./.github/workflows/kubernetes.yml
+    with:
+      repo-path: examples/kubernetes/vulnerable
+      artifact-prefix: kubernetes-vulnerable
