@@ -1,0 +1,14 @@
+{
+  "repository": "oasis-tcs/sarif-spec",
+  "commit": "a560296ca8c921f3bdb8d4a8db57ab83dae968a7",
+  "files": [
+    {
+      "path": "sarif-2.1/schema/sarif-schema-2.1.0.json",
+      "blob_sha": "0f58372b548f60c84d20fca77687435e71b3b3a3"
+    },
+    {
+      "path": "LICENSE.md",
+      "blob_sha": "4f6c09850303dbc804e8b8aa34eab7acc5ad1817"
+    }
+  ]
+}

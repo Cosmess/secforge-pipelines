@@ -1,5 +1,12 @@
 # Histórico
 
+## Não publicado — M4
+
+- SBOM CycloneDX 1.6 com Syft 1.57.2 fixado, saída sanitizada e workflow opcional.
+- Nuclei 3.11.1 restrito a laboratório HTTP local controlado, com check separado do Security Gate.
+- Exportação SARIF 2.1.0 opcional (`security-pipeline sarif`), validada contra o schema oficial; sem upload pelo core.
+- A release v0.1.0 e seus assets imutáveis permanecem inalterados.
+
 ## 0.1.0 — MVP M0–M3
 
 - Trivy image/config com digest/namespace allowlisted, checks embutidos e integração opt-in obrigatória no gate.
