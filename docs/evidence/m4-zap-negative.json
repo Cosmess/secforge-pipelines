@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "ff0e1856-803b-4798-b95d-3dd2abb67181",
+  "generated_at": "2026-12-15T14:28:27.300530Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "7ba8f2510added715b6ebc701617f8b498a7d0a7",
+    "ref": "refs/pull/23/merge",
+    "run_id": "49563185846",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "zap-lab",
+    "version": "1.0.0",
+    "digest": "sha256:50b7d6b4ad32bae01a7ca6ecc5dd738b020b3fd42475544ce039f8056391aa11"
+  },
+  "requested_scanners": [
+    "zap"
+  ],
+  "scanners": [
+    {
+      "id": "zap",
+      "version": "2.17.1",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 33717,
+      "findings_count": 11,
+      "reason": "lab_requests_observed:5",
+      "engine": null,
+      "binary_digest": "sha256:6592d3a4fa08069326f2b3c79949bd8230e64c76b8ddaf3b4cbd9d4c3da8f267",
+      "rules_digest": "sha256:92cc728061d4739e339b8ebe3f1c13cc084fae06af61082c25352ca581a91531",
+      "image_digest": null
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:13cf401635705537ad7f567be74bb90e9b560a8ba07fc522097ebe07794d36d9",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10020",
+      "title": "Prote\u00e7\u00e3o anti-clickjacking ausente",
+      "severity": "medium",
+      "cwe": [
+        "CWE-1021"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:3592904778b18ed0d9014f9d6289e82c84211228ce247ebd0ec837fe0f4282f2",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10021",
+      "title": "Cabe\u00e7alho X-Content-Type-Options ausente",
+      "severity": "low",
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:4c23bf9299c930d13e72af7ffc4b34519a9332544945c419d1ca9c478977bdc6",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10020",
+      "title": "Prote\u00e7\u00e3o anti-clickjacking ausente",
+      "severity": "medium",
+      "cwe": [
+        "CWE-1021"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab/page",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:5d4e7d6411ea6e982b2850851685df8d24a38e39622a722419052380a11e2dbf",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10038",
+      "title": "Cabe\u00e7alho Content-Security-Policy ausente",
+      "severity": "medium",
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab/robots.txt",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:9091f150ab7583d0f8d11272520da94fc0165871c7c36e98aafd652c33afac9c",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10010",
+      "title": "Cookie sem a flag HttpOnly",
+      "severity": "low",
+      "cwe": [
+        "CWE-1004"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:9472f38db7b3d894bd2fb47655cf5311b300147e38706939811fc7a219a0d698",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10054",
+      "title": "Cookie sem atributo SameSite",
+      "severity": "low",
+      "cwe": [
+        "CWE-1275"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:a141ce6d3ff5276d346383d05c41de48f41d75cfa8a32a26fac244e503295d5b",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10054",
+      "title": "Cookie sem atributo SameSite",
+      "severity": "low",
+      "cwe": [
+        "CWE-1275"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab/page",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:a1bab13eb1e6ba4167ecb5d9d26218029138670ba9d7898bc8fdecfa81795997",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10038",
+      "title": "Cabe\u00e7alho Content-Security-Policy ausente",
+      "severity": "medium",
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab/page",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:c16c13fab024701142db89ba3752de80a24d6b7f20730553e70399d50dc0d430",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10010",
+      "title": "Cookie sem a flag HttpOnly",
+      "severity": "low",
+      "cwe": [
+        "CWE-1004"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab/page",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    },
+    {
+      "fingerprint": "sha256:e0648676e5ba976471f42b137a9708bcf8238dcce4315685091bc68f092a8690",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10038",
+      "title": "Cabe\u00e7alho Content-Security-Policy ausente",
+      "severity": "medium",
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:f0dbbaf198b17606887ad9314461a366cec9dc171f7d246e57aa9a681ce1de53",
+      "scanner_id": "zap",
+      "category": "dast",
+      "rule_id": "zap-10021",
+      "title": "Cabe\u00e7alho X-Content-Type-Options ausente",
+      "severity": "low",
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": [],
+      "location": {
+        "path": "lab/page",
+        "line": null
+      },
+      "remediation": "Corrigir a configura\u00e7\u00e3o indicada pelo alerta do ZAP.",
+      "confidence": "medium"
+    }
+  ],
+  "gate": {
+    "status": "fail",
+    "reasons": [
+      "threshold_exceeded:medium"
+    ],
+    "exceptions_applied": []
+  }
+}

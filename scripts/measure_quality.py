@@ -28,6 +28,8 @@ CASES: dict[str, tuple[str, str]] = {
     "m4-nuclei-negative": ("fail", "github"),
     "m4-kubernetes-safe": ("pass", "github"),
     "m4-kubernetes-negative": ("fail", "github"),
+    "m4-zap-safe": ("pass", "github"),
+    "m4-zap-negative": ("fail", "github"),
     "m4-ai-eval-safe": ("pass", "github"),
     "m4-ai-eval-negative": ("fail", "github"),
 }
@@ -43,6 +45,7 @@ EXPECTED_RULES = {
         "K8S-008",
     },
     "m4-nuclei-negative": {"secforge-lab-debug-exposure"},
+    "m4-zap-negative": {"zap-10010", "zap-10020", "zap-10021", "zap-10038", "zap-10054"},
     "m4-ai-eval-negative": {
         "AI-PROMPT-INJECTION",
         "AI-SYSTEM-PROMPT-LEAK",

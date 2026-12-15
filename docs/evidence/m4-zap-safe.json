@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "57ec7584-1adf-4d29-a768-8cce7504d7e8",
+  "generated_at": "2026-12-15T14:27:16.384687Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "a9579cb2911716bdc7c0649701a480652a82c828",
+    "ref": "refs/pull/22/merge",
+    "run_id": "49562926847",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "zap-lab",
+    "version": "1.0.0",
+    "digest": "sha256:50b7d6b4ad32bae01a7ca6ecc5dd738b020b3fd42475544ce039f8056391aa11"
+  },
+  "requested_scanners": [
+    "zap"
+  ],
+  "scanners": [
+    {
+      "id": "zap",
+      "version": "2.17.1",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 31138,
+      "findings_count": 0,
+      "reason": "lab_requests_observed:5",
+      "engine": null,
+      "binary_digest": "sha256:6592d3a4fa08069326f2b3c79949bd8230e64c76b8ddaf3b4cbd9d4c3da8f267",
+      "rules_digest": "sha256:92cc728061d4739e339b8ebe3f1c13cc084fae06af61082c25352ca581a91531",
+      "image_digest": null
+    }
+  ],
+  "findings": [],
+  "gate": {
+    "status": "pass",
+    "reasons": [],
+    "exceptions_applied": []
+  }
+}
