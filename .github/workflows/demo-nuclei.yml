@@ -1,0 +1,12 @@
+name: Demo Nuclei
+'on':
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  safe:
+    uses: ./.github/workflows/nuclei-lab.yml
+    with:
+      mode: safe
+      artifact-prefix: nuclei-safe

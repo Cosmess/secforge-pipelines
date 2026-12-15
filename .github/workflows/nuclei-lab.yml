@@ -1,0 +1,57 @@
+name: Nuclei em laboratório
+'on':
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: safe
+        required: false
+      artifact-prefix:
+        type: string
+        default: security
+        required: false
+permissions:
+  contents: read
+jobs:
+  nuclei:
+    name: Nuclei Lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: nuclei-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.artifact-prefix }}
+      cancel-in-progress: false
+    steps:
+    - name: Obter core confiável
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        repository: Cosmess/secforge-pipelines
+        ref: 238665044ab5dac71fc0032178875d3bae1ad5a7
+        path: core
+        persist-credentials: false
+    - name: Preparar Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: 3.12.12
+    - name: Instalar core fixado
+      run: 'python -m pip install uv==0.9.17
+
+        uv sync --frozen --no-dev --project core'
+    - name: Instalar Nuclei verificado
+      env:
+        SECFORGE_SCANNER: nuclei
+      run: core/.venv/bin/python core/scripts/ci_bootstrap.py
+    - name: Executar laboratório HTTP próprio
+      env:
+        SECFORGE_LAB_MODE: ${{ inputs.mode }}
+        SECFORGE_ARTIFACT_PREFIX: ${{ inputs.artifact-prefix }}
+        SECFORGE_TOOLCHAIN: ${{ runner.temp }}/secforge-tools/toolchain.json
+        SECFORGE_OUTPUT: ${{ runner.temp }}/secforge-nuclei
+      run: core/.venv/bin/python core/scripts/ci_nuclei.py
+    - name: Publicar relatório redigido
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: ${{ inputs.artifact-prefix }}-nuclei-attempt-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/secforge-nuclei/
+        retention-days: 7
+        if-no-files-found: error
