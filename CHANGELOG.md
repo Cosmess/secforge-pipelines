@@ -1,6 +1,6 @@
 # Histórico
 
-## Não publicado — M4
+## 0.2.0 — M4
 
 - SBOM CycloneDX 1.6 com Syft 1.57.2 fixado, saída sanitizada e workflow opcional.
 - Nuclei 3.11.1 restrito a laboratório HTTP local controlado, com check separado do Security Gate.

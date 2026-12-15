@@ -161,7 +161,7 @@ def test_unavailable_gh_is_unverified_not_error(tmp_path):
 def test_provenance_workflow_least_privilege():
     text = (ROOT / ".github/workflows/provenance.yml").read_text()
     data = yaml.safe_load(text)
-    assert set(data["on"]) == {"workflow_dispatch"}
+    assert set(data["on"]) == {"workflow_dispatch", "workflow_call"}
     assert data["permissions"] == {"contents": "read"}
     job = data["jobs"]["attest"]
     assert job["permissions"] == {"contents": "read", "id-token": "write", "attestations": "write"}
@@ -173,6 +173,23 @@ def test_provenance_workflow_least_privilege():
 
 def test_only_provenance_workflow_can_sign():
     for path in (ROOT / ".github/workflows").glob("*.yml"):
-        if path.name != "provenance.yml":
+        if path.name not in {"provenance.yml", "release.yml"}:
             assert "id-token" not in path.read_text()
             assert "attestations" not in path.read_text()
+
+
+def test_release_publishes_only_attested_and_verified_bytes():
+    data = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())
+    jobs = data["jobs"]
+    assert jobs["attest"]["uses"] == "./.github/workflows/provenance.yml"
+    assert jobs["attest"]["needs"] == "build" and jobs["publish"]["needs"] == "attest"
+    assert jobs["publish"]["permissions"] == {"contents": "write"}
+    assert "contents: write" not in str(jobs["attest"]["permissions"])
+    steps = jobs["publish"]["steps"]
+    names = [s["name"] for s in steps]
+    verify = next(i for i, n in enumerate(names) if n.startswith("Verificar checksums"))
+    publish = next(i for i, n in enumerate(names) if n.startswith("Publicar release"))
+    assert verify < publish
+    assert "verify-release" in steps[verify]["run"] and "--bundle" in steps[verify]["run"]
+    assert steps[publish]["env"]["SECFORGE_DRY_RUN"] == "${{ inputs.dry-run }}"
+    assert data["on"]["workflow_dispatch"]["inputs"]["dry-run"]["default"] is True
