@@ -128,9 +128,10 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 2. Nuclei opcional — implementado no PR #9, laboratório local controlado, template central e nenhuma varredura contra terceiros.
 3. SARIF opcional — integrado na main pelo PR #11.
 4. Políticas Kubernetes (Conftest) — integradas na main pelo PR #13.
-5. DAST baseline e assinatura/proveniência — um recurso por PR.
-6. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
-7. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
+5. Assinatura/proveniência — implementada no PR #16; primeiro run real aguarda autorização.
+6. DAST baseline — pendente.
+7. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
+8. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
 
 ### SBOM
 
@@ -172,7 +173,7 @@ Limites: sem upload real ao Code Scanning; o envio fica a cargo do consumidor pa
 ### Pendências do M4
 
 - [ ] DAST baseline (OWASP ZAP) em aplicação de laboratório autorizada.
-- [ ] Assinatura/proveniência (Cosign, attestations, SLSA).
+- [ ] Primeiro run real do `provenance.yml` e verificação com `verify-release` (publica atestação no log público do Sigstore; aguarda autorização).
 - [ ] AI Security Evals (Promptfoo) com app/modelo autorizado e orçamento definidos.
 - [ ] Medições: falso positivo, falsos negativos em fixtures, custo/latência.
 - [ ] Exportador ao projeto 02, bloqueado até existir contrato de ingestão e autenticação.
@@ -191,3 +192,12 @@ Limites: sem upload real ao Code Scanning; o envio fica a cargo do consumidor pa
 Limites: sem renderização de Helm/Kustomize (YAML inválido ou com `{{` falha fechado); sem linha nos findings; não cobre RBAC, NetworkPolicy, ServiceAccount nem admission; não é benchmark CIS/PSS. Sobrepõe parcialmente o Trivy config do M3, mas é independente e opcional. A integração de CI não foi observada com binário macOS; o Linux foi validado no GitHub. Release v0.1.0 inalterada.
 
 Nota de ordem: Kubernetes foi antecipado ao DAST porque o ZAP (aplicação Java de ~250 MB) não pôde ser validado com saídas reais neste ambiente (sem JRE e sem daemon Docker). DAST baseline segue pendente.
+
+### Assinatura e proveniência
+
+- [x] Workflow manual `provenance.yml` (main, repositório oficial): build reproduzível duplo e atestação SLSA Build Provenance v1 (Sigstore keyless) de wheel e sdist com `actions/attest-build-provenance` v4.2.2 fixada por SHA; único workflow com `id-token`/`attestations: write`, só no job.
+- [x] `security-pipeline verify-release`: confere SHA256SUMS e chama `gh attestation verify` exigindo repositório, workflow assinante, `refs/heads/main`, predicado SLSA v1 e runner hospedado; qualquer falha retorna 1 (`unverified`).
+- [x] ADR 0012 (GitHub attestations em vez de Cosign CLI), `docs/provenance.md` e threat model atualizados.
+- [x] 279 testes locais aprovados (1 de integração real ignorado por padrão); Ruff, mypy, actionlint e zizmor sem achados; 26 checks remotos do [PR #16](https://github.com/Cosmess/secforge-pipelines/pull/16) aprovados e PR integrado à main.
+
+Limites: **nenhuma atestação real foi gerada**; a verificação foi testada com `gh` simulado e a evidência remota está pendente. Declara SLSA Build L2, não L3. A v0.1.0 é imutável e não recebe atestação retroativa; `release.yml` e o publicador não foram alterados, e `build_release.py` ainda exige a versão 0.1.0. Atestações de repositório público entram no log de transparência público do Sigstore e não podem ser apagadas, por isso o primeiro dispatch depende de autorização explícita.
