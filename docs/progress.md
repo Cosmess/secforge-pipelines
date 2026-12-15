@@ -127,9 +127,10 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 1. SBOM CycloneDX/Syft — integrado na main pelo PR #8.
 2. Nuclei opcional — implementado no PR #9, laboratório local controlado, template central e nenhuma varredura contra terceiros.
 3. SARIF opcional — integrado na main pelo PR #11.
-4. DAST baseline, assinatura/proveniência e Kubernetes — um recurso por PR.
-5. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
-6. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
+4. Políticas Kubernetes (Conftest) — integradas na main pelo PR #13.
+5. DAST baseline e assinatura/proveniência — um recurso por PR.
+6. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
+7. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
 
 ### SBOM
 
@@ -172,8 +173,21 @@ Limites: sem upload real ao Code Scanning; o envio fica a cargo do consumidor pa
 
 - [ ] DAST baseline (OWASP ZAP) em aplicação de laboratório autorizada.
 - [ ] Assinatura/proveniência (Cosign, attestations, SLSA).
-- [ ] Políticas Kubernetes (Conftest/OPA ou Kyverno CLI).
 - [ ] AI Security Evals (Promptfoo) com app/modelo autorizado e orçamento definidos.
 - [ ] Medições: falso positivo, falsos negativos em fixtures, custo/latência.
 - [ ] Exportador ao projeto 02, bloqueado até existir contrato de ingestão e autenticação.
 - [ ] Release que incorpore SBOM, Nuclei e SARIF (hoje só no desenvolvimento; v0.1.0 intacta).
+
+### Políticas Kubernetes
+
+- [x] Conftest 0.71.1 (Apache-2.0), tarball Linux e executável macOS conferidos com o `checksums.txt` oficial; instalador extrai somente o membro esperado e recusa hash divergente ou symlink.
+- [x] Oito regras Rego centrais (K8S-001 a K8S-008), exercitadas no binário real em Deployment, Pod, CronJob e `initContainers`; ADR 0011 e `docs/kubernetes.md`.
+- [x] Comando `kubernetes` e workflow opcional com check próprio; cwd sem arquivos do consumidor, manifests passados explicitamente, sem rede, cluster ou política do consumidor.
+- [x] Parser fail-closed: rejeita estrutura/arquivos/regras/severidades inesperados, `warnings` e exit code incoerente. Sem manifests: `not_applicable`, gate incompleto.
+- [x] Saída real do Conftest versionada como fixture; teste de integração com o binário oficial (via `SECFORGE_CONFTEST`) aprovado localmente.
+- [x] [Controle seguro](https://github.com/Cosmess/secforge-pipelines/actions/runs/49543469831): completed, 1 manifest, zero findings, pass. [Controle vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49543828326): sete findings (três high), fail. PR #14 encerrado sem merge. Relatórios em `docs/evidence/m4-kubernetes-*.json`, validados contra o schema v1.
+- [x] 257 testes locais aprovados (1 de integração real ignorado por padrão), Ruff e mypy limpos; 26 checks remotos do [PR #13](https://github.com/Cosmess/secforge-pipelines/pull/13) aprovados e PR integrado à main.
+
+Limites: sem renderização de Helm/Kustomize (YAML inválido ou com `{{` falha fechado); sem linha nos findings; não cobre RBAC, NetworkPolicy, ServiceAccount nem admission; não é benchmark CIS/PSS. Sobrepõe parcialmente o Trivy config do M3, mas é independente e opcional. A integração de CI não foi observada com binário macOS; o Linux foi validado no GitHub. Release v0.1.0 inalterada.
+
+Nota de ordem: Kubernetes foi antecipado ao DAST porque o ZAP (aplicação Java de ~250 MB) não pôde ser validado com saídas reais neste ambiente (sem JRE e sem daemon Docker). DAST baseline segue pendente.
