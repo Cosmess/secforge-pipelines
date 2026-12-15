@@ -1,0 +1,13 @@
+name: Laboratório ZAP negativo
+'on':
+  pull_request:
+    branches: [main]
+    paths: [.github/m4-zap-negative.trigger]
+permissions:
+  contents: read
+jobs:
+  vulnerable:
+    uses: ./.github/workflows/zap-lab.yml
+    with:
+      mode: vulnerable
+      artifact-prefix: zap-vulnerable

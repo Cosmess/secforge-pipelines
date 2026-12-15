@@ -19,6 +19,7 @@ from security_pipeline.provenance import ProvenanceError, verify_provenance
 from security_pipeline.reporting import markdown, publish, write_atomic
 from security_pipeline.sarif import to_sarif
 from security_pipeline.sbom import NoSupportedPackages, generate_sbom
+from security_pipeline.zap import run_lab as run_zap_lab
 
 __all__ = ["MAX_INPUT_BYTES", "main"]
 
@@ -47,6 +48,12 @@ def main(argv: list[str] | None = None) -> int:
     child = sub.add_parser(
         "ai-eval-lab", help="Avalia somente o alvo de IA de laboratório criado pelo core"
     )
+    child.add_argument("--mode", choices=["safe", "vulnerable"], default="safe")
+    child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("zap-lab", help="Baseline passivo somente no laboratório HTTP do core")
+    child.add_argument("--binary", required=True, type=Path, help="JAR do ZAP, fora do repositório")
+    child.add_argument("--binary-sha256", required=True)
+    child.add_argument("--java", required=True, type=Path)
     child.add_argument("--mode", choices=["safe", "vulnerable"], default="safe")
     child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("kubernetes", help="Avalia manifests com políticas Rego centrais")
@@ -105,6 +112,23 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "status": result.gate.status,
                         "scope": "owned_lab_control_not_a_model",
+                        "report_id": result.report_id,
+                    }
+                )
+            )
+            return EXIT_CODES[result.gate.status]
+        if args.command == "zap-lab":
+            result = run_zap_lab(
+                Tool(path=str(args.binary), sha256=args.binary_sha256),
+                args.java,
+                args.output,
+                args.mode,
+            )
+            print(
+                json.dumps(
+                    {
+                        "status": result.gate.status,
+                        "scope": "owned_local_lab",
                         "report_id": result.report_id,
                     }
                 )

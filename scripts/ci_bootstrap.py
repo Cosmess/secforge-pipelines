@@ -14,8 +14,69 @@ ROOT = Path(__file__).resolve().parents[1]
 SCANNERS = {"semgrep", "sca", "gitleaks"}
 
 
+MAX_ZAP_BYTES = 300 * 1024 * 1024
+MAX_ZAP_EXTRACTED = 400 * 1024 * 1024
+MAX_ZAP_MEMBERS = 400
+
+
+def install_zap(item: dict[str, str], destination: Path) -> Path:
+    """Baixa em blocos, verifica hash e extrai somente arquivos/diretórios relativos."""
+    archive = destination / "zap.tar.gz"
+    digest = hashlib.sha256()
+    request = urllib.request.Request(  # noqa: S310 — manifesto central fixado
+        item["url"], headers={"User-Agent": "secforge-bootstrap"}
+    )
+    size = 0
+    try:
+        with (
+            urllib.request.urlopen(request, timeout=120) as response,  # noqa: S310
+            archive.open("wb") as target,
+        ):
+            while chunk := response.read(1024 * 1024):
+                size += len(chunk)
+                if size > MAX_ZAP_BYTES:
+                    raise ValueError("download_too_large")
+                digest.update(chunk)
+                target.write(chunk)
+        if digest.hexdigest() != item["sha256"]:
+            raise ValueError("download_integrity_failure")
+        root = (destination / "zap").resolve()
+        root.mkdir()
+        total = 0
+        with tarfile.open(archive) as stream:
+            members = stream.getmembers()
+            if len(members) > MAX_ZAP_MEMBERS:
+                raise ValueError("too_many_members")
+            for member in members:
+                target_path = (root / member.name).resolve()
+                total += member.size
+                if (
+                    not (member.isfile() or member.isdir())
+                    or not target_path.is_relative_to(root)
+                    or total > MAX_ZAP_EXTRACTED
+                ):
+                    raise ValueError("invalid_archive_member")
+            for member in members:
+                if member.isdir():
+                    (root / member.name).mkdir(parents=True, exist_ok=True)
+                    continue
+                source = stream.extractfile(member)
+                if source is None:
+                    raise ValueError("missing_member")
+                path = root / member.name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(source.read())
+                path.chmod(0o755 if member.mode & 0o100 else 0o644)
+        jar = root / item["member"]
+        if not jar.is_file():
+            raise ValueError("missing_binary")
+        return jar
+    finally:
+        archive.unlink(missing_ok=True)
+
+
 def install(scanner: str, destination: Path) -> Path:
-    if scanner not in SCANNERS | {"syft", "nuclei", "conftest"}:
+    if scanner not in SCANNERS | {"syft", "nuclei", "conftest", "zap"}:
         raise ValueError("unsupported_scanner")
     destination.mkdir(parents=True, exist_ok=True)
     if scanner == "semgrep":
@@ -36,6 +97,8 @@ def install(scanner: str, destination: Path) -> Path:
         return environment / "bin/semgrep"
     manifest = json.loads((ROOT / "tools/scanners-linux.json").read_text())
     item = manifest[scanner]
+    if scanner == "zap":
+        return install_zap(item, destination)
     request = urllib.request.Request(  # noqa: S310 — manifesto central fixado
         item["url"], headers={"User-Agent": "secforge-bootstrap"}
     )

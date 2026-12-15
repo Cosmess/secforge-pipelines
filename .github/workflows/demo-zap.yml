@@ -1,0 +1,12 @@
+name: Demo ZAP M4
+'on':
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  safe:
+    uses: ./.github/workflows/zap-lab.yml
+    with:
+      mode: safe
+      artifact-prefix: zap-safe

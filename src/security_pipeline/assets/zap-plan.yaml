@@ -1,0 +1,32 @@
+# Baseline passivo: spider limitado e varredura passiva; sem varredura ativa.
+env:
+  contexts:
+    - name: lab
+      urls:
+        - "@TARGET@/"
+      includePaths:
+        - "@TARGET@/.*"
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: false
+jobs:
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+      enableTags: false
+  - type: spider
+    parameters:
+      context: lab
+      maxDuration: 1
+      maxDepth: 2
+      maxChildren: 10
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "@REPORT_DIR@"
+      reportFile: zap-report
+      reportTitle: secforge-lab

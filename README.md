@@ -129,3 +129,5 @@ Políticas Kubernetes opcionais: `security-pipeline kubernetes` avalia manifests
 Proveniência: o workflow manual `provenance.yml` atesta wheel/sdist com SLSA Build Provenance (Sigstore), verificável com `security-pipeline verify-release`. Consulte [proveniência](docs/provenance.md). Nível L2, sem atestação retroativa da v0.1.0.
 
 AI Security Evals (controle): `security-pipeline ai-eval-lab` exercita o harness contra um respondedor de laboratório próprio; **não avalia modelo real nem reporta ASR de modelo**. Consulte [AI evals](docs/ai-eval.md).
+
+DAST baseline: `security-pipeline zap-lab` executa o ZAP em modo passivo apenas contra o laboratório local do core, com check próprio. Consulte [ZAP](docs/zap.md). Não substitui o Security Gate.
