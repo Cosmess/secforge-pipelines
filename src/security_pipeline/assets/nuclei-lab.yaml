@@ -1,0 +1,20 @@
+id: secforge-lab-debug-exposure
+info:
+  name: Depuração habilitada no laboratório SecForge
+  author: secforge-pipelines
+  severity: high
+  description: Controle deliberado de engenharia; não representa cobertura de CVEs.
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/health"
+    redirects: false
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: header
+        case-insensitive: true
+        words: ["X-Secforge-Lab: true", "X-Secforge-Debug: enabled"]
+        condition: and

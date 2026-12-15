@@ -37,7 +37,14 @@ def verify_tool(tool: Tool, repo: Path) -> Path:
     return path.resolve()
 
 
-def capture(args: list[str], cwd: Path, home: Path, timeout: float) -> tuple[str, int, bytes]:
+def capture(
+    args: list[str],
+    cwd: Path,
+    home: Path,
+    timeout: float,
+    *,
+    merge_stderr: bool = False,
+) -> tuple[str, int, bytes]:
     if not 0 < timeout <= 300:
         raise ValueError("invalid_timeout")
     env = {
@@ -53,7 +60,7 @@ def capture(args: list[str], cwd: Path, home: Path, timeout: float) -> tuple[str
         cwd=cwd,
         env=env,
         stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
+        stderr=subprocess.STDOUT if merge_stderr else subprocess.DEVNULL,
         start_new_session=True,
     ) as process:
         if process.stdout is None:

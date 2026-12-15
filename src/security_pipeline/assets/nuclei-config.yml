@@ -1,0 +1,8 @@
+disable-update-check: true
+no-interactsh: true
+disable-redirects: true
+rate-limit: 2
+concurrency: 1
+bulk-size: 1
+timeout: 3
+retries: 0
