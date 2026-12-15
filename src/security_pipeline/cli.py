@@ -14,6 +14,7 @@ from security_pipeline.nuclei import run_lab
 from security_pipeline.pipeline import normalize, scan
 from security_pipeline.policies import EXIT_CODES, evaluate
 from security_pipeline.reporting import markdown, publish, write_atomic
+from security_pipeline.sarif import to_sarif
 from security_pipeline.sbom import NoSupportedPackages, generate_sbom
 
 __all__ = ["MAX_INPUT_BYTES", "main"]
@@ -54,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--report", required=True, type=Path)
     child.add_argument("--policy", type=Path, default=ASSETS / "default.yml")
     child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("sarif", help="Exporta SARIF 2.1.0; não aprova segurança")
+    child.add_argument("--input", required=True, type=Path)
+    child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("report", help="Exporta resumo Markdown")
     child.add_argument("--input", required=True, type=Path)
     child.add_argument("--format", choices=["markdown"], default="markdown")
@@ -87,6 +91,11 @@ def main(argv: list[str] | None = None) -> int:
             load_policy(args.input)
         elif args.command == "validate-report":
             Report.model_validate(read_json(args.input))
+        elif args.command == "sarif":
+            document = to_sarif(Report.model_validate(read_json(args.input)))
+            write_atomic(args.output, json.dumps(document, indent=2) + "\n")
+            print(json.dumps({"status": "exported", "scope": "findings_only"}))
+            return 0
         elif args.command == "report":
             write_atomic(args.output, markdown(Report.model_validate(read_json(args.input))))
         else:
