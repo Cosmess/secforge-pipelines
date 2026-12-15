@@ -13,7 +13,7 @@ SCANNERS = {"semgrep", "sca", "gitleaks"}
 
 
 def install(scanner: str, destination: Path) -> Path:
-    if scanner not in SCANNERS:
+    if scanner not in SCANNERS | {"syft"}:
         raise ValueError("unsupported_scanner")
     destination.mkdir(parents=True, exist_ok=True)
     if scanner == "semgrep":

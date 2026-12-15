@@ -8,11 +8,12 @@ from pathlib import Path
 import yaml
 
 from security_pipeline.config import ASSETS, MAX_INPUT_BYTES, load_policy, read_json
-from security_pipeline.execution import Toolchain
+from security_pipeline.execution import Tool, Toolchain
 from security_pipeline.models import Report
 from security_pipeline.pipeline import normalize, scan
 from security_pipeline.policies import EXIT_CODES, evaluate
 from security_pipeline.reporting import markdown, publish, write_atomic
+from security_pipeline.sbom import NoSupportedPackages, generate_sbom
 
 __all__ = ["MAX_INPUT_BYTES", "main"]
 
@@ -32,6 +33,12 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--iac", action="store_true")
     child.add_argument("--container-image", help="Imagem permitida fixada por digest")
     child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("sbom", help="Gera inventário CycloneDX; não aprova segurança")
+    child.add_argument("--repo", required=True, type=Path)
+    child.add_argument("--binary", required=True, type=Path)
+    child.add_argument("--binary-sha256", required=True)
+    child.add_argument("--timeout", type=float, default=120)
+    child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("normalize", help="Importa JSON; não atesta execução")
     child.add_argument("--input", required=True, type=Path)
     child.add_argument("--output", required=True, type=Path)
@@ -45,6 +52,15 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "sbom":
+            generate_sbom(
+                args.repo,
+                Tool(path=str(args.binary), sha256=args.binary_sha256),
+                args.output,
+                args.timeout,
+            )
+            print(json.dumps({"status": "completed", "scope": "inventory_only"}))
+            return 0
         if args.command == "validate-policy":
             load_policy(args.input)
         elif args.command == "validate-report":
@@ -76,6 +92,17 @@ def main(argv: list[str] | None = None) -> int:
                 write_atomic(args.output, result.model_dump_json(indent=2) + "\n")
             print(json.dumps({"status": result.gate.status, "report_id": result.report_id}))
             return EXIT_CODES[result.gate.status]
+    except NoSupportedPackages:
+        print(
+            json.dumps(
+                {
+                    "status": "not_applicable",
+                    "code": "no_supported_packages",
+                    "scope": "inventory_only",
+                }
+            )
+        )
+        return 3
     except (OSError, ValueError, KeyError, TypeError, RecursionError, yaml.YAMLError):
         print(json.dumps({"status": "error", "code": "invalid_input"}))
         return 2
