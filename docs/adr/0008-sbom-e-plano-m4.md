@@ -1,6 +1,6 @@
 # ADR 0008 — SBOM e incrementos do M4
 
-Data: 15/12/2026. Estado: em validação do primeiro incremento.
+Data: 15/12/2026. Estado: aceita; SBOM integrado pelo PR #8.
 
 M4 será entregue uma capacidade por PR: SBOM; SARIF opcional; Nuclei restrito a laboratório; DAST baseline autorizado; assinatura/proveniência; políticas Kubernetes; avaliações de IA. O exportador HTTP continua condicionado a contrato de ingestão/autenticação do projeto 02, conforme a especificação. Não fabricar backend, credenciais ou métricas de modelos ausentes.
 

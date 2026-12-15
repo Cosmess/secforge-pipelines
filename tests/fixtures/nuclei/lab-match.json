@@ -1,0 +1,8 @@
+{
+  "template-id": "secforge-lab-debug-exposure",
+  "type": "http",
+  "info": {
+    "severity": "high"
+  },
+  "matched-at": "http://127.0.0.1:45678/health"
+}

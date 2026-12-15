@@ -1,0 +1,13 @@
+name: Laboratório Nuclei negativo
+'on':
+  pull_request:
+    branches: [main]
+    paths: [.github/m4-nuclei-negative.trigger]
+permissions:
+  contents: read
+jobs:
+  vulnerable:
+    uses: ./.github/workflows/nuclei-lab.yml
+    with:
+      mode: vulnerable
+      artifact-prefix: nuclei-vulnerable

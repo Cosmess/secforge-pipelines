@@ -1,0 +1,10 @@
+[
+  {
+    "archive": "nuclei_3.11.1_macOS_arm64.zip",
+    "sha256": "7d7e291addd1fc29a9bf8d089afe878a9799b20229cbea2fb1693fc40fd4c5f0"
+  },
+  {
+    "archive": "nuclei_3.11.1_linux_amd64.zip",
+    "sha256": "ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6"
+  }
+]

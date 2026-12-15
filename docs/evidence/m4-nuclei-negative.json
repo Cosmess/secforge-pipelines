@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "287cb422-13e4-46b4-83aa-2e5f14259177",
+  "generated_at": "2026-12-15T12:10:58.871519Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "56ab5f1bf151e28677899739e1288d709095b554",
+    "ref": "refs/pull/10/merge",
+    "run_id": "49536833888",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "nuclei-lab",
+    "version": "1.0.0",
+    "digest": "sha256:9e84ecfb34edad0002d768a4da69d90136c3adfa52924d249c87000b97621832"
+  },
+  "requested_scanners": [
+    "nuclei"
+  ],
+  "scanners": [
+    {
+      "id": "nuclei",
+      "version": "3.11.1",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 839,
+      "findings_count": 1,
+      "reason": "lab_http_requests_observed:1",
+      "engine": null,
+      "binary_digest": "sha256:c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+      "rules_digest": "sha256:62ca4bde8abffb037c7017aa0f0b60e2afa580d91275fae9175b5c5b21326b70",
+      "image_digest": null
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:3c0623f97d588be110747998293f277aaa77f44cfac62461e9ee99232fa54e4f",
+      "scanner_id": "nuclei",
+      "category": "dast",
+      "rule_id": "secforge-lab-debug-exposure",
+      "title": "Depura\u00e7\u00e3o habilitada no laborat\u00f3rio controlado",
+      "severity": "high",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "lab/health",
+        "line": null
+      },
+      "remediation": "Desabilitar o modo de depura\u00e7\u00e3o antes de expor o servi\u00e7o.",
+      "confidence": "high"
+    }
+  ],
+  "gate": {
+    "status": "fail",
+    "reasons": [
+      "threshold_exceeded:high"
+    ],
+    "exceptions_applied": []
+  }
+}

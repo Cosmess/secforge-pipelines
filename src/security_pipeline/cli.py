@@ -10,6 +10,7 @@ import yaml
 from security_pipeline.config import ASSETS, MAX_INPUT_BYTES, load_policy, read_json
 from security_pipeline.execution import Tool, Toolchain
 from security_pipeline.models import Report
+from security_pipeline.nuclei import run_lab
 from security_pipeline.pipeline import normalize, scan
 from security_pipeline.policies import EXIT_CODES, evaluate
 from security_pipeline.reporting import markdown, publish, write_atomic
@@ -39,6 +40,13 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--binary-sha256", required=True)
     child.add_argument("--timeout", type=float, default=120)
     child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser(
+        "nuclei-lab", help="Verifica somente o laboratório HTTP criado pelo core"
+    )
+    child.add_argument("--binary", required=True, type=Path)
+    child.add_argument("--binary-sha256", required=True)
+    child.add_argument("--mode", choices=["safe", "vulnerable"], default="safe")
+    child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("normalize", help="Importa JSON; não atesta execução")
     child.add_argument("--input", required=True, type=Path)
     child.add_argument("--output", required=True, type=Path)
@@ -52,6 +60,20 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "nuclei-lab":
+            result = run_lab(
+                Tool(path=str(args.binary), sha256=args.binary_sha256), args.output, args.mode
+            )
+            print(
+                json.dumps(
+                    {
+                        "status": result.gate.status,
+                        "scope": "owned_local_lab",
+                        "report_id": result.report_id,
+                    }
+                )
+            )
+            return EXIT_CODES[result.gate.status]
         if args.command == "sbom":
             generate_sbom(
                 args.repo,
