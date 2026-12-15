@@ -123,3 +123,5 @@ Os incrementos pós-v0.1.0 são entregues em PRs separados. O primeiro adiciona 
 Nuclei opcional: consulte [execução em laboratório](docs/nuclei.md). O controle HTTP local não aceita alvos externos e possui check separado do Security Gate. Disponível no desenvolvimento M4, fora da release v0.1.0.
 
 SARIF opcional: `security-pipeline sarif` exporta o relatório v1 para SARIF 2.1.0, validado contra o schema oficial; o envio ao Code Scanning é opcional e feito pelo consumidor. Consulte [exportação SARIF](docs/sarif.md). SARIF não é aprovação e não substitui o Security Gate.
+
+Políticas Kubernetes opcionais: `security-pipeline kubernetes` avalia manifests estáticos com regras Rego centrais (Conftest fixado por hash), com check próprio. Consulte [políticas Kubernetes](docs/kubernetes.md). Não substitui o Security Gate.

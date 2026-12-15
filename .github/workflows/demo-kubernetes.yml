@@ -1,0 +1,13 @@
+name: Demo Kubernetes M4
+'on':
+  pull_request:
+    branches:
+    - main
+permissions:
+  contents: read
+jobs:
+  safe:
+    uses: ./.github/workflows/kubernetes.yml
+    with:
+      repo-path: examples/kubernetes/safe
+      artifact-prefix: demo-kubernetes-safe

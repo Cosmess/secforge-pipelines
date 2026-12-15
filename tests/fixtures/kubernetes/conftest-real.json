@@ -1,0 +1,56 @@
+[
+	{
+		"filename": "source/k8s/cronjob.yaml",
+		"namespace": "main",
+		"successes": 5,
+		"failures": [
+			{
+				"msg": "Escalonamento de privilégio não bloqueado",
+				"metadata": {
+					"query": "data.main.deny",
+					"rule": "K8S-002",
+					"severity": "medium"
+				}
+			},
+			{
+				"msg": "Execução como root não impedida",
+				"metadata": {
+					"query": "data.main.deny",
+					"rule": "K8S-003",
+					"severity": "medium"
+				}
+			},
+			{
+				"msg": "Limites de recursos ausentes",
+				"metadata": {
+					"query": "data.main.deny",
+					"rule": "K8S-008",
+					"severity": "low"
+				}
+			}
+		]
+	},
+	{
+		"filename": "source/k8s/pod-caps.yaml",
+		"namespace": "main",
+		"successes": 6,
+		"failures": [
+			{
+				"msg": "Capability perigosa adicionada",
+				"metadata": {
+					"query": "data.main.deny",
+					"rule": "K8S-007",
+					"severity": "high"
+				}
+			},
+			{
+				"msg": "Namespace de rede, PID ou IPC do host compartilhado",
+				"metadata": {
+					"query": "data.main.deny",
+					"rule": "K8S-004",
+					"severity": "high"
+				}
+			}
+		]
+	}
+]

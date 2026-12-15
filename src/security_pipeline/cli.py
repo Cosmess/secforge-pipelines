@@ -9,6 +9,7 @@ import yaml
 
 from security_pipeline.config import ASSETS, MAX_INPUT_BYTES, load_policy, read_json
 from security_pipeline.execution import Tool, Toolchain
+from security_pipeline.kubernetes import run_kubernetes
 from security_pipeline.models import Report
 from security_pipeline.nuclei import run_lab
 from security_pipeline.pipeline import normalize, scan
@@ -36,6 +37,12 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--container-image", help="Imagem permitida fixada por digest")
     child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("sbom", help="Gera inventário CycloneDX; não aprova segurança")
+    child.add_argument("--repo", required=True, type=Path)
+    child.add_argument("--binary", required=True, type=Path)
+    child.add_argument("--binary-sha256", required=True)
+    child.add_argument("--timeout", type=float, default=120)
+    child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("kubernetes", help="Avalia manifests com políticas Rego centrais")
     child.add_argument("--repo", required=True, type=Path)
     child.add_argument("--binary", required=True, type=Path)
     child.add_argument("--binary-sha256", required=True)
@@ -73,6 +80,23 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "status": result.gate.status,
                         "scope": "owned_local_lab",
+                        "report_id": result.report_id,
+                    }
+                )
+            )
+            return EXIT_CODES[result.gate.status]
+        if args.command == "kubernetes":
+            result = run_kubernetes(
+                args.repo,
+                Tool(path=str(args.binary), sha256=args.binary_sha256),
+                args.output,
+                args.timeout,
+            )
+            print(
+                json.dumps(
+                    {
+                        "status": result.gate.status,
+                        "scope": "static_manifests",
                         "report_id": result.report_id,
                     }
                 )
