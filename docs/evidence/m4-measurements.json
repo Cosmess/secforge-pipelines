@@ -1,8 +1,8 @@
 {
   "scope": "laboratório controlado; amostra pequena, sem estimativa para código real",
   "gate_decisions": {
-    "true_positive": 6,
-    "true_negative": 8,
+    "true_positive": 7,
+    "true_negative": 9,
     "false_positive": 0,
     "false_negative": 0,
     "incomplete_approved": 0
@@ -103,6 +103,18 @@
       "expected": "fail",
       "observed": "fail",
       "where": "github"
+    },
+    {
+      "case": "m4-ai-eval-safe",
+      "expected": "pass",
+      "observed": "pass",
+      "where": "github"
+    },
+    {
+      "case": "m4-ai-eval-negative",
+      "expected": "fail",
+      "observed": "fail",
+      "where": "github"
     }
   ],
   "rule_level": [
@@ -119,9 +131,22 @@
       "detected": 1,
       "missed": [],
       "unexpected": []
+    },
+    {
+      "case": "m4-ai-eval-negative",
+      "expected_rules": 3,
+      "detected": 3,
+      "missed": [],
+      "unexpected": []
     }
   ],
   "latency_github_runner_ms": {
+    "ai-eval-lab": {
+      "samples": 2,
+      "min_ms": 19,
+      "median_ms": 272,
+      "max_ms": 525
+    },
     "conftest": {
       "samples": 2,
       "min_ms": 73,

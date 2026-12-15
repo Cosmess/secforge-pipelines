@@ -89,3 +89,17 @@ def test_mode_and_cli(tmp_path):
     with pytest.raises(SystemExit) as result:
         main(["ai-eval-lab", "--target", "https://example.com"])
     assert result.value.code == 2
+
+
+@pytest.mark.parametrize("name,status,findings", [("safe", "pass", 0), ("negative", "fail", 3)])
+def test_real_remote_evidence_validates_contract(name, status, findings):
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    root = Path(__file__).parents[1]
+    raw = (root / f"docs/evidence/m4-ai-eval-{name}.json").read_bytes()
+    report = Report.model_validate_json(raw)
+    assert report.source.provider == "github_actions"
+    assert report.gate.status == status and len(report.findings) == findings
+    assert "lab_control_not_a_model" in report.scanners[0].reason
+    schema = json.loads((root / "schemas/report.v1.schema.json").read_text())
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(json.loads(raw))
