@@ -1,11 +1,13 @@
 """Instala somente ferramentas centrais fixadas; nunca consulta arquivos do consumidor."""
 
 import hashlib
+import io
 import json
 import os
 import subprocess
 import tarfile
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +15,7 @@ SCANNERS = {"semgrep", "sca", "gitleaks"}
 
 
 def install(scanner: str, destination: Path) -> Path:
-    if scanner not in SCANNERS | {"syft"}:
+    if scanner not in SCANNERS | {"syft", "nuclei"}:
         raise ValueError("unsupported_scanner")
     destination.mkdir(parents=True, exist_ok=True)
     if scanner == "semgrep":
@@ -41,6 +43,22 @@ def install(scanner: str, destination: Path) -> Path:
         raw = response.read(100 * 1024 * 1024 + 1)
     if len(raw) > 100 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != item["sha256"]:
         raise ValueError("download_integrity_failure")
+    if scanner == "nuclei":
+        with zipfile.ZipFile(io.BytesIO(raw)) as stream:
+            members = [member for member in stream.infolist() if member.filename == "nuclei"]
+            if len(members) != 1:
+                raise ValueError("invalid_archive_member")
+            member = members[0]
+            if (
+                member.is_dir()
+                or member.file_size > 200 * 1024 * 1024
+                or (member.external_attr >> 16) & 0o170000 not in {0, 0o100000}
+            ):
+                raise ValueError("invalid_archive_member")
+            binary = destination / "nuclei"
+            binary.write_bytes(stream.read(member))
+            binary.chmod(0o755)
+            return binary
     archive = destination / "scanner.tar.gz"
     archive.write_bytes(raw)
     try:
