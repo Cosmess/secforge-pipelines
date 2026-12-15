@@ -1,0 +1,62 @@
+name: SBOM CycloneDX
+'on':
+  workflow_call:
+    inputs:
+      repo-path:
+        type: string
+        default: .
+        required: false
+      artifact-prefix:
+        type: string
+        default: security
+        required: false
+permissions:
+  contents: read
+jobs:
+  sbom:
+    name: SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: sbom-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.artifact-prefix }}
+      cancel-in-progress: false
+    steps:
+    - name: Obter core confiável
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        repository: Cosmess/secforge-pipelines
+        ref: 8c882fd90a5974c24f6c326dbcc7a92d6368552b
+        path: core
+        persist-credentials: false
+    - name: Obter consumidor
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: consumer
+        persist-credentials: false
+    - name: Preparar Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: 3.12.12
+    - name: Instalar core fixado
+      run: 'python -m pip install uv==0.9.17
+
+        uv sync --frozen --no-dev --project core'
+    - name: Instalar Syft verificado
+      env:
+        SECFORGE_SCANNER: syft
+      run: core/.venv/bin/python core/scripts/ci_bootstrap.py
+    - name: Gerar inventário sanitizado
+      env:
+        SECFORGE_CONSUMER: ${{ github.workspace }}/consumer
+        SECFORGE_REPO_PATH: ${{ inputs.repo-path }}
+        SECFORGE_ARTIFACT_PREFIX: ${{ inputs.artifact-prefix }}
+        SECFORGE_TOOLCHAIN: ${{ runner.temp }}/secforge-tools/toolchain.json
+        SECFORGE_OUTPUT: ${{ runner.temp }}/secforge-sbom
+      run: core/.venv/bin/python core/scripts/ci_sbom.py
+    - name: Publicar SBOM sem dados brutos
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: ${{ inputs.artifact-prefix }}-sbom-attempt-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/secforge-sbom/
+        retention-days: 7
+        if-no-files-found: error

@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "scope": "inventory_only",
+  "engine": "syft",
+  "version": "1.57.2",
+  "binary_digest": "sha256:17cc40c1e40dbfdeb8c84b6d9928909bceb793f22e8a8023ef408625f1d96ec5",
+  "sbom_digest": "sha256:d70701cbbc3cb49f6300af02ed4e6a65de1b83d561d8089bdec9ffadb671dd06",
+  "components_count": 2
+}

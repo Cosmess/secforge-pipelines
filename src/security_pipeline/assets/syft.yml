@@ -1,0 +1,19 @@
+check-for-app-update: false
+enrich: []
+file:
+  metadata:
+    selection: none
+  contents:
+    skip-files-above-size: 0
+package:
+  search-unindexed-archives: false
+  search-indexed-archives: false
+golang:
+  search-remote-licenses: false
+  use-packages-lib: false
+java:
+  use-network: false
+javascript:
+  search-remote-licenses: false
+python:
+  search-remote-licenses: false

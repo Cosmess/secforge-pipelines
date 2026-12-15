@@ -1,0 +1,18 @@
+{
+  "repository": "CycloneDX/specification",
+  "commit": "52dc6af1178c975df9b4e880ed34fee682daa7de",
+  "files": [
+    {
+      "path": "bom-1.6.schema.json",
+      "blob_sha": "b6c096a999d6ee9e408a9c3ae6c6227d6981c9ba"
+    },
+    {
+      "path": "spdx.schema.json",
+      "blob_sha": "566c4a32518c60778e55a56ccf71bf781320b279"
+    },
+    {
+      "path": "jsf-0.82.schema.json",
+      "blob_sha": "f46bfb1e52731ad1280123ff3e2bd29bd18d4bc2"
+    }
+  ]
+}

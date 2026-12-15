@@ -1,6 +1,6 @@
 # Progresso do projeto
 
-Data de referência: 14/12/2026, America/Sao_Paulo. Etapa atual: M3. M0, M1 e M2 integrados na main.
+Data de referência: 15/12/2026, America/Sao_Paulo. Etapa atual: M4. M0, M1 e M2 integrados na main.
 
 ## Entregas
 
@@ -41,7 +41,7 @@ Não houve teste contra terceiros, credenciais reais, infraestrutura, deploy, sc
 
 ## Próximos passos
 
-A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M4 permanece fora do escopo atual. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
+A instalação limpa M0 foi verificada no clone `/private/tmp/secforge-m0-clean`, sem reutilizar `.venv` do desenvolvimento. O PR #1 foi mesclado. M4 iniciado em incrementos separados. Rulesets/revisão CODEOWNERS continuam dependendo de configuração administrativa.
 
 ## M1 — Motor local de segurança
 
@@ -109,14 +109,35 @@ M3 documentado na seção seguinte.
 - [x] [Release v0.1.0 publicada e imutável](https://github.com/Cosmess/secforge-pipelines/releases/tag/v0.1.0), [publicação aprovada](https://github.com/Cosmess/secforge-pipelines/actions/runs/49371112378).
 - [x] Hashes dos três assets publicados conferidos com a API e SHA256SUMS; wheel publicado instalado em ambiente limpo com versão 0.1.0, CLI e política válidos. Metadados de verificação em docs/release-v0.1.0.json.
 
-Critérios de aceite M3 concluídos. O MVP M0–M3 está publicado; M4 permanece não iniciado.
+Critérios de aceite M3 concluídos. O MVP M0–M3 está publicado; o M4 é acompanhado na seção abaixo.
 
 A imagem de laboratório é um controle positivo com vulnerabilidades conhecidas, não uma recomendação de uso. Os nomes de registry permitidos são restritos; alteração de allowlist exige mudança central revisada. A cobertura IaC demonstrada é Dockerfile. A política default continua exigindo SAST/SCA/secrets, mais qualquer capacidade adicional solicitada.
 
-Próximo milestone: M4, fora do escopo desta etapa.
+M4 acompanhado na seção abaixo.
 
 Validação adicional: wheel instalado em ambiente virtual limpo, CLI --help e validação da política aprovados. O build reproduzível foi aprovado também no GitHub (run 49368746280). O publicador usa somente contents:write, com verificação administrativa prévia da política imutável e conferência immutable=true após publicação.
 
 Regressão defensiva: capacidades solicitadas não podem ser rebaixadas alterando required=false no relatório. O agregador recusa o campo adulterado e o gate exige conclusão de cada capacidade solicitada. Teste específico aprovado.
 
 Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate falharam corretamente. A revisão adiciona run_attempt aos nomes de artifacts para permitir reexecução completa sem sobrescrever evidências; o agregador mantém a rejeição de tentativas misturadas.
+
+
+## M4 — Incrementos pós-MVP
+
+1. SBOM CycloneDX/Syft — implementado no PR #8, em validação final.
+2. Nuclei opcional — planejado para laboratório local controlado, templates próprios/revisados e nenhuma varredura contra terceiros.
+3. SARIF opcional, DAST baseline, assinatura/proveniência e Kubernetes — um recurso por PR.
+4. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
+5. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
+
+### SBOM
+
+- [x] Syft 1.57.2, downloads macOS/Linux verificados por checksums oficiais.
+- [x] CLI e workflow opcional, snapshot limitado, integridade/versão e configuração central sem enriquecimento remoto.
+- [x] Publicação sanitizada CycloneDX 1.6 e validação contra schemas oficiais por commit, com licença preservada.
+- [x] Casos reais Python/Node/Java; .NET/packages.config explicitamente não aplicável no catálogo usado, sem inventário vazio aprovado.
+- [x] [Demo GitHub](https://github.com/Cosmess/secforge-pipelines/actions/runs/49534844510) concluída: dois componentes, schema válido. Evidências em docs/evidence/m4-sbom-*.json.
+- [x] Testes de metadata sensível, entrada inválida, falha operacional e versão/integridade.
+- [ ] Checks do último commit e integração do PR #8.
+
+A release v0.1.0 e seus assets imutáveis permanecem preservados. Os incrementos M4 estão inicialmente disponíveis no desenvolvimento, sem declarar o milestone inteiro concluído.

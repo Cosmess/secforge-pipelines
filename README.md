@@ -115,3 +115,7 @@ Para integrar no GitHub, copie [o chamador fixado por SHA](examples/github-consu
 Ative `iac_scanning: true` no workflow ou `--iac` na CLI. Container exige `container_scanning: true` e `container-image` por digest (CLI: `--container-image`). Namespaces permitidos: `docker.io/library/` e `ghcr.io/cosmess/`; plataforma linux/amd64, máximo 500 MB. Nenhuma imagem é executada, não há build ou Docker socket. Capacidades habilitadas passam a ser obrigatórias no gate. A imagem de referência dos testes tem vulnerabilidades conhecidas e não é recomendação de uso.
 
 A release v0.1.0 usa wheel/sdist reproduzíveis e SHA256SUMS. O workflow de publicação só permite main e exige releases imutáveis habilitadas no GitHub. Tags existentes não são movidas nem assets sobrescritos. SBOM, DAST, assinatura/proveniência avançada e demais itens M4 permanecem fora desta versão.
+
+## Desenvolvimento M4
+
+Os incrementos pós-v0.1.0 são entregues em PRs separados. O primeiro adiciona [SBOM CycloneDX/Syft](docs/sbom.md), como inventário opcional sanitizado, sem representar aprovação de vulnerabilidades. Nuclei será limitado inicialmente a laboratório local e templates centrais revisados. Os assets imutáveis v0.1.0 não são alterados.
