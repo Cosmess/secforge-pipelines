@@ -1,0 +1,13 @@
+name: Demo SBOM M4
+'on':
+  pull_request:
+    branches:
+    - main
+permissions:
+  contents: read
+jobs:
+  inventory:
+    uses: ./.github/workflows/sbom.yml
+    with:
+      repo-path: examples/nodejs-api
+      artifact-prefix: demo-nodejs
