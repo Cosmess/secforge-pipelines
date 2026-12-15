@@ -250,3 +250,19 @@ def test_manifest_matches_integrity():
     }
     assert integrity[manifest["url"].rsplit("/", 1)[1]] == manifest["sha256"]
     assert "v2.17.1" in manifest["url"] and sys.version_info >= (3, 12)
+
+
+@pytest.mark.parametrize("name,status,findings", [("safe", "pass", 0), ("negative", "fail", 11)])
+def test_real_remote_evidence_validates_contract(name, status, findings):
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    from security_pipeline.models import Report
+
+    raw = (ROOT / f"docs/evidence/m4-zap-{name}.json").read_bytes()
+    report = Report.model_validate_json(raw)
+    assert report.source.provider == "github_actions"
+    assert report.gate.status == status and len(report.findings) == findings
+    assert report.scanners[0].id == "zap" and report.scanners[0].status == "completed"
+    assert "127.0.0.1" not in raw.decode()
+    schema = json.loads((ROOT / "schemas/report.v1.schema.json").read_text())
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(json.loads(raw))
