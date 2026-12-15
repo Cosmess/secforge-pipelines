@@ -126,9 +126,10 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 
 1. SBOM CycloneDX/Syft — integrado na main pelo PR #8.
 2. Nuclei opcional — implementado no PR #9, laboratório local controlado, template central e nenhuma varredura contra terceiros.
-3. SARIF opcional, DAST baseline, assinatura/proveniência e Kubernetes — um recurso por PR.
-4. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
-5. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
+3. SARIF opcional — integrado na main pelo PR #11.
+4. DAST baseline, assinatura/proveniência e Kubernetes — um recurso por PR.
+5. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
+6. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
 
 ### SBOM
 
@@ -155,4 +156,24 @@ A release v0.1.0 e seus assets imutáveis permanecem preservados. Os incrementos
 
 Critérios técnicos deste incremento atendidos. O estado definitivo de integração consta no [PR #9](https://github.com/Cosmess/secforge-pipelines/pull/9).
 
-O template detecta somente depuração deliberada do laboratório; não declara cobertura CVE ou avaliação de aplicações reais. Nuclei Lab não substitui o Security Gate. Próximo incremento: SARIF opcional, em PR próprio. Demais capacidades M4 permanecem pendentes.
+O template detecta somente depuração deliberada do laboratório; não declara cobertura CVE ou avaliação de aplicações reais. Nuclei Lab não substitui o Security Gate. Próximo incremento após Nuclei foi o SARIF, seção seguinte.
+
+### SARIF
+
+- [x] Comando `security-pipeline sarif` exporta o relatório v1 para SARIF 2.1.0, de forma determinística e sem rede, scanners ou reavaliação de política.
+- [x] Execução incompleta explícita: `executionSuccessful`, `gateStatus`, `approval=false` e notificações por scanner não concluído; resultados vazios não significam aprovação.
+- [x] Schema oficial SARIF 2.1.0 vendorizado por commit/blob (`schemas/vendor/sarif-2.1.0`), usado só nos testes; ADR 0010 e `docs/sarif.md`.
+- [x] Relatórios reais de `docs/evidence` (falha, incompleto, container, IaC) validados contra o schema oficial.
+- [x] 225 testes locais aprovados, cobertura 96,65%; Ruff, mypy e schemas sem drift. Checks remotos do [PR #11](https://github.com/Cosmess/secforge-pipelines/pull/11) aprovados (qualidade, build reproduzível, SBOM, Nuclei Lab e demos com gates) e PR integrado à main.
+
+Limites: sem upload real ao Code Scanning; o envio fica a cargo do consumidor para não conceder `security-events: write` aos workflows reutilizáveis. Sem `codeFlows`, `fixes` ou `suppressions`; CWE/CVE em `properties`. A release v0.1.0 permanece inalterada.
+
+### Pendências do M4
+
+- [ ] DAST baseline (OWASP ZAP) em aplicação de laboratório autorizada.
+- [ ] Assinatura/proveniência (Cosign, attestations, SLSA).
+- [ ] Políticas Kubernetes (Conftest/OPA ou Kyverno CLI).
+- [ ] AI Security Evals (Promptfoo) com app/modelo autorizado e orçamento definidos.
+- [ ] Medições: falso positivo, falsos negativos em fixtures, custo/latência.
+- [ ] Exportador ao projeto 02, bloqueado até existir contrato de ingestão e autenticação.
+- [ ] Release que incorpore SBOM, Nuclei e SARIF (hoje só no desenvolvimento; v0.1.0 intacta).
