@@ -1,6 +1,14 @@
 name: Proveniência de distribuições
 'on':
   workflow_dispatch:
+  workflow_call:
+    outputs:
+      dist-artifact-id:
+        description: Artifact com as distribuições atestadas
+        value: ${{ jobs.attest.outputs.dist-artifact-id }}
+      bundle-artifact-id:
+        description: Artifact com o bundle da atestação
+        value: ${{ jobs.attest.outputs.bundle-artifact-id }}
 permissions:
   contents: read
 concurrency:
@@ -12,6 +20,9 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' && github.repository == 'Cosmess/secforge-pipelines' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      dist-artifact-id: ${{ steps.dist.outputs.artifact-id }}
+      bundle-artifact-id: ${{ steps.bundle.outputs.artifact-id }}
     permissions:
       contents: read
       id-token: write # Necessário apenas para assinar a atestação com identidade OIDC do workflow.
@@ -37,6 +48,7 @@ jobs:
           release-dist/*.whl
           release-dist/*.tar.gz
     - name: Publicar distribuições verificadas
+      id: dist
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
         name: provenance-dist-attempt-${{ github.run_attempt }}
@@ -44,6 +56,7 @@ jobs:
         retention-days: 7
         if-no-files-found: error
     - name: Publicar bundle da atestação
+      id: bundle
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
         name: provenance-bundle-attempt-${{ github.run_attempt }}

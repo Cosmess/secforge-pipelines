@@ -5,7 +5,10 @@ import json
 import os
 import re
 import subprocess
+import tomllib
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def gh(*args: str) -> str:
@@ -25,10 +28,14 @@ def main() -> None:
             raise ValueError("immutable_policy_confirmation_required")
     elif not json.loads(gh("api", f"repos/{repo}/immutable-releases"))["enabled"]:
         raise ValueError("immutable_releases_required")
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("invalid_release_version")
+    tag = f"v{version}"
     path = Path(os.environ["SECFORGE_RELEASE_DIST"])
     expected_names = {
-        "secforge_pipelines-0.1.0-py3-none-any.whl",
-        "secforge_pipelines-0.1.0.tar.gz",
+        f"secforge_pipelines-{version}-py3-none-any.whl",
+        f"secforge_pipelines-{version}.tar.gz",
     }
     lines = (path / "SHA256SUMS").read_text().splitlines()
     observed = set()
@@ -45,25 +52,31 @@ def main() -> None:
             raise ValueError("release_integrity_failure")
     if observed != expected_names:
         raise ValueError("release_assets_missing")
+    if json.loads(gh("api", f"repos/{repo}/git/matching-refs/tags/{tag}")):
+        raise ValueError("release_tag_already_exists")
+    if os.environ.get("SECFORGE_DRY_RUN") == "true":
+        # Ensaio: toda a validação ocorreu; nenhuma tag, release ou escrita é feita.
+        print(f"dry-run: {tag} validado para {sha}; nada foi publicado")
+        return
     # Criação sem força: tag/release existentes nunca são sobrescritos.
-    gh("api", f"repos/{repo}/git/refs", "-f", "ref=refs/tags/v0.1.0", "-f", f"sha={sha}")
+    gh("api", f"repos/{repo}/git/refs", "-f", f"ref=refs/tags/{tag}", "-f", f"sha={sha}")
     gh(
         "release",
         "create",
-        "v0.1.0",
+        tag,
         "--repo",
         repo,
         "--verify-tag",
         "--draft",
         "--title",
-        "v0.1.0 — Pipelines de segurança",
+        f"{tag} — Pipelines de segurança",
         "--notes-file",
         str(path / "NOTES.md"),
         *(str(path / name) for name in sorted(expected_names)),
         str(path / "SHA256SUMS"),
     )
-    gh("release", "edit", "v0.1.0", "--repo", repo, "--draft=false")
-    release = json.loads(gh("api", f"repos/{repo}/releases/tags/v0.1.0"))
+    gh("release", "edit", tag, "--repo", repo, "--draft=false")
+    release = json.loads(gh("api", f"repos/{repo}/releases/tags/{tag}"))
     if not release.get("immutable"):
         raise ValueError("release_not_immutable")
     print(release["html_url"])

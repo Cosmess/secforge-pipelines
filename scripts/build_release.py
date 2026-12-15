@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -13,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    if version != "0.1.0":
+    notes = ROOT / f"docs/release-notes-v{version}.md"
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) or not notes.is_file():
         raise ValueError("unexpected_release_version")
     env = dict(os.environ)
     env["SOURCE_DATE_EPOCH"] = subprocess.check_output(  # noqa: S603
@@ -47,7 +49,7 @@ def main() -> None:
                 for name, raw in sorted(outputs[0].items())
             )
         )
-        shutil.copyfile(ROOT / "docs/release-notes-v0.1.0.md", destination / "NOTES.md")
+        shutil.copyfile(notes, destination / "NOTES.md")
 
 
 if __name__ == "__main__":
