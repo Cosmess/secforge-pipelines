@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "c109ae31-89de-45d3-a849-513693109c1e",
+  "generated_at": "2026-12-15T12:50:19.593660Z",
+  "fingerprint_strategy_version": "1.0.0",
+  "source": {
+    "provider": "github_actions",
+    "repository_id": "1496719144",
+    "repository": "Cosmess/secforge-pipelines",
+    "commit_sha": "69680045545c114e9553f1127747bf5c04392e9a",
+    "ref": "refs/pull/14/merge",
+    "run_id": "49543828326",
+    "run_attempt": 1
+  },
+  "policy": {
+    "id": "kubernetes-policy",
+    "version": "1.0.0",
+    "digest": "sha256:49622f3869dbb2439f6f1d934254f2473ba2473d51ed19ccfe2500b4f5030c55"
+  },
+  "requested_scanners": [
+    "conftest"
+  ],
+  "scanners": [
+    {
+      "id": "conftest",
+      "version": "0.71.1",
+      "required": true,
+      "status": "completed",
+      "duration_ms": 73,
+      "findings_count": 7,
+      "reason": "manifests_evaluated:1",
+      "engine": null,
+      "binary_digest": "sha256:3a86abbf1564b4d15c228792d469dafac70abd5c7c7fb7c36fdba299832b1ef1",
+      "rules_digest": "sha256:d23403fda482cb399bc408db75f2c554ea588eba6583ee188418fd24edd6a05e",
+      "image_digest": null
+    }
+  ],
+  "findings": [
+    {
+      "fingerprint": "sha256:05c64b49843b5f9171607ec01b9c613c0834337ce7c4ee778e27bba5495c8965",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-001",
+      "title": "Container privilegiado",
+      "severity": "high",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Remover securityContext.privileged.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:62f10180be35809e45e132aa39c49a198895936d5f612d2780acea7fcb68910f",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-002",
+      "title": "Escalonamento de privil\u00e9gio n\u00e3o bloqueado",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Definir allowPrivilegeEscalation: false.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:77fbc357759132051a56087c58c5aa81ff5d4a7a8e46f5ee4f0bfd97d754442c",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-003",
+      "title": "Execu\u00e7\u00e3o como root n\u00e3o impedida",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Definir runAsNonRoot: true no container ou no pod.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:52d0b024e608b9a1ea21fd7c7bcbfcf9e3512975c68dab785e494cd67fe5e7df",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-006",
+      "title": "Imagem sem tag imut\u00e1vel ou digest",
+      "severity": "medium",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Fixar a imagem por vers\u00e3o espec\u00edfica ou digest sha256.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:f396ccaa0c8a41a25ec6e66f063af2cf3b193926639c20e48dee1206ee13d181",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-008",
+      "title": "Limites de recursos ausentes",
+      "severity": "low",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Definir resources.limits.memory.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:0cd8a7b1111329e958187fdf1a7b9e26bd31c04f1873cb46fd73ed509e1c8f5a",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-004",
+      "title": "Namespace de rede, PID ou IPC do host compartilhado",
+      "severity": "high",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Remover hostNetwork, hostPID e hostIPC.",
+      "confidence": "high"
+    },
+    {
+      "fingerprint": "sha256:acc04252395e4faee3ee8f8b4c5f12030cb5dccc90e30ea48d120d729c83c8b4",
+      "scanner_id": "conftest",
+      "category": "iac",
+      "rule_id": "K8S-005",
+      "title": "Volume hostPath montado",
+      "severity": "high",
+      "cwe": [],
+      "cve": [],
+      "location": {
+        "path": "deployment.yaml",
+        "line": null
+      },
+      "remediation": "Usar volumes que n\u00e3o exponham o n\u00f3.",
+      "confidence": "high"
+    }
+  ],
+  "gate": {
+    "status": "fail",
+    "reasons": [
+      "threshold_exceeded:high"
+    ],
+    "exceptions_applied": []
+  }
+}

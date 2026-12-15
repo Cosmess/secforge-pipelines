@@ -183,3 +183,18 @@ def test_real_conftest_end_to_end(tmp_path):
         ).gate.status
         == "pass"
     )
+
+
+@pytest.mark.parametrize("name,status,findings", [("safe", "pass", 0), ("negative", "fail", 7)])
+def test_real_remote_evidence_validates_contract(name, status, findings):
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    from security_pipeline.models import Report
+
+    raw = (ROOT / f"docs/evidence/m4-kubernetes-{name}.json").read_bytes()
+    report = Report.model_validate_json(raw)
+    assert report.source.provider == "github_actions"
+    assert report.gate.status == status and len(report.findings) == findings
+    assert report.scanners[0].id == "conftest" and report.scanners[0].status == "completed"
+    schema = json.loads((ROOT / "schemas/report.v1.schema.json").read_text())
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(json.loads(raw))
