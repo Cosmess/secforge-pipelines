@@ -45,6 +45,8 @@ def test_real_parser_omits_sensitive_fields():
         ("type", "code"),
         ("matched-at", "http://external/health"),
         ("info", {"severity": "critical"}),
+        ("info", None),
+        ("info", []),
     ],
 )
 def test_unexpected_results_rejected(key, value):
@@ -52,6 +54,12 @@ def test_unexpected_results_rejected(key, value):
     d[key] = value
     with pytest.raises(ValueError):
         nuclei.parse_findings(json.dumps(d).encode(), "http://127.0.0.1:45678")
+
+
+@pytest.mark.parametrize("raw", [b"[]", b"null", b"42"])
+def test_non_object_results_rejected(raw):
+    with pytest.raises(ValueError):
+        nuclei.parse_findings(raw, "http://127.0.0.1:45678")
 
 
 @pytest.mark.parametrize(

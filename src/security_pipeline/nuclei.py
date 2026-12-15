@@ -57,7 +57,9 @@ def parse_findings(raw: bytes, target: str) -> list[Finding]:
     for line in raw.splitlines():
         item = json.loads(line, object_pairs_hook=unique_pairs)
         if (
-            item.get("template-id") != TEMPLATE_ID
+            not isinstance(item, dict)
+            or not isinstance(item.get("info"), dict)
+            or item.get("template-id") != TEMPLATE_ID
             or item.get("type") != "http"
             or item.get("info", {}).get("severity") != "high"
             or item.get("matched-at") != target + "/health"
