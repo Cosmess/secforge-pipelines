@@ -78,7 +78,7 @@ def test_invalid_inventory_rejected(mode):
         sbom.sanitize_bom(d)
 
 
-@pytest.mark.parametrize("mode", ["good", "timeout", "exit", "bad-json", "version"])
+@pytest.mark.parametrize("mode", ["good", "timeout", "exit", "bad-json", "version", "no-packages"])
 def test_execution_and_cli(tmp_path, monkeypatch, mode, capsys):
     repo = tmp_path / "consumer"
     repo.mkdir()
@@ -98,7 +98,10 @@ def test_execution_and_cli(tmp_path, monkeypatch, mode, capsys):
             return "completed", 2, b""
         if mode == "bad-json":
             return "completed", 0, b"{"
-        return "completed", 0, json.dumps(raw_bom()).encode()
+        data = raw_bom()
+        if mode == "no-packages":
+            data["components"] = []
+        return "completed", 0, json.dumps(data).encode()
 
     monkeypatch.setattr(sbom, "capture", capture)
     output = tmp_path / "sbom.json"
@@ -115,7 +118,7 @@ def test_execution_and_cli(tmp_path, monkeypatch, mode, capsys):
             str(output),
         ]
     )
-    assert code == (0 if mode == "good" else 2)
+    assert code == (0 if mode == "good" else 3 if mode == "no-packages" else 2)
     if mode == "good":
         validate_official(json.loads(output.read_text()))
         assert (

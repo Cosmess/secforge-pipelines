@@ -1,0 +1,33 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:32ca42f0-d9ad-468e-a2f9-3b5e5af3a118",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "syft",
+          "version": "1.57.2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "is-number",
+      "version": "7.0.0",
+      "purl": "pkg:npm/is-number@7.0.0",
+      "bom-ref": "sha256:4bc02ac68ecf7c4533500b5f4a6243bcd05d7c505ad38797728875d983891ad3"
+    },
+    {
+      "type": "library",
+      "name": "secforge-nodejs-lab",
+      "version": "1.0.0",
+      "purl": "pkg:npm/secforge-nodejs-lab@1.0.0",
+      "bom-ref": "sha256:7019774d821446ce8a2847a5f84f203054fa190ab4abb483aa056d26d6a5e1b7"
+    }
+  ]
+}
