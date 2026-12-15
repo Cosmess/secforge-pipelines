@@ -1,0 +1,38 @@
+{
+  "id": 483388430,
+  "tag_name": "v0.2.0",
+  "immutable": true,
+  "published_at": "2026-12-15T14:47:52Z",
+  "html_url": "https://github.com/Cosmess/secforge-pipelines/releases/tag/v0.2.0",
+  "target_commitish": "main",
+  "assets": [
+    {
+      "name": "secforge_pipelines-0.2.0-py3-none-any.whl",
+      "size": 48174,
+      "digest": "sha256:6cb109440278a9bc159bd4562ac6e1498d264a65b665c4fd5cfa3a5b51f5b3fc"
+    },
+    {
+      "name": "secforge_pipelines-0.2.0.tar.gz",
+      "size": 284994,
+      "digest": "sha256:d2d2e42a1cd7f5d53c99a433fa71f9f2a501b983b6c2c5c7f868343ca492299f"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 206,
+      "digest": "sha256:3ea8117da1c7a152b9fe05dc1c5a558e99602bb0bd7cfd8aafad3e88d5714416"
+    }
+  ],
+  "workflow_run": "https://github.com/Cosmess/secforge-pipelines/actions/runs/49567101040",
+  "dry_run": "https://github.com/Cosmess/secforge-pipelines/actions/runs/49566689478",
+  "downloaded_checksums_verified": true,
+  "tag_commit_sha": "e5408bb31ec6799c189728a8b4e3c075500163b0",
+  "provenance": {
+    "predicate_type": "https://slsa.dev/provenance/v1",
+    "signer_workflow": "Cosmess/secforge-pipelines/.github/workflows/provenance.yml",
+    "source_ref": "refs/heads/main",
+    "verify_release_exit": 0,
+    "level": "SLSA Build L2"
+  },
+  "published_wheel_smoke_test": "passed",
+  "installed_version": "0.2.0"
+}

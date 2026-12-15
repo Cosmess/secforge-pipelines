@@ -215,4 +215,10 @@ Limites: o ZAP não foi executado localmente (a máquina não tem JRE e a execu�
 - **Avaliação de modelo real e ASR de modelo**: exige alvo autorizado, credenciais e orçamento; o controle de laboratório não deve ser citado como segurança de nenhum modelo. Promptfoo fica reservado para essa futura avaliação.
 - **Custo em moeda/tokens**: não aplicável; apenas ferramentas de código aberto e GitHub Actions em repositório público.
 
-**Decisão pendente do mantenedor:** uma release que incorpore os incrementos M4 (ex.: v0.2.0). Ela é irreversível (release imutável), exige alterar `build_release.py` (hoje fixa 0.1.0), versionar pyproject e confirmar a política de imutabilidade; por isso não foi publicada. A v0.1.0 permanece intacta.
+**Release v0.2.0 publicada** a pedido do mantenedor, em [release imutável](https://github.com/Cosmess/secforge-pipelines/releases/tag/v0.2.0) no commit `e5408bb`:
+- [x] Versão derivada do `pyproject.toml`; build duplo reproduzível comparado byte a byte; atestação SLSA Build Provenance gerada pelo `provenance.yml` reutilizado pelo `release.yml`; `verify-release` (SHA256SUMS + atestação offline + commit + workflow) executado **antes** de qualquer escrita; só então tag e release.
+- [x] Ensaio com `dry-run`: [run 49566689478](https://github.com/Cosmess/secforge-pipelines/actions/runs/49566689478) verificado, sem tag nem release. Publicação real: [run 49567101040](https://github.com/Cosmess/secforge-pipelines/actions/runs/49567101040).
+- [x] Assets baixados da release: SHA256SUMS conferido, `verify-release --source-digest e5408bb…` retornou 0 online contra a API do GitHub, e a wheel publicada foi instalada em venv limpo (versão 0.2.0, CLI e controle de IA executados). Metadados em `docs/release-v0.2.0.json`.
+- [x] Wheel sem binários nem segredos; runtime idêntico ao da v0.1.0; revisão de licenças em `docs/licenses.md`.
+
+Limites: SLSA Build L2, não L3. A v0.1.0 permanece imutável e sem atestação. O exemplo `examples/github-consumer/security.yml` continua apontando para um SHA anterior do core, que segue válido; atualizá-lo é uma decisão do consumidor. Os diagramas Mermaid do README passaram só em checagem estrutural local.
