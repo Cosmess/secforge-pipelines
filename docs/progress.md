@@ -129,9 +129,10 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 3. SARIF opcional — integrado na main pelo PR #11.
 4. Políticas Kubernetes (Conftest) — integradas na main pelo PR #13.
 5. Assinatura/proveniência — integrada na main pelo PR #16, com primeiro run real verificado.
-6. DAST baseline — pendente.
-7. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
-8. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
+6. DAST baseline (OWASP ZAP) — integrado na main pelo PR #22, restrito ao laboratório próprio.
+7. AI Security Evals — controle de laboratório integrado na main pelo PR #20; avaliação de modelo real não realizada (sem alvo autorizado nem orçamento), sem fabricar ASR.
+8. Medições — integradas na main pelo PR #19 (atualizadas nos PRs #20 e #22).
+9. Exportador ao projeto 02 — não implementado; condicionado a contrato inexistente (ADR 0015).
 
 ### SBOM
 
@@ -170,14 +171,6 @@ O template detecta somente depuração deliberada do laboratório; não declara 
 
 Limites: sem upload real ao Code Scanning; o envio fica a cargo do consumidor para não conceder `security-events: write` aos workflows reutilizáveis. Sem `codeFlows`, `fixes` ou `suppressions`; CWE/CVE em `properties`. A release v0.1.0 permanece inalterada.
 
-### Pendências do M4
-
-- [ ] DAST baseline (OWASP ZAP) em aplicação de laboratório autorizada.
-- [ ] AI Security Evals (Promptfoo) com app/modelo autorizado e orçamento definidos.
-- [ ] Medições: falso positivo, falsos negativos em fixtures, custo/latência.
-- [ ] Exportador ao projeto 02, bloqueado até existir contrato de ingestão e autenticação.
-- [ ] Release que incorpore SBOM, Nuclei e SARIF (hoje só no desenvolvimento; v0.1.0 intacta).
-
 ### Políticas Kubernetes
 
 - [x] Conftest 0.71.1 (Apache-2.0), tarball Linux e executável macOS conferidos com o `checksums.txt` oficial; instalador extrai somente o membro esperado e recusa hash divergente ou symlink.
@@ -203,3 +196,23 @@ Limites: declara SLSA Build L2, não L3. A v0.1.0 é imutável e não recebe ate
 
 - [x] [Primeiro run real](https://github.com/Cosmess/secforge-pipelines/actions/runs/49555392163) no commit 07a9131: build duplo e atestação concluídos. `verify-release` retornou 0 online (com `--source-digest`) e com o bundle offline; tarball adulterado retornou 1 (`checksum_mismatch`) e commit divergente retornou 1 (`attestation_verification_failed`). Resumo em `docs/evidence/m4-provenance.json`.
 - Os bytes atestados são do build atual e diferem dos assets imutáveis da v0.1.0 (digests distintos), que continua sem atestação; o rótulo de versão `0.1.0` do build é o mesmo.
+
+### Medições, AI Security Evals e DAST (ZAP)
+
+- [x] Medições: `scripts/measure_quality.py` e `docs/measurements.md`; 18 casos de gate (8 verdadeiros positivos, 10 verdadeiros negativos, 0 falsos positivos, 0 falsos negativos, nenhuma execução incompleta aprovada) e detecção por regra onde o laboratório define a verdade (Kubernetes 7/7, Nuclei 1/1, ZAP 5/5, IA 3/3). Amostra pequena e de laboratório; sem corpus rotulado para Semgrep/SCA/Gitleaks.
+- [x] AI Security Evals: `security-pipeline ai-eval-lab` contra respondedor determinístico do core, **não um modelo**; ASR do controle 0,00 (seguro) e 1,00 (vulnerável), recusa indevida 0/2. [Seguro](https://github.com/Cosmess/secforge-pipelines/actions/runs/49560954754) pass e [vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49560954707) fail com 3 high; PR #21 encerrado sem merge. ADR 0013 e `docs/ai-eval.md`.
+- [x] DAST baseline: ZAP 2.17.1 passivo em laboratório próprio; tarball verificado por hash e extração estrita; parser escrito sobre saída real capturada no GitHub; laboratório seguro corrigido após alertas medium reais. [Seguro](https://github.com/Cosmess/secforge-pipelines/actions/runs/49562926847) pass (0 alertas, 5 requisições) e [vulnerável](https://github.com/Cosmess/secforge-pipelines/actions/runs/49563185846) fail (11 findings, 5 plugins esperados, medium); PR #23 encerrado sem merge. Relatórios em `docs/evidence/m4-zap-*.json`; ADR 0014 e `docs/zap.md`.
+- [x] 323 testes locais aprovados (1 de integração real ignorado por padrão); Ruff, mypy, actionlint e zizmor limpos; checks remotos dos PRs #19, #20 e #22 aprovados e integrados.
+
+Limites: o ZAP não foi executado localmente (a máquina não tem JRE e a execução do Java baixado foi bloqueada por salvaguarda); toda validação do ZAP ocorreu no GitHub. Java vem da imagem do runner, verificado por versão, e o runner não bloqueia egress (mitigado por `-silent`). Nenhum scanner de laboratório mede cobertura de aplicações reais.
+
+## Estado final do M4
+
+**Concluído e integrado na main** (cada item em PR próprio, com ADR, testes, evidência real e check separado do Security Gate): SBOM CycloneDX (F09), Nuclei em laboratório, SARIF opcional (F12), DAST baseline com ZAP (F10), assinatura/proveniência SLSA L2 com primeiro run real verificado (F13), políticas Kubernetes com Conftest (F14), controle de AI Security Evals (F15) e medições de falso positivo/negativo e latência.
+
+**Não implementado, por restrição do próprio plano:**
+- **Exportador ao projeto 02 (F16)**: o contrato de ingestão e autenticação não existe e o projeto 02 não foi encontrado; ADR 0015 registra as condições. Não é parte obrigatória do produto.
+- **Avaliação de modelo real e ASR de modelo**: exige alvo autorizado, credenciais e orçamento; o controle de laboratório não deve ser citado como segurança de nenhum modelo. Promptfoo fica reservado para essa futura avaliação.
+- **Custo em moeda/tokens**: não aplicável; apenas ferramentas de código aberto e GitHub Actions em repositório público.
+
+**Decisão pendente do mantenedor:** uma release que incorpore os incrementos M4 (ex.: v0.2.0). Ela é irreversível (release imutável), exige alterar `build_release.py` (hoje fixa 0.1.0), versionar pyproject e confirmar a política de imutabilidade; por isso não foi publicada. A v0.1.0 permanece intacta.
