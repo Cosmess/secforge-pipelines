@@ -61,3 +61,15 @@ def test_real_negative_workflow_evidence(name, status):
     assert report.source.provider == "github_actions"
     assert report.gate.status == status
     assert report.gate.reasons
+
+
+def test_measurements_are_current():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("measure", ROOT / "scripts/measure_quality.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    current = json.dumps(module.measure(), indent=2, ensure_ascii=False) + "\n"
+    assert (ROOT / "docs/evidence/m4-measurements.json").read_text() == current
+    decisions = module.measure()["gate_decisions"]
+    assert decisions["false_positive"] == 0 and decisions["incomplete_approved"] == 0
