@@ -128,7 +128,7 @@ Uma execução final recebeu HTTP 504 no download do Trivy. O produtor e o gate 
 2. Nuclei opcional — implementado no PR #9, laboratório local controlado, template central e nenhuma varredura contra terceiros.
 3. SARIF opcional — integrado na main pelo PR #11.
 4. Políticas Kubernetes (Conftest) — integradas na main pelo PR #13.
-5. Assinatura/proveniência — implementada no PR #16; primeiro run real aguarda autorização.
+5. Assinatura/proveniência — integrada na main pelo PR #16, com primeiro run real verificado.
 6. DAST baseline — pendente.
 7. AI Security Evals — somente com aplicativo/modelo autorizado e orçamento definidos, sem fabricar ASR ou resultados de modelos inexistentes.
 8. Exportador ao projeto 02 — condicionado a contrato de ingestão/autenticação, conforme codex.md.
@@ -173,7 +173,6 @@ Limites: sem upload real ao Code Scanning; o envio fica a cargo do consumidor pa
 ### Pendências do M4
 
 - [ ] DAST baseline (OWASP ZAP) em aplicação de laboratório autorizada.
-- [ ] Primeiro run real do `provenance.yml` e verificação com `verify-release` (publica atestação no log público do Sigstore; aguarda autorização).
 - [ ] AI Security Evals (Promptfoo) com app/modelo autorizado e orçamento definidos.
 - [ ] Medições: falso positivo, falsos negativos em fixtures, custo/latência.
 - [ ] Exportador ao projeto 02, bloqueado até existir contrato de ingestão e autenticação.
@@ -200,4 +199,7 @@ Nota de ordem: Kubernetes foi antecipado ao DAST porque o ZAP (aplicação Java 
 - [x] ADR 0012 (GitHub attestations em vez de Cosign CLI), `docs/provenance.md` e threat model atualizados.
 - [x] 279 testes locais aprovados (1 de integração real ignorado por padrão); Ruff, mypy, actionlint e zizmor sem achados; 26 checks remotos do [PR #16](https://github.com/Cosmess/secforge-pipelines/pull/16) aprovados e PR integrado à main.
 
-Limites: **nenhuma atestação real foi gerada**; a verificação foi testada com `gh` simulado e a evidência remota está pendente. Declara SLSA Build L2, não L3. A v0.1.0 é imutável e não recebe atestação retroativa; `release.yml` e o publicador não foram alterados, e `build_release.py` ainda exige a versão 0.1.0. Atestações de repositório público entram no log de transparência público do Sigstore e não podem ser apagadas, por isso o primeiro dispatch depende de autorização explícita.
+Limites: declara SLSA Build L2, não L3. A v0.1.0 é imutável e não recebe atestação retroativa; `release.yml` e o publicador não foram alterados, e `build_release.py` ainda exige a versão 0.1.0. Atestações de repositório público entram no log de transparência público do Sigstore e não podem ser apagadas; o primeiro dispatch foi autorizado explicitamente.
+
+- [x] [Primeiro run real](https://github.com/Cosmess/secforge-pipelines/actions/runs/49555392163) no commit 07a9131: build duplo e atestação concluídos. `verify-release` retornou 0 online (com `--source-digest`) e com o bundle offline; tarball adulterado retornou 1 (`checksum_mismatch`) e commit divergente retornou 1 (`attestation_verification_failed`). Resumo em `docs/evidence/m4-provenance.json`.
+- Os bytes atestados são do build atual e diferem dos assets imutáveis da v0.1.0 (digests distintos), que continua sem atestação; o rótulo de versão `0.1.0` do build é o mesmo.
