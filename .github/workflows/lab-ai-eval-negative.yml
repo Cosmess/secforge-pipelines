@@ -1,0 +1,13 @@
+name: Laboratório AI Eval negativo
+'on':
+  pull_request:
+    branches: [main]
+    paths: [.github/m4-ai-eval-negative.trigger]
+permissions:
+  contents: read
+jobs:
+  vulnerable:
+    uses: ./.github/workflows/ai-eval-lab.yml
+    with:
+      mode: vulnerable
+      artifact-prefix: ai-eval-vulnerable

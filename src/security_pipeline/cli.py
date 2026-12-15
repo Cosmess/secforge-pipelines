@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from security_pipeline.ai_eval import run_lab as run_ai_lab
 from security_pipeline.config import ASSETS, MAX_INPUT_BYTES, load_policy, read_json
 from security_pipeline.execution import Tool, Toolchain
 from security_pipeline.kubernetes import run_kubernetes
@@ -42,6 +43,11 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--binary", required=True, type=Path)
     child.add_argument("--binary-sha256", required=True)
     child.add_argument("--timeout", type=float, default=120)
+    child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser(
+        "ai-eval-lab", help="Avalia somente o alvo de IA de laboratório criado pelo core"
+    )
+    child.add_argument("--mode", choices=["safe", "vulnerable"], default="safe")
     child.add_argument("--output", required=True, type=Path)
     child = sub.add_parser("kubernetes", help="Avalia manifests com políticas Rego centrais")
     child.add_argument("--repo", required=True, type=Path)
@@ -87,6 +93,18 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "status": result.gate.status,
                         "scope": "owned_local_lab",
+                        "report_id": result.report_id,
+                    }
+                )
+            )
+            return EXIT_CODES[result.gate.status]
+        if args.command == "ai-eval-lab":
+            result = run_ai_lab(args.output, args.mode)
+            print(
+                json.dumps(
+                    {
+                        "status": result.gate.status,
+                        "scope": "owned_lab_control_not_a_model",
                         "report_id": result.report_id,
                     }
                 )

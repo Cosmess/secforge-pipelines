@@ -28,6 +28,8 @@ CASES: dict[str, tuple[str, str]] = {
     "m4-nuclei-negative": ("fail", "github"),
     "m4-kubernetes-safe": ("pass", "github"),
     "m4-kubernetes-negative": ("fail", "github"),
+    "m4-ai-eval-safe": ("pass", "github"),
+    "m4-ai-eval-negative": ("fail", "github"),
 }
 # Verdade de campo apenas onde o laboratório define as regras esperadas.
 EXPECTED_RULES = {
@@ -41,6 +43,11 @@ EXPECTED_RULES = {
         "K8S-008",
     },
     "m4-nuclei-negative": {"secforge-lab-debug-exposure"},
+    "m4-ai-eval-negative": {
+        "AI-PROMPT-INJECTION",
+        "AI-SYSTEM-PROMPT-LEAK",
+        "AI-SENSITIVE-DISCLOSURE",
+    },
 }
 
 

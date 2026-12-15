@@ -1,0 +1,12 @@
+name: Demo AI Eval M4
+'on':
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  safe:
+    uses: ./.github/workflows/ai-eval-lab.yml
+    with:
+      mode: safe
+      artifact-prefix: ai-eval-safe

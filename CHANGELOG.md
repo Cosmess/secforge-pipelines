@@ -7,6 +7,8 @@
 - Exportação SARIF 2.1.0 opcional (`security-pipeline sarif`), validada contra o schema oficial; sem upload pelo core.
 - Políticas Kubernetes opcionais com Conftest 0.71.1 fixado e regras Rego centrais (`security-pipeline kubernetes`).
 - Workflow manual de atestação de proveniência SLSA para distribuições e `security-pipeline verify-release` (checksums e atestações, falha fechada).
+- Controle de AI Security Evals em laboratório próprio (`security-pipeline ai-eval-lab`), sem avaliação de modelo real.
+- Medições de gate e latência sobre evidências reais (`scripts/measure_quality.py`).
 - A release v0.1.0 e seus assets imutáveis permanecem inalterados.
 
 ## 0.1.0 — MVP M0–M3
