@@ -127,3 +127,5 @@ SARIF opcional: `security-pipeline sarif` exporta o relatório v1 para SARIF 2.1
 Políticas Kubernetes opcionais: `security-pipeline kubernetes` avalia manifests estáticos com regras Rego centrais (Conftest fixado por hash), com check próprio. Consulte [políticas Kubernetes](docs/kubernetes.md). Não substitui o Security Gate.
 
 Proveniência: o workflow manual `provenance.yml` atesta wheel/sdist com SLSA Build Provenance (Sigstore), verificável com `security-pipeline verify-release`. Consulte [proveniência](docs/provenance.md). Nível L2, sem atestação retroativa da v0.1.0.
+
+AI Security Evals (controle): `security-pipeline ai-eval-lab` exercita o harness contra um respondedor de laboratório próprio; **não avalia modelo real nem reporta ASR de modelo**. Consulte [AI evals](docs/ai-eval.md).
