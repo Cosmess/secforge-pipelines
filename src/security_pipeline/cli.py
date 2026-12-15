@@ -14,6 +14,7 @@ from security_pipeline.models import Report
 from security_pipeline.nuclei import run_lab
 from security_pipeline.pipeline import normalize, scan
 from security_pipeline.policies import EXIT_CODES, evaluate
+from security_pipeline.provenance import ProvenanceError, verify_provenance
 from security_pipeline.reporting import markdown, publish, write_atomic
 from security_pipeline.sarif import to_sarif
 from security_pipeline.sbom import NoSupportedPackages, generate_sbom
@@ -62,6 +63,12 @@ def main(argv: list[str] | None = None) -> int:
     child.add_argument("--report", required=True, type=Path)
     child.add_argument("--policy", type=Path, default=ASSETS / "default.yml")
     child.add_argument("--output", required=True, type=Path)
+    child = sub.add_parser("verify-release", help="Verifica checksums e proveniência de um release")
+    child.add_argument("--dist", required=True, type=Path)
+    child.add_argument("--repo", required=True)
+    child.add_argument("--gh", required=True, type=Path)
+    child.add_argument("--source-digest")
+    child.add_argument("--bundle", type=Path)
     child = sub.add_parser("sarif", help="Exporta SARIF 2.1.0; não aprova segurança")
     child.add_argument("--input", required=True, type=Path)
     child.add_argument("--output", required=True, type=Path)
@@ -85,6 +92,16 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
             return EXIT_CODES[result.gate.status]
+        if args.command == "verify-release":
+            names = verify_provenance(
+                args.dist,
+                args.repo,
+                args.gh,
+                source_digest=args.source_digest,
+                bundle=args.bundle,
+            )
+            print(json.dumps({"status": "verified", "artifacts": names, "scope": "provenance"}))
+            return 0
         if args.command == "kubernetes":
             result = run_kubernetes(
                 args.repo,
@@ -147,6 +164,9 @@ def main(argv: list[str] | None = None) -> int:
                 write_atomic(args.output, result.model_dump_json(indent=2) + "\n")
             print(json.dumps({"status": result.gate.status, "report_id": result.report_id}))
             return EXIT_CODES[result.gate.status]
+    except ProvenanceError as error:
+        print(json.dumps({"status": "unverified", "code": str(error).split(":")[0]}))
+        return 1
     except NoSupportedPackages:
         print(
             json.dumps(
